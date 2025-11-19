@@ -1,0 +1,3 @@
+- dataset=rgb_tsd_png
+- +experiment=rgb_tsd_png
+- hardware.num_workers.train=0

@@ -31,14 +31,13 @@ from modules.utils.fetch import fetch_data_module, fetch_model_module
 
 @hydra.main(config_path='config', config_name='train', version_base='1.2')
 def main(config: DictConfig):
-    dynamically_modify_train_config(config)
-    # Just to check whether config can be resolved
-    OmegaConf.to_container(config, resolve=True, throw_on_missing=True)
-
     print('------ Configuration ------')
     print(OmegaConf.to_yaml(config))
     print('---------------------------')
-
+    
+    dynamically_modify_train_config(config)
+    # Just to check whether config can be resolved
+    OmegaConf.to_container(config, resolve=True, throw_on_missing=True)
     # ---------------------
     # Reproducibility
     # ---------------------

@@ -26,6 +26,7 @@ class DataType(Enum):
 class DatasetType(Enum):
     PKU_FUSION = auto()
     DSEC = auto()
+    RGB_TSD_PNG = auto()
 
 
 class DatasetMode(Enum):

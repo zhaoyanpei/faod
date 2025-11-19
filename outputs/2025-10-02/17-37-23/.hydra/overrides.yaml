@@ -1,0 +1,2 @@
+- dataset=pku_fusion
+- checkpoint=/path/to/nonexistent/model.ckpt

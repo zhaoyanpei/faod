@@ -1,0 +1,25 @@
+
+Using python-based detection evaluation
+/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Cannot import fused_act and upfirdn2d. Ignore this warning if they are not used. Otherwise install BasicSR with compiling them.
+== Timing statistics ==
+Error executing job with overrides: ['dataset=rgb_tsd_png', '+experiment=rgb_tsd_png']
+Traceback (most recent call last):
+  File "/data32/yanpei.zhao/FAOD_recurrence/train.py", line 86, in main
+    module = fetch_model_module(config=config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data32/yanpei.zhao/FAOD_recurrence/modules/utils/fetch.py", line 19, in fetch_model_module
+    return rnn_det_module(config)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/data32/yanpei.zhao/FAOD_recurrence/modules/detection_fusion.py", line 57, in __init__
+    self.mdl = YoloXDetector(self.mdl_config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data32/yanpei.zhao/FAOD_recurrence/models/detection/yolox_extension/models/detector_fusion.py", line 32, in __init__
+    self.yolox_head = build_yolox_head(head_cfg, in_channels=in_channels, strides=strides)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data32/yanpei.zhao/FAOD_recurrence/models/detection/yolox_extension/models/build.py", line 17, in build_yolox_head
+    return YOLOXHead(**head_cfg_dict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: YOLOXHead.__init__() got an unexpected keyword argument 'assigner'
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.

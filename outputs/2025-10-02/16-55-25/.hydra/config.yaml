@@ -1,0 +1,139 @@
+reproduce:
+  seed_everything: null
+  deterministic_flag: false
+  benchmark: false
+training:
+  precision: 16
+  max_epochs: 10000
+  max_steps: 400000
+  learning_rate: 0.0002
+  weight_decay: 0
+  gradient_clip_val: 1.0
+  limit_train_batches: 1.0
+  lr_scheduler:
+    use: true
+    total_steps: ${..max_steps}
+    pct_start: 0.005
+    div_factor: 25
+    final_div_factor: 10000
+validation:
+  limit_val_batches: 1.0
+  val_check_interval: null
+  check_val_every_n_epoch: 1
+batch_size:
+  train: 4
+  eval: 4
+hardware:
+  num_workers:
+    train: 6
+    eval: 6
+  gpus: 0
+  dist_backend: nccl
+logging:
+  ckpt_every_n_epochs: 1
+  train:
+    metrics:
+      compute: false
+      detection_metrics_every_n_steps: null
+    log_model_every_n_steps: 5000
+    log_every_n_steps: 500
+    high_dim:
+      enable: true
+      every_n_steps: 5000
+      n_samples: 4
+  validation:
+    high_dim:
+      enable: true
+      every_n_epochs: 1
+      n_samples: 8
+wandb:
+  wandb_runpath: null
+  artifact_name: null
+  artifact_local_file: null
+  resume_only_weights: false
+  name: null
+  group_name: null
+  project_name: FAOD
+dataset:
+  name: pku_fusion
+  path: /data2/zht/fusion_detection/PKU-H5-Process/freq_1_1
+  train:
+    sampling: mixed
+    random:
+      weighted_sampling: false
+    mixed:
+      w_stream: 1
+      w_random: 1
+  eval:
+    sampling: stream
+  data_augmentation:
+    random:
+      prob_time_flip: 0
+      unpair:
+        prob: 0.5
+        min_drift: 1
+        max_drift: 10
+      prob_hflip: 0.5
+      rotate:
+        prob: 0
+        min_angle_deg: 2
+        max_angle_deg: 6
+      zoom:
+        prob: 0.8
+        zoom_in:
+          weight: 8
+          factor:
+            min: 1
+            max: 1.5
+        zoom_out:
+          weight: 2
+          factor:
+            min: 1
+            max: 1.2
+    stream:
+      prob_time_flip: 0
+      unpair:
+        prob: 0.5
+        min_drift: 1
+        max_drift: 10
+      prob_hflip: 0.5
+      rotate:
+        prob: 0
+        min_angle_deg: 2
+        max_angle_deg: 6
+      zoom:
+        prob: 0.5
+        zoom_out:
+          factor:
+            min: 1
+            max: 1.2
+  model_type: None
+  shift:
+    label: true
+    image: true
+  ev_repr_name: stacked_histogram_dt=50_nbins=10
+  sequence_length: 11
+  resolution_hw:
+  - 260
+  - 346
+  downsample_by_factor_2: false
+  only_load_end_labels: false
+  train_img_path: /data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/images/train
+  train_label_path: /data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/train
+  val_img_path: /data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/images/val
+  val_label_path: /data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/val
+model:
+  name: rnndet
+  backbone:
+    ev_input_channels: 3
+    img_input_channels: 3
+    name: ???
+  fpn:
+    name: ???
+  head:
+    name: ???
+  postprocess:
+    confidence_threshold: 0.1
+    nms_threshold: 0.45
+checkpoint: ???
+use_test_set: true

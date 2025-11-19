@@ -1,0 +1,101 @@
+
+Using python-based detection evaluation
+/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Cannot import fused_act and upfirdn2d. Ignore this warning if they are not used. Otherwise install BasicSR with compiling them.
+[34m[1mwandb[39m[22m: logging graph, to disable use `wandb.watch(log_graph=False)`
+/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/lightning_lite/plugins/environments/slurm.py:167: PossibleUserWarning: The `srun` command is available on your system but is not used. HINT: If your intention is to run Lightning on SLURM, prepend your python command with `srun` like so: srun python train.py dataset=rgb_tsd_png +experiment=rgb_tsd_png ...
+  rank_zero_warn(
+Trainer already configured with model summary callbacks: [<class 'pytorch_lightning.callbacks.model_summary.ModelSummary'>]. Skipping setting a default `ModelSummary` callback.
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+`Trainer(limit_train_batches=1.0)` was configured so 100% of the batches per epoch will be used..
+`Trainer(limit_val_batches=1.0)` was configured so 100% of the batches will be used..
+正在扫描 (TXT) 扁平标签: /data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/train
+匹配 (PNG) 图像数据: /data32/yanpei.zhao/rgb_tsd_holder/rgb_tsd_png
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+处理标签/视频片段:  97%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▋   | 7700/7912 [00:34<00:00, 218.18it/s]
+扫描完成。共找到 184548 个有效数据帧。
+正在扫描 (TXT) 扁平标签: /data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/val
+处理标签/视频片段: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 7912/7912 [00:35<00:00, 225.35it/s]
+
+
+
+处理标签/视频片段: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1970/1970 [00:08<00:00, 235.52it/s]
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2]
+  | Name           | Type          | Params
+-------------------------------------------------
+0 | mdl            | YoloXDetector | 80.6 M
+1 | mdl.backbone   | RNNDetector   | 53.5 M
+2 | mdl.fpn        | YOLOPAFPN     | 19.5 M
+3 | mdl.yolox_head | YOLOXHead     | 7.6 M
+-------------------------------------------------
+80.6 M    Trainable params
+0         Non-trainable params
+80.6 M    Total params
+322.343   Total estimated model params size (MB)
+扫描完成。共找到 45084 个有效数据帧。
+已成功加载RGB+TSD懒加载数据集用于训练和验证。
+未提供测试集路径，跳过加载测试集。
+Sanity Checking DataLoader 0:   0%|                                                                                                                              | 0/2 [00:00<?, ?it/s]DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): torch.Size([1, 3, 256, 352])
+DEBUG: Shape entering ev_initial_layers: torch.Size([1, 3, 256, 352])
+DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): torch.Size([1, 3, 256, 352])
+DEBUG: Shape entering ev_initial_layers: torch.Size([1, 3, 256, 352])
+Sanity Checking DataLoader 0:  50%|███████████████████████████████████████████████████████████                                                           | 1/2 [00:00<00:00,  1.54it/s]
+/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Error executing job with overrides: ['dataset=rgb_tsd_png', '+experiment=rgb_tsd_png']
+Traceback (most recent call last):
+  File "/data32/yanpei.zhao/FAOD_recurrence/train.py", line 139, in main
+    trainer.fit(model=module, ckpt_path=ckpt_path, datamodule=data_module)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 603, in fit
+    call._call_and_handle_interrupt(
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/call.py", line 38, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 645, in _fit_impl
+    self._run(model, ckpt_path=self.ckpt_path)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 1098, in _run
+    results = self._run_stage()
+              ^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 1177, in _run_stage
+    self._run_train()
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 1200, in _run_train
+    self.fit_loop.run()
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/loop.py", line 194, in run
+    self.on_run_start(*args, **kwargs)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/fit_loop.py", line 206, in on_run_start
+    self.trainer.reset_train_dataloader(self.trainer.lightning_module)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 1515, in reset_train_dataloader
+    self.train_dataloader = self._data_connector._request_dataloader(RunningStage.TRAINING)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/connectors/data_connector.py", line 446, in _request_dataloader
+    dataloader = source.dataloader()
+                 ^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/connectors/data_connector.py", line 524, in dataloader
+    return method()
+           ^^^^^^^^
+  File "/data32/yanpei.zhao/FAOD_recurrence/data/data_module/ev_img_data_moudle.py", line 274, in train_dataloader
+    assert len(train_loaders) == 2
+AssertionError
+Sanity Checking DataLoader 0:  50%|███████████████████████████████████████████████████████████                                                           | 1/2 [00:00<00:00,  1.54it/s]DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): torch.Size([1, 3, 256, 352])
+DEBUG: Shape entering ev_initial_layers: torch.Size([1, 3, 256, 352])
+DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): torch.Size([1, 3, 256, 352])
+DEBUG: Shape entering ev_initial_layers: torch.Size([1, 3, 256, 352])

@@ -1,0 +1,1819 @@
+diff --git a/README.md b/README.md
+index a1eb06a..508c0ba 100644
+--- a/README.md
++++ b/README.md
+@@ -81,7 +81,7 @@ mim install mmcv
+ We provide datasets with the similar format of [RVT](https://github.com/uzh-rpg/RVT) for easy implements. 
+ 
+ Noth that the following datasets are paired Event-RGB. Trying to evaluate ``Event-RGB Mismatch`` and ``Train-Infer Mismatch``?
+-Following these [instructions](https://github.com/Hatins/FAOD-master/blob/main/readme/readme/frame_construcation.md) to create unpaired Event-RGB datasets. 
++Following these [instructions](https://github.com/Hatins/FAOD-master/blob/main/readme/readme/frame_construcation.md) to create unpaired Event-RGB datasets.   
+ 
+ <table>
+   <tr>
+diff --git a/basicsr/metrics/__pycache__/__init__.cpython-311.pyc b/basicsr/metrics/__pycache__/__init__.cpython-311.pyc
+index 0d3be35..f31ec5d 100644
+Binary files a/basicsr/metrics/__pycache__/__init__.cpython-311.pyc and b/basicsr/metrics/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/basicsr/metrics/__pycache__/metric_util.cpython-311.pyc b/basicsr/metrics/__pycache__/metric_util.cpython-311.pyc
+index 01ab967..20255ef 100644
+Binary files a/basicsr/metrics/__pycache__/metric_util.cpython-311.pyc and b/basicsr/metrics/__pycache__/metric_util.cpython-311.pyc differ
+diff --git a/basicsr/metrics/__pycache__/niqe.cpython-311.pyc b/basicsr/metrics/__pycache__/niqe.cpython-311.pyc
+index 58faec3..9364564 100644
+Binary files a/basicsr/metrics/__pycache__/niqe.cpython-311.pyc and b/basicsr/metrics/__pycache__/niqe.cpython-311.pyc differ
+diff --git a/basicsr/metrics/__pycache__/psnr_ssim.cpython-311.pyc b/basicsr/metrics/__pycache__/psnr_ssim.cpython-311.pyc
+index 8fd6dcd..3891349 100644
+Binary files a/basicsr/metrics/__pycache__/psnr_ssim.cpython-311.pyc and b/basicsr/metrics/__pycache__/psnr_ssim.cpython-311.pyc differ
+diff --git a/basicsr/models/__pycache__/__init__.cpython-311.pyc b/basicsr/models/__pycache__/__init__.cpython-311.pyc
+index b69faf9..aaf3cc0 100644
+Binary files a/basicsr/models/__pycache__/__init__.cpython-311.pyc and b/basicsr/models/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/basicsr/models/__pycache__/base_model.cpython-311.pyc b/basicsr/models/__pycache__/base_model.cpython-311.pyc
+index f0cd3fc..77aa14c 100644
+Binary files a/basicsr/models/__pycache__/base_model.cpython-311.pyc and b/basicsr/models/__pycache__/base_model.cpython-311.pyc differ
+diff --git a/basicsr/models/__pycache__/edvr_model.cpython-311.pyc b/basicsr/models/__pycache__/edvr_model.cpython-311.pyc
+index a235f05..bb495e6 100644
+Binary files a/basicsr/models/__pycache__/edvr_model.cpython-311.pyc and b/basicsr/models/__pycache__/edvr_model.cpython-311.pyc differ
+diff --git a/basicsr/models/__pycache__/esrgan_model.cpython-311.pyc b/basicsr/models/__pycache__/esrgan_model.cpython-311.pyc
+index 4486b2b..bdfc3f9 100644
+Binary files a/basicsr/models/__pycache__/esrgan_model.cpython-311.pyc and b/basicsr/models/__pycache__/esrgan_model.cpython-311.pyc differ
+diff --git a/basicsr/models/__pycache__/lr_scheduler.cpython-311.pyc b/basicsr/models/__pycache__/lr_scheduler.cpython-311.pyc
+index c4a473e..f977d23 100644
+Binary files a/basicsr/models/__pycache__/lr_scheduler.cpython-311.pyc and b/basicsr/models/__pycache__/lr_scheduler.cpython-311.pyc differ
+diff --git a/basicsr/models/__pycache__/sr_model.cpython-311.pyc b/basicsr/models/__pycache__/sr_model.cpython-311.pyc
+index 10f5011..9a184aa 100644
+Binary files a/basicsr/models/__pycache__/sr_model.cpython-311.pyc and b/basicsr/models/__pycache__/sr_model.cpython-311.pyc differ
+diff --git a/basicsr/models/__pycache__/srgan_model.cpython-311.pyc b/basicsr/models/__pycache__/srgan_model.cpython-311.pyc
+index 6e0caba..b8885da 100644
+Binary files a/basicsr/models/__pycache__/srgan_model.cpython-311.pyc and b/basicsr/models/__pycache__/srgan_model.cpython-311.pyc differ
+diff --git a/basicsr/models/__pycache__/stylegan2_model.cpython-311.pyc b/basicsr/models/__pycache__/stylegan2_model.cpython-311.pyc
+index 25fe79a..5c3b66b 100644
+Binary files a/basicsr/models/__pycache__/stylegan2_model.cpython-311.pyc and b/basicsr/models/__pycache__/stylegan2_model.cpython-311.pyc differ
+diff --git a/basicsr/models/__pycache__/video_base_model.cpython-311.pyc b/basicsr/models/__pycache__/video_base_model.cpython-311.pyc
+index 92c5bab..2a10608 100644
+Binary files a/basicsr/models/__pycache__/video_base_model.cpython-311.pyc and b/basicsr/models/__pycache__/video_base_model.cpython-311.pyc differ
+diff --git a/basicsr/models/__pycache__/video_gan_model.cpython-311.pyc b/basicsr/models/__pycache__/video_gan_model.cpython-311.pyc
+index 5f14654..9d31fed 100644
+Binary files a/basicsr/models/__pycache__/video_gan_model.cpython-311.pyc and b/basicsr/models/__pycache__/video_gan_model.cpython-311.pyc differ
+diff --git a/basicsr/models/archs/__pycache__/__init__.cpython-311.pyc b/basicsr/models/archs/__pycache__/__init__.cpython-311.pyc
+index 0c1652f..2f64af2 100644
+Binary files a/basicsr/models/archs/__pycache__/__init__.cpython-311.pyc and b/basicsr/models/archs/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/basicsr/models/archs/__pycache__/arch_util.cpython-311.pyc b/basicsr/models/archs/__pycache__/arch_util.cpython-311.pyc
+index baef8ad..cbdb02c 100644
+Binary files a/basicsr/models/archs/__pycache__/arch_util.cpython-311.pyc and b/basicsr/models/archs/__pycache__/arch_util.cpython-311.pyc differ
+diff --git a/basicsr/models/archs/__pycache__/dfdnet_arch.cpython-311.pyc b/basicsr/models/archs/__pycache__/dfdnet_arch.cpython-311.pyc
+index 227dc62..df728bf 100644
+Binary files a/basicsr/models/archs/__pycache__/dfdnet_arch.cpython-311.pyc and b/basicsr/models/archs/__pycache__/dfdnet_arch.cpython-311.pyc differ
+diff --git a/basicsr/models/archs/__pycache__/dfdnet_util.cpython-311.pyc b/basicsr/models/archs/__pycache__/dfdnet_util.cpython-311.pyc
+index b66aca1..3dcaa81 100644
+Binary files a/basicsr/models/archs/__pycache__/dfdnet_util.cpython-311.pyc and b/basicsr/models/archs/__pycache__/dfdnet_util.cpython-311.pyc differ
+diff --git a/basicsr/models/archs/__pycache__/discriminator_arch.cpython-311.pyc b/basicsr/models/archs/__pycache__/discriminator_arch.cpython-311.pyc
+index f5de763..02aecb3 100644
+Binary files a/basicsr/models/archs/__pycache__/discriminator_arch.cpython-311.pyc and b/basicsr/models/archs/__pycache__/discriminator_arch.cpython-311.pyc differ
+diff --git a/basicsr/models/archs/__pycache__/duf_arch.cpython-311.pyc b/basicsr/models/archs/__pycache__/duf_arch.cpython-311.pyc
+index 3f43c76..f6d3845 100644
+Binary files a/basicsr/models/archs/__pycache__/duf_arch.cpython-311.pyc and b/basicsr/models/archs/__pycache__/duf_arch.cpython-311.pyc differ
+diff --git a/basicsr/models/archs/__pycache__/edsr_arch.cpython-311.pyc b/basicsr/models/archs/__pycache__/edsr_arch.cpython-311.pyc
+index a515d16..4733d17 100644
+Binary files a/basicsr/models/archs/__pycache__/edsr_arch.cpython-311.pyc and b/basicsr/models/archs/__pycache__/edsr_arch.cpython-311.pyc differ
+diff --git a/basicsr/models/archs/__pycache__/edvr_arch.cpython-311.pyc b/basicsr/models/archs/__pycache__/edvr_arch.cpython-311.pyc
+index c85f444..91ce319 100644
+Binary files a/basicsr/models/archs/__pycache__/edvr_arch.cpython-311.pyc and b/basicsr/models/archs/__pycache__/edvr_arch.cpython-311.pyc differ
+diff --git a/basicsr/models/archs/__pycache__/rcan_arch.cpython-311.pyc b/basicsr/models/archs/__pycache__/rcan_arch.cpython-311.pyc
+index ccc9856..0a99616 100644
+Binary files a/basicsr/models/archs/__pycache__/rcan_arch.cpython-311.pyc and b/basicsr/models/archs/__pycache__/rcan_arch.cpython-311.pyc differ
+diff --git a/basicsr/models/archs/__pycache__/rrdbnet_arch.cpython-311.pyc b/basicsr/models/archs/__pycache__/rrdbnet_arch.cpython-311.pyc
+index cb66186..4166298 100644
+Binary files a/basicsr/models/archs/__pycache__/rrdbnet_arch.cpython-311.pyc and b/basicsr/models/archs/__pycache__/rrdbnet_arch.cpython-311.pyc differ
+diff --git a/basicsr/models/archs/__pycache__/spynet_arch.cpython-311.pyc b/basicsr/models/archs/__pycache__/spynet_arch.cpython-311.pyc
+index 8916c74..4970760 100644
+Binary files a/basicsr/models/archs/__pycache__/spynet_arch.cpython-311.pyc and b/basicsr/models/archs/__pycache__/spynet_arch.cpython-311.pyc differ
+diff --git a/basicsr/models/archs/__pycache__/srresnet_arch.cpython-311.pyc b/basicsr/models/archs/__pycache__/srresnet_arch.cpython-311.pyc
+index 1f9a81d..72ee366 100644
+Binary files a/basicsr/models/archs/__pycache__/srresnet_arch.cpython-311.pyc and b/basicsr/models/archs/__pycache__/srresnet_arch.cpython-311.pyc differ
+diff --git a/basicsr/models/archs/__pycache__/stylegan2_arch.cpython-311.pyc b/basicsr/models/archs/__pycache__/stylegan2_arch.cpython-311.pyc
+index 7d83e15..3a8e5dc 100644
+Binary files a/basicsr/models/archs/__pycache__/stylegan2_arch.cpython-311.pyc and b/basicsr/models/archs/__pycache__/stylegan2_arch.cpython-311.pyc differ
+diff --git a/basicsr/models/archs/__pycache__/tof_arch.cpython-311.pyc b/basicsr/models/archs/__pycache__/tof_arch.cpython-311.pyc
+index 9e4fdce..599902a 100644
+Binary files a/basicsr/models/archs/__pycache__/tof_arch.cpython-311.pyc and b/basicsr/models/archs/__pycache__/tof_arch.cpython-311.pyc differ
+diff --git a/basicsr/models/archs/__pycache__/vgg_arch.cpython-311.pyc b/basicsr/models/archs/__pycache__/vgg_arch.cpython-311.pyc
+index 5784166..acaebcf 100644
+Binary files a/basicsr/models/archs/__pycache__/vgg_arch.cpython-311.pyc and b/basicsr/models/archs/__pycache__/vgg_arch.cpython-311.pyc differ
+diff --git a/basicsr/models/losses/__pycache__/__init__.cpython-311.pyc b/basicsr/models/losses/__pycache__/__init__.cpython-311.pyc
+index 419ca3d..b79967d 100644
+Binary files a/basicsr/models/losses/__pycache__/__init__.cpython-311.pyc and b/basicsr/models/losses/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/basicsr/models/losses/__pycache__/loss_util.cpython-311.pyc b/basicsr/models/losses/__pycache__/loss_util.cpython-311.pyc
+index 41cceb7..eacc6c1 100644
+Binary files a/basicsr/models/losses/__pycache__/loss_util.cpython-311.pyc and b/basicsr/models/losses/__pycache__/loss_util.cpython-311.pyc differ
+diff --git a/basicsr/models/losses/__pycache__/losses.cpython-311.pyc b/basicsr/models/losses/__pycache__/losses.cpython-311.pyc
+index 08a14a0..6660d61 100644
+Binary files a/basicsr/models/losses/__pycache__/losses.cpython-311.pyc and b/basicsr/models/losses/__pycache__/losses.cpython-311.pyc differ
+diff --git a/basicsr/models/ops/fused_act/__pycache__/__init__.cpython-311.pyc b/basicsr/models/ops/fused_act/__pycache__/__init__.cpython-311.pyc
+index fd0d05f..df37ac8 100644
+Binary files a/basicsr/models/ops/fused_act/__pycache__/__init__.cpython-311.pyc and b/basicsr/models/ops/fused_act/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/basicsr/models/ops/fused_act/__pycache__/fused_act.cpython-311.pyc b/basicsr/models/ops/fused_act/__pycache__/fused_act.cpython-311.pyc
+index 897bba4..0a27828 100644
+Binary files a/basicsr/models/ops/fused_act/__pycache__/fused_act.cpython-311.pyc and b/basicsr/models/ops/fused_act/__pycache__/fused_act.cpython-311.pyc differ
+diff --git a/basicsr/utils/__pycache__/__init__.cpython-311.pyc b/basicsr/utils/__pycache__/__init__.cpython-311.pyc
+index 86d33a1..1c77b2d 100644
+Binary files a/basicsr/utils/__pycache__/__init__.cpython-311.pyc and b/basicsr/utils/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/basicsr/utils/__pycache__/dist_util.cpython-311.pyc b/basicsr/utils/__pycache__/dist_util.cpython-311.pyc
+index 25c23ff..6b9f8c8 100644
+Binary files a/basicsr/utils/__pycache__/dist_util.cpython-311.pyc and b/basicsr/utils/__pycache__/dist_util.cpython-311.pyc differ
+diff --git a/basicsr/utils/__pycache__/file_client.cpython-311.pyc b/basicsr/utils/__pycache__/file_client.cpython-311.pyc
+index 5ca0957..7da04b0 100644
+Binary files a/basicsr/utils/__pycache__/file_client.cpython-311.pyc and b/basicsr/utils/__pycache__/file_client.cpython-311.pyc differ
+diff --git a/basicsr/utils/__pycache__/img_util.cpython-311.pyc b/basicsr/utils/__pycache__/img_util.cpython-311.pyc
+index 63f7d23..c42d2f1 100644
+Binary files a/basicsr/utils/__pycache__/img_util.cpython-311.pyc and b/basicsr/utils/__pycache__/img_util.cpython-311.pyc differ
+diff --git a/basicsr/utils/__pycache__/logger.cpython-311.pyc b/basicsr/utils/__pycache__/logger.cpython-311.pyc
+index bb7a9eb..748c529 100644
+Binary files a/basicsr/utils/__pycache__/logger.cpython-311.pyc and b/basicsr/utils/__pycache__/logger.cpython-311.pyc differ
+diff --git a/basicsr/utils/__pycache__/matlab_functions.cpython-311.pyc b/basicsr/utils/__pycache__/matlab_functions.cpython-311.pyc
+index 7ea4407..f40bf49 100644
+Binary files a/basicsr/utils/__pycache__/matlab_functions.cpython-311.pyc and b/basicsr/utils/__pycache__/matlab_functions.cpython-311.pyc differ
+diff --git a/basicsr/utils/__pycache__/misc.cpython-311.pyc b/basicsr/utils/__pycache__/misc.cpython-311.pyc
+index 153e711..1940449 100644
+Binary files a/basicsr/utils/__pycache__/misc.cpython-311.pyc and b/basicsr/utils/__pycache__/misc.cpython-311.pyc differ
+diff --git a/callbacks/__pycache__/custom.cpython-310.pyc b/callbacks/__pycache__/custom.cpython-310.pyc
+index 5aae775..0bcf749 100644
+Binary files a/callbacks/__pycache__/custom.cpython-310.pyc and b/callbacks/__pycache__/custom.cpython-310.pyc differ
+diff --git a/callbacks/__pycache__/custom.cpython-311.pyc b/callbacks/__pycache__/custom.cpython-311.pyc
+index 2b6ba4a..d7d630b 100644
+Binary files a/callbacks/__pycache__/custom.cpython-311.pyc and b/callbacks/__pycache__/custom.cpython-311.pyc differ
+diff --git a/callbacks/__pycache__/detection.cpython-310.pyc b/callbacks/__pycache__/detection.cpython-310.pyc
+index 1861ff2..73fb8a9 100644
+Binary files a/callbacks/__pycache__/detection.cpython-310.pyc and b/callbacks/__pycache__/detection.cpython-310.pyc differ
+diff --git a/callbacks/__pycache__/detection.cpython-311.pyc b/callbacks/__pycache__/detection.cpython-311.pyc
+index cf7fccf..b77816e 100644
+Binary files a/callbacks/__pycache__/detection.cpython-311.pyc and b/callbacks/__pycache__/detection.cpython-311.pyc differ
+diff --git a/callbacks/__pycache__/gradflow.cpython-311.pyc b/callbacks/__pycache__/gradflow.cpython-311.pyc
+index 7c48139..01a425c 100644
+Binary files a/callbacks/__pycache__/gradflow.cpython-311.pyc and b/callbacks/__pycache__/gradflow.cpython-311.pyc differ
+diff --git a/callbacks/__pycache__/viz_base.cpython-311.pyc b/callbacks/__pycache__/viz_base.cpython-311.pyc
+index d88c04b..74f50a0 100644
+Binary files a/callbacks/__pycache__/viz_base.cpython-311.pyc and b/callbacks/__pycache__/viz_base.cpython-311.pyc differ
+diff --git a/callbacks/utils/__pycache__/visualization.cpython-311.pyc b/callbacks/utils/__pycache__/visualization.cpython-311.pyc
+index b460e64..82fcd1b 100644
+Binary files a/callbacks/utils/__pycache__/visualization.cpython-311.pyc and b/callbacks/utils/__pycache__/visualization.cpython-311.pyc differ
+diff --git a/config/__pycache__/modifier.cpython-311.pyc b/config/__pycache__/modifier.cpython-311.pyc
+index c1f3c3c..5d7d910 100644
+Binary files a/config/__pycache__/modifier.cpython-311.pyc and b/config/__pycache__/modifier.cpython-311.pyc differ
+diff --git a/config/dataset/pku_fusion.yaml b/config/dataset/pku_fusion.yaml
+index 668f992..8537729 100644
+--- a/config/dataset/pku_fusion.yaml
++++ b/config/dataset/pku_fusion.yaml
+@@ -8,3 +8,8 @@ sequence_length: 11
+ resolution_hw: [260, 346]
+ downsample_by_factor_2: False
+ only_load_end_labels: False
++
++train_img_path: "/data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/images/train"
++train_label_path: "/data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/train"
++val_img_path: "/data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/images/val"
++val_label_path: "/data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/val"
+\ No newline at end of file
+diff --git a/config/model/base.yaml b/config/model/base.yaml
+index 2b595fd..53063ee 100644
+--- a/config/model/base.yaml
++++ b/config/model/base.yaml
+@@ -1 +1,23 @@
+-name: ???
+\ No newline at end of file
++# config/model/base.yaml  （把它放在合适位置，或覆盖原来的 base）
++model:
++  name: rnndet                # 必需，避免 Missing mandatory value
++  backbone:
++    name: darknet_rnn_forward_fusion
++    type: fusion
++    ev_input_channels: 3     # ← 用你自己的事件通道（TD+SD 合并后这里是 3）
++    img_input_channels: 3    # RGB 3 通道
++    enable_align: false      # demo 先关闭 align（跑通优先）
++    using_align_loss: false
++    memory_type: lstm
++    in_res_hw: [260, 346]    # 与 dataset.resolution_hw 保持一致
++  fpn:
++    name: PANet
++    in_channels: [128, 256, 512]
++    out_channels: 256
++  head:
++    name: yolox_head
++    in_channels: 256
++    num_classes: 10
++  postprocess:
++    confidence_threshold: 0.1
++    nms_threshold: 0.45
+diff --git a/config/modifier.py b/config/modifier.py
+index ff597f3..8d6599f 100644
+--- a/config/modifier.py
++++ b/config/modifier.py
+@@ -16,13 +16,15 @@ def dynamically_modify_train_config(config: DictConfig):
+         dataset_cfg = config.dataset
+ 
+         dataset_name = dataset_cfg.name
+-        assert dataset_name in {'pku_fusion', 'dsec'}
++        assert dataset_name in {'pku_fusion', 'dsec','rgb_tsd_png'}
+         dataset_hw = get_dataloading_hw(dataset_config=dataset_cfg)
+ 
+-        mdl_cfg = config.model
++        # "mdl_cfg" 指向 "好" 的配置
++        mdl_cfg = config.experiment.model
+ 
+         dataset_cfg.model_type = mdl_cfg.backbone.type
+         mdl_name = mdl_cfg.name
++        
+         if mdl_name == 'rnndet':
+             backbone_cfg = mdl_cfg.backbone
+             backbone_name = backbone_cfg.name
+@@ -44,21 +46,36 @@ def dynamically_modify_train_config(config: DictConfig):
+             else:
+                 print(f'{backbone_name=} not available')
+                 raise NotImplementedError
++                
++            # --- 这是修复的第1个点 ---
++            # 从 "mdl_cfg" (好配置) 中读取 num_classes
+             if dataset_name == 'pku_fusion':
+                 num_classes = 3
+             elif dataset_name == 'dsec':
+                 num_classes = 8
+-
++            elif dataset_name == 'rgb_tsd_png':
++                num_classes = mdl_cfg.head.get('num_classes', 10) # <--- 从 mdl_cfg 读取
++            
++            # 把 num_classes 应用到 "好" 的配置上
+             mdl_cfg.head.num_classes = num_classes
+             print(f'Set {num_classes=} for detection head')
+ 
+             if backbone_cfg.type == 'event' or backbone_cfg.type == 'frame':
+                 dataset_cfg.data_augmentation.random.unpair.prob = 0
+                 dataset_cfg.data_augmentation.stream.unpair.prob = 0
++        
++        # 这是 'if mdl_name == 'rnndet':' 对应的 else
+         else:
+             print(f'{mdl_name=} not available')
+             raise NotImplementedError
+-
++        
++        # --- 这是修复的第2个点 ---
++        # 在函数返回前，用 "好" 的配置覆盖 "坏" 的配置
++        # 确保这个赋值在 if/else 逻辑块 *外面*
++        config.model = config.experiment.model
++        config.hardware = config.experiment.hardware
++        config.logging.train.high_dim.enable = config.experiment.logging.train.high_dim.enable
++        config.logging.validation.high_dim.enable = config.experiment.logging.validation.high_dim.enable
+ 
+ def _get_modified_hw_multiple_of(hw: Tuple[int, int], multiple_of: int) -> Tuple[int, ...]:
+     assert isinstance(hw, tuple), f'{type(hw)=}, {hw=}'
+diff --git a/data/data_module/__pycache__/ev_img_data_moudle.cpython-311.pyc b/data/data_module/__pycache__/ev_img_data_moudle.cpython-311.pyc
+index ac3d235..3a3f7e0 100644
+Binary files a/data/data_module/__pycache__/ev_img_data_moudle.cpython-311.pyc and b/data/data_module/__pycache__/ev_img_data_moudle.cpython-311.pyc differ
+diff --git a/data/data_module/ev_img_data_moudle.py b/data/data_module/ev_img_data_moudle.py
+index 1b6c69d..08baf76 100644
+--- a/data/data_module/ev_img_data_moudle.py
++++ b/data/data_module/ev_img_data_moudle.py
+@@ -12,6 +12,8 @@ from data.ev_img_dataloader.dataset_streaming import build_streaming_dataset
+ from data.utils.spatial import get_dataloading_hw
+ from data.utils.types import DatasetMode, DatasetSamplingMode
+ 
++from data.ev_img_dataloader.tsinghua_custom_dataset import TsinghuaCustomDataset # <-- 添加这一行
++from data.lazy_loader import RgbTsdLazyDataset
+ 
+ def get_dataloader_kwargs(dataset: Union[Dataset, CustomConcatDataset],
+                           sampling_mode: DatasetSamplingMode,
+@@ -95,6 +97,9 @@ class DataModule(pl.LightningDataModule):
+         self.overall_num_workers_train = num_workers_train
+         self.overall_num_workers_eval = num_workers_eval
+ 
++        self.train_transforms = None
++        self.val_transforms = None
++
+         if self.eval_sampling_mode == DatasetSamplingMode.STREAM:
+             self.build_eval_dataset = partial(build_streaming_dataset,
+                                               batch_size=self.overall_batch_size_eval,
+@@ -109,6 +114,8 @@ class DataModule(pl.LightningDataModule):
+         self.sampling_mode_2_train_batch_size = dict()
+         self.validation_dataset = None
+         self.test_dataset = None
++        self.train_transforms = None
++        self.val_transforms = None
+ 
+     def get_dataloading_hw(self):
+         return get_dataloading_hw(dataset_config=self.dataset_config)
+@@ -138,46 +145,128 @@ class DataModule(pl.LightningDataModule):
+         print(f'[Train] Local batch size for:\nstream sampling:\t{bs_str}\nrandom sampling:\t{bs_rnd}\n'
+               f'[Train] Local num workers for:\nstream sampling:\t{workers_str}\nrandom sampling:\t{workers_rnd}')
+ 
++    # def setup(self, stage: Optional[str] = None) -> None:
++    #     if stage == 'fit':
++    #         if self.train_sampling_mode == DatasetSamplingMode.MIXED:
++    #             self.set_mixed_sampling_mode_variables_for_train()
++    #         else:
++    #             self.sampling_mode_2_train_workers[self.train_sampling_mode] = self.overall_num_workers_train
++    #             self.sampling_mode_2_train_batch_size[self.train_sampling_mode] = self.overall_batch_size_train
++    #         # This code is a bit hacky because at this point we not use DatasetSamplingMode.MIXED anymore
++    #         # because we split it up into random and streaming. DatasetSamplingMode.MIXED was just used to determine
++    #         # whether we use both or not.
++    #         if self.train_sampling_mode in (DatasetSamplingMode.RANDOM, DatasetSamplingMode.MIXED):
++    #             self.sampling_mode_2_dataset[DatasetSamplingMode.RANDOM] = \
++    #                 build_random_access_dataset(dataset_mode=DatasetMode.TRAIN, dataset_config=self.dataset_config)
++    #         if self.train_sampling_mode in (DatasetSamplingMode.STREAM, DatasetSamplingMode.MIXED):
++    #             self.sampling_mode_2_dataset[DatasetSamplingMode.STREAM] = \
++    #                 build_streaming_dataset(
++    #                     dataset_mode=DatasetMode.TRAIN, dataset_config=self.dataset_config,
++    #                     batch_size=self.sampling_mode_2_train_batch_size[DatasetSamplingMode.STREAM],
++    #                     num_workers=self.sampling_mode_2_train_workers[DatasetSamplingMode.STREAM])
++
++
++    #         self.validation_dataset = self.build_eval_dataset(dataset_mode=DatasetMode.VALIDATION,
++    #                                                           dataset_config=self.dataset_config)
++    #     elif stage == 'validate':
++    #         self.validation_dataset = self.build_eval_dataset(dataset_mode=DatasetMode.VALIDATION,
++    #                                                           dataset_config=self.dataset_config)
++    #     elif stage == 'test':
++    #         self.test_dataset = self.build_eval_dataset(dataset_mode=DatasetMode.TESTING,
++    #                                                     dataset_config=self.dataset_config)
++    #     else:
++    #         raise NotImplementedError
++# def setup(self, stage: Optional[str] = None) -> None:
++#     if stage == 'fit' or stage is None:
++#         train_img_path = self.dataset_config.train_img_path
++#         train_label_path = self.dataset_config.train_label_path
++#         self.train_dataset = TsinghuaCustomDataset(img_root=train_img_path, label_root=train_label_path)
++
++#         val_img_path = self.dataset_config.val_img_path
++#         val_label_path = self.dataset_config.val_label_path
++#         self.validation_dataset = TsinghuaCustomDataset(img_root=val_img_path, label_root=val_label_path)
++
++#         print("已成功加载tianmouc自定义数据集用于训练和验证。")
++
++#     if stage == 'test' or stage is None:
++#         test_img_path = self.dataset_config.test_img_path
++#         test_label_path = self.dataset_config.test_label_path
++#         if test_img_path is not None and test_label_path is not None:
++#             self.test_dataset = TsinghuaCustomDataset(img_root=test_img_path, label_root=test_label_path)
++#             print("已成功加载tianmouc自定义数据集用于测试。")
++
+     def setup(self, stage: Optional[str] = None) -> None:
+-        if stage == 'fit':
+-            if self.train_sampling_mode == DatasetSamplingMode.MIXED:
+-                self.set_mixed_sampling_mode_variables_for_train()
+-            else:
+-                self.sampling_mode_2_train_workers[self.train_sampling_mode] = self.overall_num_workers_train
+-                self.sampling_mode_2_train_batch_size[self.train_sampling_mode] = self.overall_batch_size_train
+-            # This code is a bit hacky because at this point we not use DatasetSamplingMode.MIXED anymore
+-            # because we split it up into random and streaming. DatasetSamplingMode.MIXED was just used to determine
+-            # whether we use both or not.
+-            if self.train_sampling_mode in (DatasetSamplingMode.RANDOM, DatasetSamplingMode.MIXED):
+-                self.sampling_mode_2_dataset[DatasetSamplingMode.RANDOM] = \
+-                    build_random_access_dataset(dataset_mode=DatasetMode.TRAIN, dataset_config=self.dataset_config)
+-            if self.train_sampling_mode in (DatasetSamplingMode.STREAM, DatasetSamplingMode.MIXED):
+-                self.sampling_mode_2_dataset[DatasetSamplingMode.STREAM] = \
+-                    build_streaming_dataset(
+-                        dataset_mode=DatasetMode.TRAIN, dataset_config=self.dataset_config,
+-                        batch_size=self.sampling_mode_2_train_batch_size[DatasetSamplingMode.STREAM],
+-                        num_workers=self.sampling_mode_2_train_workers[DatasetSamplingMode.STREAM])
+-
+-
+-            self.validation_dataset = self.build_eval_dataset(dataset_mode=DatasetMode.VALIDATION,
+-                                                              dataset_config=self.dataset_config)
+-        elif stage == 'validate':
+-            self.validation_dataset = self.build_eval_dataset(dataset_mode=DatasetMode.VALIDATION,
+-                                                              dataset_config=self.dataset_config)
+-        elif stage == 'test':
+-            self.test_dataset = self.build_eval_dataset(dataset_mode=DatasetMode.TESTING,
+-                                                        dataset_config=self.dataset_config)
++
++    
++    # --- 训练和验证阶段 ---
++        if stage == 'fit' or stage is None:
++            # 从 hydra config 中获取训练集路径
++            train_img_root = self.dataset_config.train_img_path
++            train_label_root = self.dataset_config.train_label_path
++
++            if train_img_root is None or train_label_root is None:
++                raise ValueError("训练配置中缺少 train_img_path 或 train_label_path")
++
++        # 实例化训练集 (传入数据增强)
++        self.train_dataset = RgbTsdLazyDataset(
++            img_root=train_img_root,
++            label_root=train_label_root,
++            transforms=self.train_transforms  # 假设你的 __init__ 中定义了 self.train_transforms
++        )
++        
++        # 从 hydra config 中获取验证集路径
++        val_img_root = self.dataset_config.val_img_path
++        val_label_root = self.dataset_config.val_label_path
++        
++        if val_img_root is None or val_label_root is None:
++            raise ValueError("训练配置中缺少 val_img_path 或 val_label_path")
++
++        # 实例化验证集 (传入数据增强)
++        self.validation_dataset = RgbTsdLazyDataset(
++            img_root=val_img_root,
++            label_root=val_label_root,
++            transforms=self.val_transforms # 假设你的 __init__ 中定义了 self.val_transforms
++        )
++        print("已成功加载RGB+TSD懒加载数据集用于训练和验证。")
++
++    # --- 测试阶段 ---
++        if stage == 'test' or stage is None:
++            test_img_root = self.dataset_config.test_img_path
++            test_label_root = self.dataset_config.test_label_path
++
++        test_img_root = None
++        test_label_root = None
++
++        # 仅当测试路径被提供时才加载测试集
++        if test_img_root is not None and test_label_root is not None:
++            self.test_dataset = RgbTsdLazyDataset(
++                img_root=test_img_root,
++                label_root=test_label_root,
++                transforms=self.test_transforms # 假设你的 __init__ 中定义了 self.test_transforms
++            )
++            print("已成功加载RGB+TSD懒加载数据集用于测试。")
+         else:
+-            raise NotImplementedError
++            print("未提供测试集路径，跳过加载测试集。")
+ 
+     def train_dataloader(self):
+         train_loaders = dict()
+         for sampling_mode, dataset in self.sampling_mode_2_dataset.items():
+-            train_loaders[sampling_mode] = DataLoader(
+-                **get_dataloader_kwargs(dataset=dataset, sampling_mode=sampling_mode, dataset_mode=DatasetMode.TRAIN,
+-                                        dataset_config=self.dataset_config,
+-                                        batch_size=self.sampling_mode_2_train_batch_size[sampling_mode],
+-                                        num_workers=self.sampling_mode_2_train_workers[sampling_mode]))
++
++        # --- 这是新的修改 ---
++        # 1. 先获取所有默认参数
++            kwargs = get_dataloader_kwargs(dataset=dataset, sampling_mode=sampling_mode, dataset_mode=DatasetMode.TRAIN,
++                                       dataset_config=self.dataset_config,
++                                       batch_size=self.sampling_mode_2_train_batch_size[sampling_mode],
++                                       num_workers=self.sampling_mode_2_train_workers[sampling_mode])
++
++        # 2. 如果是我们的数据集，就强行覆盖 collate_fn
++            if self.dataset_config.name == 'rgb_tsd_png':
++                kwargs['collate_fn'] = None # 使用 PyTorch 默认 collate
++
++        # 3. 把修正后的参数传入 DataLoader
++            train_loaders[sampling_mode] = DataLoader(**kwargs)
++        # --- 修改结束 ---
++
+         if len(train_loaders) == 1:
+             train_loaders = next(iter(train_loaders.values()))
+             # Returns a single dataloader.
+@@ -187,10 +276,21 @@ class DataModule(pl.LightningDataModule):
+         return train_loaders
+ 
+     def val_dataloader(self):
+-        return DataLoader(**get_dataloader_kwargs(
++        
++        # --- 这是新的修改 ---
++        # 1. 先获取所有默认参数
++        kwargs = get_dataloader_kwargs(
+             dataset=self.validation_dataset, sampling_mode=self.eval_sampling_mode, dataset_mode=DatasetMode.VALIDATION,
+             dataset_config=self.dataset_config, batch_size=self.overall_batch_size_eval,
+-            num_workers=self.overall_num_workers_eval))
++            num_workers=self.overall_num_workers_eval)
++        
++        # 2. 如果是我们的数据集，就强行覆盖 collate_fn
++        if self.dataset_config.name == 'rgb_tsd_png':
++            kwargs['collate_fn'] = None # 使用 PyTorch 默认 collate
++        
++        # 3. 把修正后的参数传入 DataLoader
++        return DataLoader(**kwargs)
++        # --- 修改结束 ---
+ 
+     def test_dataloader(self):
+         return DataLoader(**get_dataloader_kwargs(
+diff --git a/data/ev_img_dataloader/__pycache__/collate.cpython-311.pyc b/data/ev_img_dataloader/__pycache__/collate.cpython-311.pyc
+index b192f0b..dd7b6b0 100644
+Binary files a/data/ev_img_dataloader/__pycache__/collate.cpython-311.pyc and b/data/ev_img_dataloader/__pycache__/collate.cpython-311.pyc differ
+diff --git a/data/ev_img_dataloader/__pycache__/collate_from_pytorch.cpython-311.pyc b/data/ev_img_dataloader/__pycache__/collate_from_pytorch.cpython-311.pyc
+index ff2d445..d6a1cf1 100644
+Binary files a/data/ev_img_dataloader/__pycache__/collate_from_pytorch.cpython-311.pyc and b/data/ev_img_dataloader/__pycache__/collate_from_pytorch.cpython-311.pyc differ
+diff --git a/data/ev_img_dataloader/__pycache__/dataset_rnd.cpython-311.pyc b/data/ev_img_dataloader/__pycache__/dataset_rnd.cpython-311.pyc
+index 732cd8e..f84ce55 100644
+Binary files a/data/ev_img_dataloader/__pycache__/dataset_rnd.cpython-311.pyc and b/data/ev_img_dataloader/__pycache__/dataset_rnd.cpython-311.pyc differ
+diff --git a/data/ev_img_dataloader/__pycache__/dataset_streaming.cpython-311.pyc b/data/ev_img_dataloader/__pycache__/dataset_streaming.cpython-311.pyc
+index 49e5d99..e61ffcd 100644
+Binary files a/data/ev_img_dataloader/__pycache__/dataset_streaming.cpython-311.pyc and b/data/ev_img_dataloader/__pycache__/dataset_streaming.cpython-311.pyc differ
+diff --git a/data/ev_img_dataloader/__pycache__/labels.cpython-310.pyc b/data/ev_img_dataloader/__pycache__/labels.cpython-310.pyc
+index 2ba5dbf..56f7848 100644
+Binary files a/data/ev_img_dataloader/__pycache__/labels.cpython-310.pyc and b/data/ev_img_dataloader/__pycache__/labels.cpython-310.pyc differ
+diff --git a/data/ev_img_dataloader/__pycache__/labels.cpython-311.pyc b/data/ev_img_dataloader/__pycache__/labels.cpython-311.pyc
+index 04012bc..a26e3f7 100644
+Binary files a/data/ev_img_dataloader/__pycache__/labels.cpython-311.pyc and b/data/ev_img_dataloader/__pycache__/labels.cpython-311.pyc differ
+diff --git a/data/ev_img_dataloader/__pycache__/sequence_base.cpython-311.pyc b/data/ev_img_dataloader/__pycache__/sequence_base.cpython-311.pyc
+index 9e56c3d..5554893 100644
+Binary files a/data/ev_img_dataloader/__pycache__/sequence_base.cpython-311.pyc and b/data/ev_img_dataloader/__pycache__/sequence_base.cpython-311.pyc differ
+diff --git a/data/ev_img_dataloader/__pycache__/sequence_for_streaming.cpython-311.pyc b/data/ev_img_dataloader/__pycache__/sequence_for_streaming.cpython-311.pyc
+index 3439a41..8e7bd60 100644
+Binary files a/data/ev_img_dataloader/__pycache__/sequence_for_streaming.cpython-311.pyc and b/data/ev_img_dataloader/__pycache__/sequence_for_streaming.cpython-311.pyc differ
+diff --git a/data/ev_img_dataloader/__pycache__/sequence_rnd.cpython-311.pyc b/data/ev_img_dataloader/__pycache__/sequence_rnd.cpython-311.pyc
+index 3fb5546..3928587 100644
+Binary files a/data/ev_img_dataloader/__pycache__/sequence_rnd.cpython-311.pyc and b/data/ev_img_dataloader/__pycache__/sequence_rnd.cpython-311.pyc differ
+diff --git a/data/utils/__pycache__/augmentor.cpython-311.pyc b/data/utils/__pycache__/augmentor.cpython-311.pyc
+index d1867ba..d2e28a8 100644
+Binary files a/data/utils/__pycache__/augmentor.cpython-311.pyc and b/data/utils/__pycache__/augmentor.cpython-311.pyc differ
+diff --git a/data/utils/__pycache__/spatial.cpython-311.pyc b/data/utils/__pycache__/spatial.cpython-311.pyc
+index 794d5e5..5cf1f9f 100644
+Binary files a/data/utils/__pycache__/spatial.cpython-311.pyc and b/data/utils/__pycache__/spatial.cpython-311.pyc differ
+diff --git a/data/utils/__pycache__/stream_concat_datapipe.cpython-311.pyc b/data/utils/__pycache__/stream_concat_datapipe.cpython-311.pyc
+index 8373d42..ac23d0f 100644
+Binary files a/data/utils/__pycache__/stream_concat_datapipe.cpython-311.pyc and b/data/utils/__pycache__/stream_concat_datapipe.cpython-311.pyc differ
+diff --git a/data/utils/__pycache__/stream_sharded_datapipe.cpython-311.pyc b/data/utils/__pycache__/stream_sharded_datapipe.cpython-311.pyc
+index 9e0a80e..ba0367a 100644
+Binary files a/data/utils/__pycache__/stream_sharded_datapipe.cpython-311.pyc and b/data/utils/__pycache__/stream_sharded_datapipe.cpython-311.pyc differ
+diff --git a/data/utils/__pycache__/types.cpython-310.pyc b/data/utils/__pycache__/types.cpython-310.pyc
+index 8aa8a1f..ee211c1 100644
+Binary files a/data/utils/__pycache__/types.cpython-310.pyc and b/data/utils/__pycache__/types.cpython-310.pyc differ
+diff --git a/data/utils/__pycache__/types.cpython-311.pyc b/data/utils/__pycache__/types.cpython-311.pyc
+index 7eff725..d006bb2 100644
+Binary files a/data/utils/__pycache__/types.cpython-311.pyc and b/data/utils/__pycache__/types.cpython-311.pyc differ
+diff --git a/data/utils/spatial.py b/data/utils/spatial.py
+index cb94fda..8c2c6ca 100644
+--- a/data/utils/spatial.py
++++ b/data/utils/spatial.py
+@@ -4,12 +4,14 @@ from data.utils.types import DatasetType
+ 
+ _type_2_hw = {
+     DatasetType.PKU_FUSION: (260, 346),
+-    DatasetType.DSEC: (480, 640)
++    DatasetType.DSEC: (480, 640),
++    DatasetType.RGB_TSD_PNG: (256, 352)
+ }
+ 
+ _str_2_type = {
+     'pku_fusion': DatasetType.PKU_FUSION,
+-    'dsec': DatasetType.DSEC
++    'dsec': DatasetType.DSEC,
++    'rgb_tsd_png': DatasetType.RGB_TSD_PNG
+ }
+ 
+ 
+diff --git a/data/utils/types.py b/data/utils/types.py
+index ae6a230..c3f9d39 100644
+--- a/data/utils/types.py
++++ b/data/utils/types.py
+@@ -26,6 +26,7 @@ class DataType(Enum):
+ class DatasetType(Enum):
+     PKU_FUSION = auto()
+     DSEC = auto()
++    RGB_TSD_PNG = auto()
+ 
+ 
+ class DatasetMode(Enum):
+diff --git a/demo.py b/demo.py
+index 8721de7..71a8bee 100644
+--- a/demo.py
++++ b/demo.py
+@@ -1,234 +1,137 @@
+-import os
++# demo.py (最终健壮版)
+ 
++import os
++# --- 环境设置 (保持不变) ---
+ os.environ['CUDA_DEVICE_ORDER'] = 'PCI_BUS_ID'
+ os.environ["OMP_NUM_THREADS"] = "1"
+ os.environ["OPENBLAS_NUM_THREADS"] = "1"
+ os.environ["MKL_NUM_THREADS"] = "1"
+ os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
+ os.environ["NUMEXPR_NUM_THREADS"] = "1"
++
+ from pathlib import Path
+ import shutil
+ import torch
+ from torch.backends import cuda, cudnn
+-from callbacks.custom import get_ckpt_callback, get_viz_callback
+-cuda.matmul.allow_tf32 = True
+-cudnn.allow_tf32 = True
+-torch.multiprocessing.set_sharing_strategy('file_system')
+-from loggers.utils import get_wandb_logger, get_ckpt_path
+-
+ import hydra
+ from omegaconf import DictConfig, OmegaConf
+-import pytorch_lightning as pl
+-from pytorch_lightning.loggers import CSVLogger
+-from pytorch_lightning.callbacks import ModelSummary
+-
+-from config.modifier import dynamically_modify_train_config
+-from modules.utils.fetch import fetch_data_module, fetch_model_module
+-
+-import h5py
+-import hdf5plugin
+-import ipdb
+-import numpy as np
++from modules.utils.fetch import fetch_model_module
+ import cv2
++import numpy as np
+ from tqdm import tqdm
++import tifffile as tiff
+ 
+-def sort_key(filename):
+-    return int(filename.split('.')[0])
++cuda.matmul.allow_tf32 = True
++cudnn.allow_tf32 = True
++torch.multiprocessing.set_sharing_strategy('file_system')
+ 
+ 
+-@hydra.main(config_path='config', config_name='val', version_base='1.2')
++@hydra.main(config_path='config', config_name='demo_config', version_base='1.2')
+ def main(config: DictConfig):
+-    dynamically_modify_train_config(config)
+-    # Just to check whether config can be resolved
+     OmegaConf.to_container(config, resolve=True, throw_on_missing=True)
+-
+     print('------ Configuration ------')
+     print(OmegaConf.to_yaml(config))
+     print('---------------------------')
+ 
+-    gpus = config.hardware.gpus
+-    assert isinstance(gpus, int), 'no more than 1 GPU supported'
+-    gpus = 'cuda:0'
+-
+-    ckpt_path = Path(config.checkpoint)
+-
++    device = 'cuda:0' if config.hardware.gpus > 0 else 'cpu'
++    
+     module = fetch_model_module(config=config)
+-    module = module.load_from_checkpoint(str(ckpt_path), **{'full_config': config})
+-    module.set_model_to_gpus(gpus)
++    module.set_model_to_gpus(device)
+     module = module.eval()
+ 
+-    mode = 'pre'            # ['gt', 'pre']
+-    show_mode = 'mixed'       # ['event', 'rgb', 'mixed']
+-    h5_file = '/data2/zht/fusion_detection/PKU-H5-Process/freq_1_1/test/001_test_low_light'
+-
+-    ev_file = h5_file + '/event_representations_v2/stacked_histogram_dt=50_nbins=10/event_representations.h5'
+-    rgb_file = h5_file + '/labels_v2/images.h5'
+-
+-    labels_gt = h5_file + '/labels_v2/labels.npz'
+-    labels = np.load(labels_gt)['labels']
+-    frame_to_labels = np.load(labels_gt)['objframe_idx_2_label_idx']
+-    frame_to_ev = np.load(h5_file + '/event_representations_v2/stacked_histogram_dt=50_nbins=10/objframe_idx_2_repr_idx.npy')
+-
+-    if mode == 'pre':
+-        images_out_put_dir = 'predictions/images'
+-        video_out_put_dir = 'predictions/video'
+-    elif mode == 'gt':
+-        images_out_put_dir = 'pre_gt/images'
+-        video_out_put_dir = 'pre_gt/video'
+-
+-    if not os.path.exists(images_out_put_dir):
+-        os.makedirs(images_out_put_dir)
+-    else:
+-        shutil.rmtree(images_out_put_dir)
+-        os.makedirs(images_out_put_dir) 
+-
+-
+-    if not os.path.exists(video_out_put_dir):
+-        os.makedirs(video_out_put_dir)
+-    else:
+-        shutil.rmtree(video_out_put_dir)
+-        os.makedirs(video_out_put_dir)
++    tiff_data_dir = "/data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/images/train"
++    output_parent_dir = "./demo_output_final"
+ 
++    images_out_put_dir = os.path.join(output_parent_dir, 'images')
++    video_out_put_dir = os.path.join(output_parent_dir, 'video')
+ 
+-    ev_file = h5py.File(ev_file)
+-    rgb_file = h5py.File(rgb_file)
+-  
+-    event_frames = ev_file['data']
+-    rgb_frames = rgb_file['data'][1:]
++    if os.path.exists(output_parent_dir):
++        shutil.rmtree(output_parent_dir)
++    os.makedirs(images_out_put_dir)
++    os.makedirs(video_out_put_dir)
++    
++    tiff_files = sorted([f for f in os.listdir(tiff_data_dir) if f.endswith(('.tiff', '.tif'))])
++    if not tiff_files:
++        print(f"错误：在文件夹 {tiff_data_dir} 中没有找到任何 .tiff 文件。请检查路径。")
++        return
+ 
+     bbox_color = (0, 255, 0)
+-    # bbox_color = (255, 255, 255)
+-    unknown_color = (0, 255, 255)
+-
+     pre_state = None
+ 
+-    for frame_index in tqdm(range(event_frames.shape[0])):
+-        # single_frame_shown = (event_frames[frame_index].sum(axis=0) * 60).astype(np.uint8)
+-        # single_frame_shown = cv2.cvtColor(single_frame_shown, cv2.COLOR_GRAY2BGR)
+-
+-        ev_pr = event_frames[frame_index]
+-        rgb_pr = rgb_frames[frame_index]
+-
+-        num_bins = int(ev_pr.shape[0] / 2)
+-        height = int(ev_pr.shape[1])
+-        width = int(ev_pr.shape[2])
+-        ev_pr = np.transpose(ev_pr, (1, 2, 0))
+-     
+-        frame = np.zeros((height, width, 3), dtype=np.uint8) 
+-
+-        for i in range(num_bins):
+-            pos_image = (ev_pr[:, :, i + num_bins]).astype(np.uint8)
+-            neg_image = (ev_pr[:, :, i]).astype(np.uint8)
+-            pos_image = cv2.equalizeHist(pos_image)
+-            neg_image = cv2.equalizeHist(neg_image)
+-            image = np.concatenate((neg_image[..., None], np.zeros((height, width, 1), dtype=np.uint8), pos_image[..., None]), axis=-1)
+-            frame = np.add(frame, image)  
+-
+-        if show_mode == 'event':
+-            single_frame_shown = frame * 255.0
+-        elif show_mode == 'rgb':
+-            single_frame_shown = rgb_pr
+-
+-        elif show_mode == 'mixed':
+-            rgb_pr_show = rgb_pr.copy() # .astype(float) * 2.0
+-            for i in range(num_bins):
+-                pos_image = (ev_pr[:, :, i + num_bins]).astype(np.uint8)
+-                neg_image = (ev_pr[:, :, i]).astype(np.uint8)
+-                pos_image = cv2.equalizeHist(pos_image)
+-                neg_image = cv2.equalizeHist(neg_image)
+-                ev_image = np.concatenate((neg_image[..., None], np.zeros((height, width, 1), dtype=np.uint8), pos_image[..., None]), axis=-1)
+-                rgb_pr_show = np.add(rgb_pr_show, ev_image*30)
+-            single_frame_shown = rgb_pr_show
+-
+-        event_frame = torch.tensor(event_frames[frame_index]).unsqueeze(0)
+-
+-        rgb_frame = torch.tensor(rgb_pr).permute(2,0,1).unsqueeze(0)
+-
+-  
+-        event_frame = event_frame.to(gpus)
+-        rgb_frame = rgb_frame.to(gpus)
+-
+-        width = event_frame.shape[3]
+-        height = event_frame.shape[2]
+-
+-        if mode == 'gt':
+-            if frame_index in frame_to_ev:
+-                rgb_frame_index = int(np.where(frame_to_ev == frame_index)[0])
+-                # print('rgb_frame_index{}, len(frame_to_ev){}'.format(rgb_frame_index, len(frame_to_ev)))
+-                if rgb_frame_index+1 < len(frame_to_ev):
+-                    results = labels[frame_to_labels[rgb_frame_index]:frame_to_labels[rgb_frame_index+1]]
+-                else:
+-                    results = labels[frame_to_labels[rgb_frame_index]:]
+-            else:
+-                results = []
+-
+-
+-        elif mode == 'pre':
+-            with torch.inference_mode():
+-                results, pre_state = module.forward(event_frame, rgb_frame, pre_state)
+-                results = results[0]
+-        if results is None:
++    print(f"开始处理文件夹中的 {len(tiff_files)} 个TIFF文件...")
++    for tiff_filename in tqdm(tiff_files):
++        tiff_path = os.path.join(tiff_data_dir, tiff_filename)
++        image_6ch_chw = tiff.imread(tiff_path)
++        
++        target_h, target_w = config.model.backbone.in_res_hw
++        dsize = (target_w, target_h)
++
++        image_6ch_hwc = np.transpose(image_6ch_chw, (1, 2, 0))
++        resized_image_6ch_hwc = cv2.resize(image_6ch_hwc, dsize, interpolation=cv2.INTER_LINEAR)
++        resized_image_6ch_chw = np.transpose(resized_image_6ch_hwc, (2, 0, 1))
++        tensor_6ch_chw = torch.from_numpy(resized_image_6ch_chw).float()
++
++        rgb_tensor_chw = tensor_6ch_chw[0:3, :, :]
++        event_tensor_chw = tensor_6ch_chw[3:6, :, :]
++        
++        rgb_frame_for_model = rgb_tensor_chw.unsqueeze(0).to(device)
++        event_frame_for_model = event_tensor_chw.unsqueeze(0).to(device)
++        
++        with torch.inference_mode():
++            # module.forward 返回的是一个元组 (pred_processed, states)
++            # pred_processed 是一个列表，长度为batch_size，每个元素可能是 Tensor 或 None
++            pred_processed, pre_state = module.forward(event_frame_for_model, rgb_frame_for_model, pre_state)
++
++        # vvvvvvvvvv 【【【【 唯一的、最终的修正 】】】】 vvvvvvvvvv
++        # 健壮地处理模型输出
++        # 1. 检查 pred_processed 是否为 None (虽然不太可能，但保险起见)
++        if pred_processed is None:
+             results = []
+-
+-        if len(results) > 0: 
+-            for each_bbox in results: 
+-
+-                if mode == 'gt':
+-          
+-                    x1, y1 = list(each_bbox)[1:3]
+-                    w, h = list(each_bbox)[3:5]
++        else:
++            # 2. 从列表中取出第一个（也是唯一一个）结果
++            #    因为我们的 batch_size 是 1
++            results_for_image = pred_processed[0]
+             
+-                    x2, y2 = x1+w, y1+h
+-                    confidence = 1.0
+-                    label_id = int(list(each_bbox)[5])
+-
+-                    if label_id == 0 or label_id == 1 or label_id == 2 or label_id == 3 or label_id == 4:
+-                        color = bbox_color
+-                    else:
+-                        color = unknown_color
+-
+-                elif mode == 'pre':
+-
+-                    x1, y1, x2, y2 = list(each_bbox)[0:4]
+-                    confidence = round(float(list(each_bbox)[4]), 2)
+-
+-                x1, y1, x2, y2 = int(x1), int(y1), int(x2), int(y2)
+-                abs_ =int(abs(y1-y2) * abs(x1-x2))
+-                if abs(y1-y2) * abs(x1-x2) < 200:
+-                    continue
+-
++            # 3. 检查这个结果是否为 None，如果是，则视为空列表
++            if results_for_image is None:
++                results = []
++            else:
++                results = results_for_image
++        # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++        
++        single_frame_shown = rgb_tensor_chw.permute(1, 2, 0).cpu().numpy().astype(np.uint8).copy()
++        single_frame_shown = cv2.cvtColor(single_frame_shown, cv2.COLOR_BGR2RGB)
++        height, width, _ = single_frame_shown.shape
++        
++        if len(results) > 0:
++            for each_bbox in results:
++                x1, y1, x2, y2 = map(int, each_bbox[0:4])
++                confidence = round(float(each_bbox[4]), 2)
++                if abs(y1 - y2) * abs(x1 - x2) < 200: continue
+                 thickness = 2
+-                if mode == 'pre':
+-                    cv2.rectangle(single_frame_shown, (x1, y1), (x2, y2), bbox_color, thickness)
+-                    cv2.putText(single_frame_shown, str(confidence), (x1, y1 - 5), cv2.FONT_HERSHEY_SIMPLEX, 0.5, bbox_color, thickness)
+-                elif mode == 'gt':
+-                    cv2.rectangle(single_frame_shown, (x1, y1), (x2, y2), color, thickness)
+-                    #cv2.putText(single_frame_shown, str(confidence), (x1, y1 - 5), cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, thickness)
+-
+-        output_file_path = images_out_put_dir + '/{}.png'.format(frame_index)
+-
++                cv2.rectangle(single_frame_shown, (x1, y1), (x2, y2), bbox_color, thickness)
++                cv2.putText(single_frame_shown, str(confidence), (x1, y1 - 5), cv2.FONT_HERSHEY_SIMPLEX, 0.5, bbox_color, thickness)
++        
++        output_file_path = os.path.join(images_out_put_dir, f'{os.path.splitext(tiff_filename)[0]}.png')
+         cv2.imwrite(output_file_path, single_frame_shown)
++
++    print("所有帧处理完毕，开始合成为视频...")
++    # 对输出的png也进行字母排序
++    images_for_video = sorted([img for img in os.listdir(images_out_put_dir) if img.endswith(".png")])
+     
+-    images = [img for img in os.listdir(images_out_put_dir) if img.endswith(".png")]
+-    images.sort(key=sort_key)
+-    video_name = video_out_put_dir + '/output_video.avi'
+-    fps = 60
+-    frame_size = (width, height) 
+-    fourcc = cv2.VideoWriter_fourcc(*'XVID') 
+-    video_writer = cv2.VideoWriter(video_name, fourcc, fps, frame_size)  
+-
+-    for image in images:
++    video_name = os.path.join(video_out_put_dir, 'output_video.avi')
++    fps = 25
++    frame_size = (width, height)
++    fourcc = cv2.VideoWriter_fourcc(*'XVID')
++    video_writer = cv2.VideoWriter(video_name, fourcc, fps, frame_size)
++
++    for image in images_for_video:
+         image_path = os.path.join(images_out_put_dir, image)
+         frame = cv2.imread(image_path)
+         video_writer.write(frame)
+ 
+     video_writer.release()
+-    print('Save the video in {}'.format(video_name))
+-    
++    print(f'成功保存视频: {video_name}')
+ 
+-    
+ if __name__ == '__main__':
+-    main()
+-
+-
+-
++    main()
+\ No newline at end of file
+diff --git a/loggers/__pycache__/utils.cpython-311.pyc b/loggers/__pycache__/utils.cpython-311.pyc
+index aff9db1..a2d434f 100644
+Binary files a/loggers/__pycache__/utils.cpython-311.pyc and b/loggers/__pycache__/utils.cpython-311.pyc differ
+diff --git a/loggers/__pycache__/wandb_logger.cpython-310.pyc b/loggers/__pycache__/wandb_logger.cpython-310.pyc
+index 47fd679..4023957 100644
+Binary files a/loggers/__pycache__/wandb_logger.cpython-310.pyc and b/loggers/__pycache__/wandb_logger.cpython-310.pyc differ
+diff --git a/loggers/__pycache__/wandb_logger.cpython-311.pyc b/loggers/__pycache__/wandb_logger.cpython-311.pyc
+index a35ccf8..29c1fd0 100644
+Binary files a/loggers/__pycache__/wandb_logger.cpython-311.pyc and b/loggers/__pycache__/wandb_logger.cpython-311.pyc differ
+diff --git a/models/detection/recurrent_backbone/__pycache__/__init__.cpython-311.pyc b/models/detection/recurrent_backbone/__pycache__/__init__.cpython-311.pyc
+index 70ed82e..2f67bc8 100644
+Binary files a/models/detection/recurrent_backbone/__pycache__/__init__.cpython-311.pyc and b/models/detection/recurrent_backbone/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/models/detection/recurrent_backbone/__pycache__/base.cpython-311.pyc b/models/detection/recurrent_backbone/__pycache__/base.cpython-311.pyc
+index 67ede65..bb30da0 100644
+Binary files a/models/detection/recurrent_backbone/__pycache__/base.cpython-311.pyc and b/models/detection/recurrent_backbone/__pycache__/base.cpython-311.pyc differ
+diff --git a/models/detection/recurrent_backbone/__pycache__/darknet_rnn_forward_fusion.cpython-311.pyc b/models/detection/recurrent_backbone/__pycache__/darknet_rnn_forward_fusion.cpython-311.pyc
+index 33619d7..9a9daff 100644
+Binary files a/models/detection/recurrent_backbone/__pycache__/darknet_rnn_forward_fusion.cpython-311.pyc and b/models/detection/recurrent_backbone/__pycache__/darknet_rnn_forward_fusion.cpython-311.pyc differ
+diff --git a/models/detection/recurrent_backbone/darknet_rnn_forward_fusion.py b/models/detection/recurrent_backbone/darknet_rnn_forward_fusion.py
+index 5798b23..9c9fe2c 100644
+--- a/models/detection/recurrent_backbone/darknet_rnn_forward_fusion.py
++++ b/models/detection/recurrent_backbone/darknet_rnn_forward_fusion.py
+@@ -164,6 +164,11 @@ class RNNDetector(BaseDetector):
+         output: Dict[int, FeatureMap] = {}
+         for stage_idx, stage in enumerate(self.stages):
+             if stage_idx == 0:
++
++
++                print(f"DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): {ev_input.shape}")# changedpart
++
++                
+                 x, state, loss_align, feature_alighed, feature_unalighed = stage(ev_input, img_input, prev_states[stage_idx], token_mask if stage_idx == 0 else None, drift=drift)
+             else:
+                 x, state = stage(x, prev_states[stage_idx], token_mask if stage_idx == 0 else None)
+@@ -341,18 +346,25 @@ class RNNFusionDetectorStage(nn.Module):
+                 token_mask: Optional[th.Tensor] = None) \
+             -> Tuple[FeatureMap, LstmState]:
+ 
++
++        print(f"DEBUG: Shape entering ev_initial_layers: {ev_input.shape}") # changedpart
++
++
+         ev_input = self.ev_initial_layers(ev_input)
+         img_input = self.img_initial_layers(img_input)
+ 
++        # vvvvvvvvvv 【【【【 REPLACE THE OLD IF/ELSE BLOCK WITH THIS 】】】】 vvvvvvvvvv
+         if self.enable_align:
+             img_input_aligned = self.align_block(img_input, ev_input)
+-            
+-            if self.using_aligned_loss:
+-                img_unaligned = self.align_block(img_input, ev_input, offset=0)
+-            else:
+-                img_unaligned = None
+         else:
+-            img_input_aligned == None
++            img_input_aligned = img_input  # If not aligning, use the original image features
++
++            # We need a placeholder for img_unaligned for the return statement
++        if self.using_aligned_loss and self.enable_align:
++            img_unaligned = self.align_block(img_input, ev_input, offset=0)
++        else:
++            img_unaligned = None  # Ensure it's always defined
++        # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  
+             
+         if self.enable_blur_aug:
+             img_input = self.blur_aug(img_input, ratio=2)
+@@ -408,11 +420,12 @@ class RNNDetectorStage(nn.Module):
+ 
+         self.base_depth = 3
+ 
+-        if dim_in < 256:
+-            self.darknet_layer = self.make_group_layer(dim_in, stage_dim)
+-
+-        elif dim_in == 256:
++        # 改动的地方
++        if dim_in == 256:
+             self.darknet_layer = self.make_spp_block(dim_in, stage_dim)
++        else:
++            self.darknet_layer = self.make_group_layer(dim_in, stage_dim)
++        
+ 
+ 
+         if memory_type == 'lstm':
+diff --git a/models/detection/yolox/models/__pycache__/__init__.cpython-311.pyc b/models/detection/yolox/models/__pycache__/__init__.cpython-311.pyc
+index 6d1297e..6932628 100644
+Binary files a/models/detection/yolox/models/__pycache__/__init__.cpython-311.pyc and b/models/detection/yolox/models/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/models/detection/yolox/models/__pycache__/losses.cpython-311.pyc b/models/detection/yolox/models/__pycache__/losses.cpython-311.pyc
+index 64eec35..56bd95a 100644
+Binary files a/models/detection/yolox/models/__pycache__/losses.cpython-311.pyc and b/models/detection/yolox/models/__pycache__/losses.cpython-311.pyc differ
+diff --git a/models/detection/yolox/models/__pycache__/network_blocks.cpython-311.pyc b/models/detection/yolox/models/__pycache__/network_blocks.cpython-311.pyc
+index 82ec4eb..f82d116 100644
+Binary files a/models/detection/yolox/models/__pycache__/network_blocks.cpython-311.pyc and b/models/detection/yolox/models/__pycache__/network_blocks.cpython-311.pyc differ
+diff --git a/models/detection/yolox/models/__pycache__/yolo_head.cpython-311.pyc b/models/detection/yolox/models/__pycache__/yolo_head.cpython-311.pyc
+index eed334f..5f90426 100644
+Binary files a/models/detection/yolox/models/__pycache__/yolo_head.cpython-311.pyc and b/models/detection/yolox/models/__pycache__/yolo_head.cpython-311.pyc differ
+diff --git a/models/detection/yolox/utils/__pycache__/__init__.cpython-311.pyc b/models/detection/yolox/utils/__pycache__/__init__.cpython-311.pyc
+index 345fff3..496d46b 100644
+Binary files a/models/detection/yolox/utils/__pycache__/__init__.cpython-311.pyc and b/models/detection/yolox/utils/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/models/detection/yolox/utils/__pycache__/boxes.cpython-311.pyc b/models/detection/yolox/utils/__pycache__/boxes.cpython-311.pyc
+index 53dbef4..ee16f76 100644
+Binary files a/models/detection/yolox/utils/__pycache__/boxes.cpython-311.pyc and b/models/detection/yolox/utils/__pycache__/boxes.cpython-311.pyc differ
+diff --git a/models/detection/yolox/utils/__pycache__/compat.cpython-311.pyc b/models/detection/yolox/utils/__pycache__/compat.cpython-311.pyc
+index 71d5628..f1c798f 100644
+Binary files a/models/detection/yolox/utils/__pycache__/compat.cpython-311.pyc and b/models/detection/yolox/utils/__pycache__/compat.cpython-311.pyc differ
+diff --git a/models/detection/yolox_extension/models/__pycache__/__init__.cpython-311.pyc b/models/detection/yolox_extension/models/__pycache__/__init__.cpython-311.pyc
+index 7d01afb..b932fc1 100644
+Binary files a/models/detection/yolox_extension/models/__pycache__/__init__.cpython-311.pyc and b/models/detection/yolox_extension/models/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/models/detection/yolox_extension/models/__pycache__/build.cpython-311.pyc b/models/detection/yolox_extension/models/__pycache__/build.cpython-311.pyc
+index fed6977..21a0165 100644
+Binary files a/models/detection/yolox_extension/models/__pycache__/build.cpython-311.pyc and b/models/detection/yolox_extension/models/__pycache__/build.cpython-311.pyc differ
+diff --git a/models/detection/yolox_extension/models/__pycache__/detector_fusion.cpython-311.pyc b/models/detection/yolox_extension/models/__pycache__/detector_fusion.cpython-311.pyc
+index d13e225..cddcc5a 100644
+Binary files a/models/detection/yolox_extension/models/__pycache__/detector_fusion.cpython-311.pyc and b/models/detection/yolox_extension/models/__pycache__/detector_fusion.cpython-311.pyc differ
+diff --git a/models/detection/yolox_extension/models/__pycache__/yolo_pafpn.cpython-311.pyc b/models/detection/yolox_extension/models/__pycache__/yolo_pafpn.cpython-311.pyc
+index 5b6fb7d..6c74a38 100644
+Binary files a/models/detection/yolox_extension/models/__pycache__/yolo_pafpn.cpython-311.pyc and b/models/detection/yolox_extension/models/__pycache__/yolo_pafpn.cpython-311.pyc differ
+diff --git a/models/layers/__pycache__/rnn.cpython-311.pyc b/models/layers/__pycache__/rnn.cpython-311.pyc
+index 3c22100..8c9b97a 100644
+Binary files a/models/layers/__pycache__/rnn.cpython-311.pyc and b/models/layers/__pycache__/rnn.cpython-311.pyc differ
+diff --git a/models/layers/align_and_fusion/__pycache__/EgF.cpython-311.pyc b/models/layers/align_and_fusion/__pycache__/EgF.cpython-311.pyc
+index 28b8d61..9a0addb 100644
+Binary files a/models/layers/align_and_fusion/__pycache__/EgF.cpython-311.pyc and b/models/layers/align_and_fusion/__pycache__/EgF.cpython-311.pyc differ
+diff --git a/models/layers/align_and_fusion/__pycache__/adain.cpython-311.pyc b/models/layers/align_and_fusion/__pycache__/adain.cpython-311.pyc
+index 6b1988d..38ed66f 100644
+Binary files a/models/layers/align_and_fusion/__pycache__/adain.cpython-311.pyc and b/models/layers/align_and_fusion/__pycache__/adain.cpython-311.pyc differ
+diff --git a/models/layers/align_and_fusion/__pycache__/align.cpython-311.pyc b/models/layers/align_and_fusion/__pycache__/align.cpython-311.pyc
+index 003c096..ba2b162 100644
+Binary files a/models/layers/align_and_fusion/__pycache__/align.cpython-311.pyc and b/models/layers/align_and_fusion/__pycache__/align.cpython-311.pyc differ
+diff --git a/models/layers/align_and_fusion/__pycache__/cbam.cpython-311.pyc b/models/layers/align_and_fusion/__pycache__/cbam.cpython-311.pyc
+index e5067d4..fbbdd41 100644
+Binary files a/models/layers/align_and_fusion/__pycache__/cbam.cpython-311.pyc and b/models/layers/align_and_fusion/__pycache__/cbam.cpython-311.pyc differ
+diff --git a/models/layers/align_and_fusion/__pycache__/cross_mamba.cpython-311.pyc b/models/layers/align_and_fusion/__pycache__/cross_mamba.cpython-311.pyc
+index 4cbc9d1..b920ee0 100644
+Binary files a/models/layers/align_and_fusion/__pycache__/cross_mamba.cpython-311.pyc and b/models/layers/align_and_fusion/__pycache__/cross_mamba.cpython-311.pyc differ
+diff --git a/models/layers/align_and_fusion/__pycache__/fusion.cpython-311.pyc b/models/layers/align_and_fusion/__pycache__/fusion.cpython-311.pyc
+index 66ddb5b..843499b 100644
+Binary files a/models/layers/align_and_fusion/__pycache__/fusion.cpython-311.pyc and b/models/layers/align_and_fusion/__pycache__/fusion.cpython-311.pyc differ
+diff --git a/models/layers/darknet/__pycache__/backbone.cpython-311.pyc b/models/layers/darknet/__pycache__/backbone.cpython-311.pyc
+index 55a20e0..0e93175 100644
+Binary files a/models/layers/darknet/__pycache__/backbone.cpython-311.pyc and b/models/layers/darknet/__pycache__/backbone.cpython-311.pyc differ
+diff --git a/models/layers/darknet/__pycache__/corr_extract.cpython-311.pyc b/models/layers/darknet/__pycache__/corr_extract.cpython-311.pyc
+index ff3a599..2f507a1 100644
+Binary files a/models/layers/darknet/__pycache__/corr_extract.cpython-311.pyc and b/models/layers/darknet/__pycache__/corr_extract.cpython-311.pyc differ
+diff --git a/models/layers/darknet/__pycache__/modules.cpython-311.pyc b/models/layers/darknet/__pycache__/modules.cpython-311.pyc
+index 8d097cd..5c1792c 100644
+Binary files a/models/layers/darknet/__pycache__/modules.cpython-311.pyc and b/models/layers/darknet/__pycache__/modules.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/__pycache__/__init__.cpython-311.pyc b/models/layers/maxvit/__pycache__/__init__.cpython-311.pyc
+index b263d6e..83d3ff4 100644
+Binary files a/models/layers/maxvit/__pycache__/__init__.cpython-311.pyc and b/models/layers/maxvit/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/__pycache__/maxvit.cpython-311.pyc b/models/layers/maxvit/__pycache__/maxvit.cpython-311.pyc
+index 0e29f84..626e591 100644
+Binary files a/models/layers/maxvit/__pycache__/maxvit.cpython-311.pyc and b/models/layers/maxvit/__pycache__/maxvit.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/__init__.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/__init__.cpython-311.pyc
+index 1880b83..a3eefaf 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/__init__.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/activations.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/activations.cpython-311.pyc
+index 3d4c4dd..af78300 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/activations.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/activations.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/activations_jit.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/activations_jit.cpython-311.pyc
+index 45dbf97..ecc9298 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/activations_jit.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/activations_jit.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/activations_me.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/activations_me.cpython-311.pyc
+index 5b852ba..c943ff2 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/activations_me.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/activations_me.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/adaptive_avgmax_pool.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/adaptive_avgmax_pool.cpython-311.pyc
+index 2f15ea5..3eb0212 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/adaptive_avgmax_pool.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/adaptive_avgmax_pool.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/blur_pool.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/blur_pool.cpython-311.pyc
+index 2d91913..e0bc545 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/blur_pool.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/blur_pool.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/bottleneck_attn.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/bottleneck_attn.cpython-311.pyc
+index 32d4335..bd5fc77 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/bottleneck_attn.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/bottleneck_attn.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/cbam.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/cbam.cpython-311.pyc
+index 0024cb3..34895ed 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/cbam.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/cbam.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/classifier.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/classifier.cpython-311.pyc
+index 365bf4f..48b0fc2 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/classifier.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/classifier.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/cond_conv2d.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/cond_conv2d.cpython-311.pyc
+index 07a849f..a385eba 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/cond_conv2d.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/cond_conv2d.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/config.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/config.cpython-311.pyc
+index 1818825..eec0110 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/config.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/config.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/conv2d_same.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/conv2d_same.cpython-311.pyc
+index 5421d96..5afa5a3 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/conv2d_same.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/conv2d_same.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/conv_bn_act.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/conv_bn_act.cpython-311.pyc
+index ae2f0dd..2e5e7d2 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/conv_bn_act.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/conv_bn_act.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/create_act.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/create_act.cpython-311.pyc
+index f00322d..090aef1 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/create_act.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/create_act.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/create_attn.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/create_attn.cpython-311.pyc
+index 8d38dd1..b7216a7 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/create_attn.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/create_attn.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/create_conv2d.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/create_conv2d.cpython-311.pyc
+index 5d33a7b..a42e0e1 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/create_conv2d.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/create_conv2d.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/create_norm.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/create_norm.cpython-311.pyc
+index c5cb571..cf64ef2 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/create_norm.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/create_norm.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/create_norm_act.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/create_norm_act.cpython-311.pyc
+index 9a230cf..66838d6 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/create_norm_act.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/create_norm_act.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/drop.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/drop.cpython-311.pyc
+index d857bb4..472d33e 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/drop.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/drop.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/eca.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/eca.cpython-311.pyc
+index dc0d429..3e564f3 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/eca.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/eca.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/evo_norm.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/evo_norm.cpython-311.pyc
+index 4f77508..0681f71 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/evo_norm.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/evo_norm.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/fast_norm.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/fast_norm.cpython-311.pyc
+index ba7174f..fc44f80 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/fast_norm.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/fast_norm.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/filter_response_norm.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/filter_response_norm.cpython-311.pyc
+index a860b2c..bb76bea 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/filter_response_norm.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/filter_response_norm.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/gather_excite.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/gather_excite.cpython-311.pyc
+index 9918b22..7eacb6f 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/gather_excite.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/gather_excite.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/global_context.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/global_context.cpython-311.pyc
+index 6dd7463..bdf0c08 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/global_context.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/global_context.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/halo_attn.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/halo_attn.cpython-311.pyc
+index 5c6eb84..fa40eb8 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/halo_attn.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/halo_attn.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/helpers.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/helpers.cpython-311.pyc
+index 00b12b3..54fa875 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/helpers.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/helpers.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/inplace_abn.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/inplace_abn.cpython-311.pyc
+index ff8ec48..60de931 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/inplace_abn.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/inplace_abn.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/lambda_layer.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/lambda_layer.cpython-311.pyc
+index 46a3aea..b38e3e5 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/lambda_layer.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/lambda_layer.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/linear.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/linear.cpython-311.pyc
+index c75277a..bc56889 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/linear.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/linear.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/mixed_conv2d.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/mixed_conv2d.cpython-311.pyc
+index 26e58ff..46acded 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/mixed_conv2d.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/mixed_conv2d.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/mlp.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/mlp.cpython-311.pyc
+index 40bdd35..d591726 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/mlp.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/mlp.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/non_local_attn.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/non_local_attn.cpython-311.pyc
+index 06fcc6a..c26ed89 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/non_local_attn.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/non_local_attn.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/norm.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/norm.cpython-311.pyc
+index 9a7a125..5dd10de 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/norm.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/norm.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/norm_act.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/norm_act.cpython-311.pyc
+index b214964..41846f0 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/norm_act.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/norm_act.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/padding.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/padding.cpython-311.pyc
+index ccf7689..7e0520a 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/padding.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/padding.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/patch_embed.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/patch_embed.cpython-311.pyc
+index bbbdf11..352c45f 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/patch_embed.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/patch_embed.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/pool2d_same.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/pool2d_same.cpython-311.pyc
+index c482540..75b16f6 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/pool2d_same.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/pool2d_same.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/selective_kernel.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/selective_kernel.cpython-311.pyc
+index a12da3d..96c366e 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/selective_kernel.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/selective_kernel.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/separable_conv.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/separable_conv.cpython-311.pyc
+index 9c165df..b6aa8e1 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/separable_conv.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/separable_conv.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/space_to_depth.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/space_to_depth.cpython-311.pyc
+index 3fd3835..077a926 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/space_to_depth.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/space_to_depth.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/split_attn.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/split_attn.cpython-311.pyc
+index 2f9872b..bc86610 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/split_attn.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/split_attn.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/split_batchnorm.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/split_batchnorm.cpython-311.pyc
+index 04e1c15..e55b8ca 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/split_batchnorm.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/split_batchnorm.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/squeeze_excite.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/squeeze_excite.cpython-311.pyc
+index 5ba3920..2fb3e52 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/squeeze_excite.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/squeeze_excite.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/std_conv.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/std_conv.cpython-311.pyc
+index 15289f2..a6f0562 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/std_conv.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/std_conv.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/test_time_pool.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/test_time_pool.cpython-311.pyc
+index c24bd51..8b46937 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/test_time_pool.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/test_time_pool.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/trace_utils.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/trace_utils.cpython-311.pyc
+index 92b0138..0fcb34f 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/trace_utils.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/trace_utils.cpython-311.pyc differ
+diff --git a/models/layers/maxvit/layers/__pycache__/weight_init.cpython-311.pyc b/models/layers/maxvit/layers/__pycache__/weight_init.cpython-311.pyc
+index 7b77567..6d48c85 100644
+Binary files a/models/layers/maxvit/layers/__pycache__/weight_init.cpython-311.pyc and b/models/layers/maxvit/layers/__pycache__/weight_init.cpython-311.pyc differ
+diff --git a/models/layers/s5/__pycache__/__init__.cpython-311.pyc b/models/layers/s5/__pycache__/__init__.cpython-311.pyc
+index 82da038..4da20a5 100644
+Binary files a/models/layers/s5/__pycache__/__init__.cpython-311.pyc and b/models/layers/s5/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/models/layers/s5/__pycache__/jax_func.cpython-311.pyc b/models/layers/s5/__pycache__/jax_func.cpython-311.pyc
+index cba560e..11c4889 100644
+Binary files a/models/layers/s5/__pycache__/jax_func.cpython-311.pyc and b/models/layers/s5/__pycache__/jax_func.cpython-311.pyc differ
+diff --git a/models/layers/s5/__pycache__/s5_init.cpython-311.pyc b/models/layers/s5/__pycache__/s5_init.cpython-311.pyc
+index 9ced0d6..9e3a6d4 100644
+Binary files a/models/layers/s5/__pycache__/s5_init.cpython-311.pyc and b/models/layers/s5/__pycache__/s5_init.cpython-311.pyc differ
+diff --git a/models/layers/s5/__pycache__/s5_model.cpython-311.pyc b/models/layers/s5/__pycache__/s5_model.cpython-311.pyc
+index c7ba03d..3634ea6 100644
+Binary files a/models/layers/s5/__pycache__/s5_model.cpython-311.pyc and b/models/layers/s5/__pycache__/s5_model.cpython-311.pyc differ
+diff --git a/modules/__pycache__/detection_fusion.cpython-311.pyc b/modules/__pycache__/detection_fusion.cpython-311.pyc
+index 42e7383..2808bcd 100644
+Binary files a/modules/__pycache__/detection_fusion.cpython-311.pyc and b/modules/__pycache__/detection_fusion.cpython-311.pyc differ
+diff --git a/modules/detection_fusion.py b/modules/detection_fusion.py
+index 7b7edca..7aadefa 100644
+--- a/modules/detection_fusion.py
++++ b/modules/detection_fusion.py
+@@ -125,10 +125,10 @@ class Module(pl.LightningModule):
+         return pred_processed, states
+ 
+     def get_worker_id_from_batch(self, batch: Any) -> int:
+-        return batch['worker_id']
++        return 0 # batch['worker_id']
+ 
+     def get_data_from_batch(self, batch: Any):
+-        return batch['data']
++        return batch # batch['data']
+     
+     def training_step_with_ssm(self, batch: Any):
+         batch = merge_mixed_batches(batch)
+@@ -141,10 +141,10 @@ class Module(pl.LightningModule):
+         '''
+         batchsize * suqence_length
+         '''
+-        ev_tensor_sequence = data[DataType.EV_REPR]
+-        image_tensor_sequence = data[DataType.IMAGE]
+-        sparse_obj_labels = data[DataType.OBJLABELS_SEQ]
+-        is_first_sample = data[DataType.IS_FIRST_SAMPLE]
++        ev_tensor_sequence = data['events']
++        image_tensor_sequence = data['image']
++        sparse_obj_labels = data['labels']
++        is_first_sample = data['is_first_sample']
+         drift = data[DataType.DRIFT]
+ 
+         token_mask_sequence = data.get(DataType.TOKEN_MASK, None)
+@@ -295,154 +295,145 @@ class Module(pl.LightningModule):
+ 
+         return output
+ 
++
++
+     def training_step_with_rnn(self, batch: Any):
+-        batch = merge_mixed_batches(batch)
+-        data = self.get_data_from_batch(batch)
+-        worker_id = self.get_worker_id_from_batch(batch)
++    # 注意：我们不再需要 merge_mixed_batches，因为默认 collate 已经处理了
++    # batch = merge_mixed_batches(batch)
++        data = self.get_data_from_batch(batch) # data is now {'image': (B,C,H,W), 'events': (B,C,H,W), 'labels': List[Tensor(Ni,5)]}
++
++        # 打印 DataLoader 输出的形状 (用于最终确认)
++        # print(f"DEBUG: Shape of data['events'] DIRECTLY from DataLoader: {data['events'].shape}")
++
++        worker_id = self.get_worker_id_from_batch(batch) # 返回 0
+ 
+         mode = Mode.TRAIN
+         self.started_training = True
+         step = self.trainer.global_step
+-        '''
+-        batchsize * suqence_length
+-        '''
+-        ev_tensor_sequence = data[DataType.EV_REPR]
+-        image_tensor_sequence = data[DataType.IMAGE]
+-        sparse_obj_labels = data[DataType.OBJLABELS_SEQ]
+-        is_first_sample = data[DataType.IS_FIRST_SAMPLE]
+-
+-        token_mask_sequence = data.get(DataType.TOKEN_MASK, None)
+-        self.mode_2_rnn_states[mode].reset(worker_id=worker_id, indices_or_bool_tensor=is_first_sample)
+ 
+-        sequence_len = len(ev_tensor_sequence)
+-        assert sequence_len > 0
+-        batch_size = len(sparse_obj_labels[0])
++        # 1. 获取批次数据 (期望是 B, C, H, W)
++        #    DataLoader 的默认 collate_fn 应该已经确保了 B,C,H,W 格式
++        ev_tensors_bchw = data['events'].to(dtype=self.dtype)
++        img_tensors_bchw = data['image'].to(dtype=self.dtype)
++        labels_list = data['labels'] # List[Tensor(Ni, 5)]
+ 
++        # --- 确保总是4维 (以防万一 Sanity Check 时 batch_size=1 导致维度丢失) ---
++        if ev_tensors_bchw.ndim == 3: # If somehow got (C, H, W)
++            ev_tensors = ev_tensors_bchw.unsqueeze(0) # Add Batch dim -> (1, C, H, W)
++        else: # Assumes already (B, C, H, W)
++            ev_tensors = ev_tensors_bchw
+ 
+-        if self.mode_2_batch_size[mode] is None:
+-            self.mode_2_batch_size[mode] = batch_size
++        if img_tensors_bchw.ndim == 3:
++            img_tensors = img_tensors_bchw.unsqueeze(0)
+         else:
+-            assert self.mode_2_batch_size[mode] == batch_size
+-
+-        prev_states = self.mode_2_rnn_states[mode].get_states(worker_id=worker_id)
+-        backbone_feature_selector = BackboneFeatureSelector()
+-        ev_repr_selector = EventReprSelector()
+-        obj_labels = list()
++            img_tensors = img_tensors_bchw
++        # --- 维度检查结束 ---
+         
+-        feature_alighed_list = list() #using for align loss
+-        feature_unalighed_list = list()
+-        
+-        for tidx in range(sequence_len):
+-            ev_tensors = ev_tensor_sequence[tidx]
+-            img_tensor = image_tensor_sequence[tidx]
+-
+-            ev_tensors = ev_tensors.to(dtype=self.dtype)
+-            img_tensor = img_tensor.to(dtype=self.dtype)
++        # --- 不再需要 Permute ---
++        # ev_tensors = ev_tensors_bhwc.permute(0, 3, 1, 2) # Removed
++        # img_tensors = img_tensors_bhwc.permute(0, 3, 1, 2) # Removed
++
++        # 3. 处理 is_first_sample (与 val 步骤一致)
++        batch_size = img_tensors.shape[0] # 从张量获取 batch_size
++        is_first_sample = data.get('is_first_sample',
++                                torch.ones(batch_size, dtype=torch.bool, device=self.device))
++        self.mode_2_rnn_states[mode].reset(worker_id=worker_id, indices_or_bool_tensor=is_first_sample)
+ 
+-            ev_tensors = self.input_padder.pad_tensor_repr(ev_tensors)
+-            img_tensor = self.input_padder.pad_tensor_repr(img_tensor)
++        # 4. 填充整个批次 (输入 B, C, H, W)
++        # print(f"DEBUG: Shape entering padding: {ev_tensors.shape}") # 可以保留这个打印用于调试
++        ev_tensors = self.input_padder.pad_tensor_repr(ev_tensors) # -> (B, C, H_pad, W_pad)
++        img_tensors = self.input_padder.pad_tensor_repr(img_tensors) # -> (B, C, H_pad, W_pad)
+ 
+-            if token_mask_sequence is not None:
+-                token_masks = self.input_padder.pad_token_mask(token_mask=token_mask_sequence[tidx])
+-            else:
+-                token_masks = None
++        # 5. 检查并设置 HW (不变)
++        if self.mode_2_hw[mode] is None:
++            self.mode_2_hw[mode] = tuple(ev_tensors.shape[-2:])
++        else:
++            assert self.mode_2_hw[mode] == ev_tensors.shape[-2:]
+ 
+-            
+-            if self.mode_2_hw[mode] is None:
+-                self.mode_2_hw[mode] = tuple(ev_tensors.shape[-2:])
+-            else:
+-                assert self.mode_2_hw[mode] == ev_tensors.shape[-2:]
+-
+-            if self.align_loss == True:
+-                assert self.enable_align == True
+-                
+-            backbone_features, states, _, feature_alighed, feature_unalighed = self.mdl.forward_backbone_rnn(ev_input=ev_tensors,
+-                                                                  img_input=img_tensor,
+-                                                                  previous_states=prev_states,
+-                                                                  token_mask=token_masks)
+-                
+-            feature_alighed_list.append(feature_alighed)
+-            feature_unalighed_list.append(feature_unalighed)
+-            
+-            prev_states = states
++        # 6. 获取 RNN 状态 (不变)
++        prev_states = self.mode_2_rnn_states[mode].get_states(worker_id=worker_id)
+ 
+-            current_labels, valid_batch_indices = sparse_obj_labels[tidx].get_valid_labels_and_batch_indices()
++        # 7. 模型 Backbone 前向传播 (移除 for 循环)
++        #    假设 forward_backbone_rnn 返回: backbone_features, states, loss_align, feature_alighed, feature_unalighed
++        backbone_features, states, loss_align, feature_alighed, feature_unalighed = self.mdl.forward_backbone_rnn(
++            ev_input=ev_tensors,      # (B, C, H_pad, W_pad)
++            img_input=img_tensors,    # (B, C, H_pad, W_pad)
++            previous_states=prev_states
++            # token_mask 逻辑暂时移除
++        )
++        # 保存新的 RNN 状态 (不变)
++        self.mode_2_rnn_states[mode].save_states_and_detach(worker_id=worker_id, states=states)
++
++        # 8. 处理标签 (简化，适配 YOLOX Head)
++        obj_labels = [] # List to store (Ni, 6) tensors
++        # valid_batch_indices = [] # 可能不再需要，因为 Head 通常处理整个批次
++        for i, lbl_tensor in enumerate(labels_list): # labels_list 长度是 B
++            if lbl_tensor.shape[0] > 0: # Check if this image has labels
++                # 添加 batch index -> (Ni, 1+5) = (Ni, 6)
++                batch_idx_tensor = torch.full((lbl_tensor.shape[0], 1), i,
++                                            dtype=lbl_tensor.dtype, device=lbl_tensor.device)
++                obj_labels.append(torch.cat([batch_idx_tensor, lbl_tensor], dim=1))
++                # valid_batch_indices.append(i)
++
++        if not obj_labels:
++            # 如果整个批次都没有标签，记录警告并返回零损失
++            warn("Training step skipped: No labels found in batch.", UserWarning, stacklevel=2)
++            zero_loss = torch.tensor(0.0, device=self.device, requires_grad=True)
++            # Log zero loss to prevent issues with logging/progress bar
++            self.log(f'{mode_2_string[mode]}/loss', zero_loss, on_step=True, on_epoch=True, batch_size=batch_size, sync_dist=True)
++            return {'loss': zero_loss} # 必须返回包含 'loss' 的字典
++
++        # 合并标签列表为一个 Tensor (N_total, 6)
++        labels_yolox = torch.cat(obj_labels, dim=0).to(dtype=self.dtype)
++
++        # 9. Head 前向传播和 Loss 计算
++        predictions, losses = self.mdl.forward_detect(
++            backbone_features=backbone_features, # 传入整个批次的 features
++            targets=labels_yolox
++        )
+ 
+-            if len(current_labels) > 0:
+-                backbone_feature_selector.add_backbone_features(backbone_features=backbone_features,
+-                                                                selected_indices=valid_batch_indices)
+-                obj_labels.extend(current_labels)
+-                ev_repr_selector.add_event_representations(event_representations=ev_tensors,
+-                                                           selected_indices=valid_batch_indices)
++        # --- 处理 Align Loss (如果启用) ---
++        # 这部分逻辑依赖于序列，并且原始代码中的 drift 来源不明
++        # 暂时禁用 Align Loss 的计算和合并
++        # if self.align_loss == True:
++        #    # ... (原始 align loss 代码，依赖 drift 和序列) ...
++        #    # losses['loss_aligned'] = loss_aligned # Don't add if not calculated
++        #    # losses['loss'] = losses['loss'] + loss_aligned # Don't add if not calculated
++        # --- Align Loss 处理结束 ---
+         
+-        if self.align_loss == True:
+-            drift = data[DataType.DRIFT]    
+-            
+-            loss_aligned = 0                                              
+-            if drift is not None:
+-                for bb in range(batch_size):
+-                    img_input_aligned_bb = torch.stack(feature_alighed_list[:(sequence_len-drift[bb])], dim=0)[:, bb]      # [L1, C, H, W]
+-                    img_input_unaligned_bb = torch.stack(feature_unalighed_list[-(sequence_len-drift[bb]):], dim=0)[:, bb] # [L1, C, H, W]
+-                    loss_bb = F.mse_loss(img_input_aligned_bb, img_input_unaligned_bb, reduction='mean')
+-                    loss_aligned += loss_bb
+-                loss_aligned = loss_aligned / batch_size
+-                
+-                  
+-        self.mode_2_rnn_states[mode].save_states_and_detach(worker_id=worker_id, states=prev_states)
+-        assert len(obj_labels) > 0
+-        # Batch the backbone features and labels to parallelize the detection code.
+-        selected_backbone_features = backbone_feature_selector.get_batched_backbone_features()
+-        labels_yolox = ObjectLabels.get_labels_as_batched_tensor(obj_label_list=obj_labels, format_='yolox')
+-        labels_yolox = labels_yolox.to(dtype=self.dtype)
+-
+-        predictions, losses = self.mdl.forward_detect(backbone_features=selected_backbone_features,
+-                                                      targets=labels_yolox)
+-
+-        if self.align_loss == True:
+-            losses['loss_aligned'] = loss_aligned
+-            losses['loss'] = losses['loss'] + loss_aligned
+-
+-    
+-
+-        if self.mode_2_sampling_mode[mode] in (DatasetSamplingMode.MIXED, DatasetSamplingMode.RANDOM):
+-            # We only want to evaluate the last batch_size samples if we use random sampling (or mixed).
+-            # This is because otherwise we would mostly evaluate the init phase of the sequence.
+-            predictions = predictions[-batch_size:]
+-            obj_labels = obj_labels[-batch_size:]
+-
+-        pred_processed = postprocess(prediction=predictions,
+-                                     num_classes=self.mdl_config.head.num_classes,
+-                                     conf_thre=self.mdl_config.postprocess.confidence_threshold,
+-                                     nms_thre=self.mdl_config.postprocess.nms_threshold)
+-
+-        loaded_labels_proph, yolox_preds_proph = to_prophesee(obj_labels, pred_processed)
+-
++        # 确保基础损失存在
+         assert losses is not None
+         assert 'loss' in losses
+ 
+-        # For visualization, we only use the last batch_size items.
+-        output = {
+-            ObjDetOutput.LABELS_PROPH: loaded_labels_proph[-batch_size:],
+-            ObjDetOutput.PRED_PROPH: yolox_preds_proph[-batch_size:],
+-            ObjDetOutput.EV_REPR: ev_repr_selector.get_event_representations_as_list(start_idx=-batch_size),
+-            ObjDetOutput.SKIP_VIZ: False,
+-            'loss': losses['loss']
+-        }
+-
+-        # Logging
++        # 10. Logging (不变)
+         prefix = f'{mode_2_string[mode]}/'
+-        log_dict = {f'{prefix}{k}': v for k, v in losses.items()}
+-        self.log_dict(log_dict, on_step=True, on_epoch=True, batch_size=batch_size, sync_dist=True)
+-
+-        if mode in self.mode_2_psee_evaluator:
+-            self.mode_2_psee_evaluator[mode].add_labels(loaded_labels_proph)
+-            self.mode_2_psee_evaluator[mode].add_predictions(yolox_preds_proph)
+-            if self.train_metrics_config.detection_metrics_every_n_steps is not None and \
+-                    step > 0 and step % self.train_metrics_config.detection_metrics_every_n_steps == 0:
+-                self.run_psee_evaluator(mode=mode)
+-
++        # 只记录计算出的损失
++        log_dict = {f'{prefix}{k}': v for k, v in losses.items() if isinstance(v, torch.Tensor) and not torch.isnan(v)}
++        if 'loss' in log_dict: # Ensure we log the main loss
++            self.log_dict(log_dict, on_step=True, on_epoch=True, batch_size=batch_size, sync_dist=True)
++        else:
++            # 如果 'loss' 键由于某种原因丢失，记录一个警告
++            warn("Main 'loss' key not found in losses dict after forward_detect.", UserWarning, stacklevel=2)
++            zero_loss = torch.tensor(0.0, device=self.device, requires_grad=True)
++            self.log(f'{prefix}loss', zero_loss, on_step=True, on_epoch=True, batch_size=batch_size, sync_dist=True)
++            return {'loss': zero_loss}
++
++
++        # 11. PSEE Evaluator (如果启用) - 这部分逻辑依赖 postprocess 和 to_prophesee
++        #    这些函数也需要适配批次处理，暂时注释掉训练时的评估器更新
++        # if mode in self.mode_2_psee_evaluator:
++            # pred_processed = postprocess(...) # Needs adaptation
++            # loaded_labels_proph, yolox_preds_proph = to_prophesee(...) # Needs adaptation
++            # self.mode_2_psee_evaluator[mode].add_labels(loaded_labels_proph)
++            # self.mode_2_psee_evaluator[mode].add_predictions(yolox_preds_proph)
++            # if self.train_metrics_config...:
++            #    self.run_psee_evaluator(mode=mode)
++            
++        # 12. 返回 Loss 字典
++        output = {'loss': losses['loss']} # Pytorch Lightning 期望 training_step 返回包含 'loss' 的字典
+         return output
+     
++
+     def training_step(self, batch: Any, batch_idx: int) -> STEP_OUTPUT:
+         if self.memory_type in ['lstm', 'gru', 'rnn']:
+             return self.training_step_with_rnn(batch)
+@@ -452,14 +443,20 @@ class Module(pl.LightningModule):
+         
+     def _val_test_step_impl_with_ssm(self, batch: Any, mode: Mode) -> Optional[STEP_OUTPUT]:
+         data = self.get_data_from_batch(batch)
++
++
++        print(f"DEBUG: Shape of data['events'] from DataLoader: {data['events'].shape}")# changedpart
++
++
++
+         worker_id = self.get_worker_id_from_batch(batch)
+ 
+         assert mode in (Mode.VAL, Mode.TEST)
+ 
+-        ev_tensor_sequence = data[DataType.EV_REPR]
+-        image_tensor_sequence = data[DataType.IMAGE]
+-        sparse_obj_labels = data[DataType.OBJLABELS_SEQ]
+-        is_first_sample = data[DataType.IS_FIRST_SAMPLE]
++        ev_tensor_sequence = data['events']
++        image_tensor_sequence = data['image']
++        sparse_obj_labels = data['labels']
++        is_first_sample = data['is_first_sample']
+ 
+         self.mode_2_rnn_states[mode].reset(worker_id=worker_id, indices_or_bool_tensor=is_first_sample)
+ 
+@@ -565,94 +562,125 @@ class Module(pl.LightningModule):
+ 
+ 
+     def _val_test_step_impl_with_rnn(self, batch: Any, mode: Mode) -> Optional[STEP_OUTPUT]:
+-        data = self.get_data_from_batch(batch)
+-        worker_id = self.get_worker_id_from_batch(batch)
++        data = self.get_data_from_batch(batch) 
++        # DEBUG print was here, confirmed shape is likely (C, H, W) or (B, C, H, W)
+ 
++        worker_id = self.get_worker_id_from_batch(batch)
+         assert mode in (Mode.VAL, Mode.TEST)
+ 
+-        ev_tensor_sequence = data[DataType.EV_REPR]
+-        image_tensor_sequence = data[DataType.IMAGE]
+-        sparse_obj_labels = data[DataType.OBJLABELS_SEQ]
+-        is_first_sample = data[DataType.IS_FIRST_SAMPLE]
++        # 1. 获取批次数据 (期望是 B, C, H, W)
++        ev_tensors_maybe_3d_or_4d = data['events'].to(dtype=self.dtype)
++        img_tensors_maybe_3d_or_4d = data['image'].to(dtype=self.dtype)
++        labels_list = data['labels'] 
+ 
++        # --- 修正：确保总是 4D (B, C, H, W) ---
++        if ev_tensors_maybe_3d_or_4d.ndim == 3: # If DataLoader gave (C, H, W)
++            ev_tensors = ev_tensors_maybe_3d_or_4d.unsqueeze(0) # Add Batch dim -> (1, C, H, W)
++        else: # Assumes DataLoader gave (B, C, H, W)
++            ev_tensors = ev_tensors_maybe_3d_or_4d 
++
++        if img_tensors_maybe_3d_or_4d.ndim == 3:
++            img_tensors = img_tensors_maybe_3d_or_4d.unsqueeze(0)
++        else:
++            img_tensors = img_tensors_maybe_3d_or_4d
++        # --- 不再需要 Permute ---
++
++        # 3. 处理 is_first_sample (不变)
++        batch_size = img_tensors.shape[0] 
++        is_first_sample = data.get('is_first_sample',
++                                torch.ones(batch_size, dtype=torch.bool, device=self.device))
+         self.mode_2_rnn_states[mode].reset(worker_id=worker_id, indices_or_bool_tensor=is_first_sample)
+ 
+-        sequence_len = len(ev_tensor_sequence)
+-        assert sequence_len > 0
+-        batch_size = len(sparse_obj_labels[0])
++        # 4. 填充整个批次 (现在输入是 B, C, H, W)
++        # Add a print statement *here* to be absolutely sure before padding
++        print(f"DEBUG: Shape entering padding: {ev_tensors.shape}")
++        ev_tensors = self.input_padder.pad_tensor_repr(ev_tensors) 
++        img_tensors = self.input_padder.pad_tensor_repr(img_tensors) 
+ 
+-        if self.mode_2_batch_size[mode] is None:
+-            self.mode_2_batch_size[mode] = batch_size
++    # ... (rest of the function remains the same as previous fix) ...
++        # 5. 检查并设置 HW (只需一次)
++        if self.mode_2_hw[mode] is None:
++            assert ev_tensors.shape[-2:] == img_tensors.shape[-2:]
++            self.mode_2_hw[mode] = tuple(ev_tensors.shape[-2:])
+         else:
+-            assert self.mode_2_batch_size[mode] == batch_size
++            assert ev_tensors.shape[-2:] == img_tensors.shape[-2:]
++            assert self.mode_2_hw[mode] == ev_tensors.shape[-2:]
+ 
++        # 6. 获取 RNN 状态
+         prev_states = self.mode_2_rnn_states[mode].get_states(worker_id=worker_id)
+-        backbone_feature_selector = BackboneFeatureSelector()
+-        ev_repr_selector = EventReprSelector()
+-        obj_labels = list()
+ 
+-        for tidx in range(sequence_len):
+-            collect_predictions = (tidx == sequence_len - 1) or \
+-                                  (self.mode_2_sampling_mode[mode] == DatasetSamplingMode.STREAM)
+-            
+-            ev_tensors = ev_tensor_sequence[tidx]
+-            img_tensor = image_tensor_sequence[tidx]
++        # 7. 模型前向传播 (注意：这里可能需要调整，RNN可能期望时间维度)
++        #    尝试直接传入批次，如果报错，我们再调整
++        #    原 forward_backbone_rnn 返回 backbone_features, states
++        #    如果它还返回 _, feature_alighed, feature_unalighed, 需要相应调整接收变量
++        backbone_features, states = self.mdl.forward_backbone_rnn(
++            ev_input=ev_tensors,      # (B, C, H_pad, W_pad)
++            img_input=img_tensors,    # (B, C, H_pad, W_pad)
++            previous_states=prev_states
++        )
++        # 保存新的 RNN 状态
++        self.mode_2_rnn_states[mode].save_states_and_detach(worker_id=worker_id, states=states)
+ 
+-            ev_tensors = ev_tensors.to(dtype=self.dtype)
+-            img_tensor = img_tensor.to(dtype=self.dtype)
++        # 8. 处理标签和后续步骤 (需要简化，因为没有时间序列了)
++        #    直接使用整个批次的标签
++        obj_labels = []
++        valid_batch_indices = []
+ 
+-            ev_tensors = self.input_padder.pad_tensor_repr(ev_tensors)
+-            img_tensor = self.input_padder.pad_tensor_repr(img_tensor)
+ 
+-            if self.mode_2_hw[mode] is None:
+-                assert ev_tensors.shape[-2:] == img_tensor.shape[-2:]
+-                self.mode_2_hw[mode] = tuple(ev_tensors.shape[-2:])
+-            else:
+-                assert ev_tensors.shape[-2:] == img_tensor.shape[-2:]
+-                assert self.mode_2_hw[mode] == ev_tensors.shape[-2:]
++        # vvvv Replace previous prints with these vvvv
++        print("-" * 20)
++        print(f"DEBUG: Type of labels_list: {type(labels_list)}")
++        print(f"DEBUG: Length of labels_list (should be batch size): {len(labels_list)}")
++        # Print shape of EACH tensor inside the list
++        print(f"DEBUG: Shapes of tensors inside labels_list: {[lbl.shape for lbl in labels_list]}") 
+ 
+-            backbone_features, states = self.mdl.forward_backbone_rnn(ev_input=ev_tensors, img_input=img_tensor, previous_states=prev_states)
+-            prev_states = states
++        # This loop generates valid_batch_indices
++        for i, lbl_tensor in enumerate(labels_list): 
++            if lbl_tensor.shape[0] > 0: 
++                # obj_labels.append(lbl_tensor) # Keep previous logic if needed for obj_labels
++                valid_batch_indices.append(i) 
+ 
+-            if collect_predictions:
+-                current_labels, valid_batch_indices = sparse_obj_labels[tidx].get_valid_labels_and_batch_indices()
+-                # Store backbone features that correspond to the available labels.
+-            
+-                if len(current_labels) > 0:
+-                    backbone_feature_selector.add_backbone_features(backbone_features=backbone_features,
+-                                                                    selected_indices=valid_batch_indices)
+-                    obj_labels.extend(current_labels)
+-                    ev_repr_selector.add_event_representations(event_representations=ev_tensors,
+-                                                            selected_indices=valid_batch_indices)
+-                    
+-        self.mode_2_rnn_states[mode].save_states_and_detach(worker_id=worker_id, states=prev_states)
+-        if len(obj_labels) == 0:
+-            return {ObjDetOutput.SKIP_VIZ: True}
+-        
+-        selected_backbone_features = backbone_feature_selector.get_batched_backbone_features()
++        print(f"DEBUG: Generated valid_batch_indices: {valid_batch_indices}") # See what indices were generated
++
++        for k, v in backbone_features.items():
++            print(f"DEBUG: Shape of backbone_features['{k}']: {v.shape}")
++            # if v is not None and isinstance(v, torch.Tensor):
++            #     print(f"DEBUG: Device of backbone_features['{k}']: {v.device}") # Optional device check
++        print("-" * 20)
++        # ^^^^ Print modifications end ^^^^
++
++
++        # 仅选择有标签的样本对应的 backbone features
++        selected_backbone_features = {
++            k: v[valid_batch_indices] for k, v in backbone_features.items()
++        }
++
++        # 获取预测
+         predictions, _ = self.mdl.forward_detect(backbone_features=selected_backbone_features)
+ 
++        # 后处理 (需要确认 ObjectLabels 和 to_prophesee 如何处理批次)
++        # TODO: 这部分可能需要根据 ObjectLabels 和 to_prophesee 的实现调整
+         pred_processed = postprocess(prediction=predictions,
+-                                     num_classes=self.mdl_config.head.num_classes,
+-                                     conf_thre=self.mdl_config.postprocess.confidence_threshold,
+-                                     nms_thre=self.mdl_config.postprocess.nms_threshold)
+-
++                                    num_classes=self.mdl_config.head.num_classes,
++                                    conf_thre=self.mdl_config.postprocess.confidence_threshold,
++                                    nms_thre=self.mdl_config.postprocess.nms_threshold)
++        # 假设 to_prophesee 能处理 obj_labels (List[Tensor]) 和 pred_processed (List[Tensor])
+         loaded_labels_proph, yolox_preds_proph = to_prophesee(obj_labels, pred_processed)
+ 
+-        # For visualization, we only use the last item (per batch).
++        # 输出
+         output = {
+-            ObjDetOutput.LABELS_PROPH: loaded_labels_proph[-1],
+-            ObjDetOutput.PRED_PROPH: yolox_preds_proph[-1],
+-            ObjDetOutput.EV_REPR: ev_repr_selector.get_event_representations_as_list(start_idx=-1)[0],
++            ObjDetOutput.LABELS_PROPH: loaded_labels_proph, # 整个批次的结果
++            ObjDetOutput.PRED_PROPH: yolox_preds_proph,   # 整个批次的结果
++            ObjDetOutput.EV_REPR: ev_tensors[valid_batch_indices], # 选择对应样本的事件表示
+             ObjDetOutput.SKIP_VIZ: False,
+         }
+ 
+-        if self.started_training:
+-            self.mode_2_psee_evaluator[mode].add_labels(loaded_labels_proph)
+-            self.mode_2_psee_evaluator[mode].add_predictions(yolox_preds_proph)
+-
++        # 添加到评估器
++        if self.started_training: # or simply if mode in self.mode_2_psee_evaluator:
++            if mode in self.mode_2_psee_evaluator:
++                self.mode_2_psee_evaluator[mode].add_labels(loaded_labels_proph)
++                self.mode_2_psee_evaluator[mode].add_predictions(yolox_preds_proph)
+         return output
+-
+     def validation_step(self, batch: Any, batch_idx: int) -> Optional[STEP_OUTPUT]:
+         if self.memory_type in ['lstm', 'gru', 'rnn']:
+             return self._val_test_step_impl_with_rnn(batch, mode=Mode.VAL)
+diff --git a/modules/utils/__pycache__/detection.cpython-311.pyc b/modules/utils/__pycache__/detection.cpython-311.pyc
+index 1e1cf97..f5d9b31 100644
+Binary files a/modules/utils/__pycache__/detection.cpython-311.pyc and b/modules/utils/__pycache__/detection.cpython-311.pyc differ
+diff --git a/modules/utils/__pycache__/fetch.cpython-311.pyc b/modules/utils/__pycache__/fetch.cpython-311.pyc
+index 8038f9f..99aaaa2 100644
+Binary files a/modules/utils/__pycache__/fetch.cpython-311.pyc and b/modules/utils/__pycache__/fetch.cpython-311.pyc differ
+diff --git a/modules/utils/fetch.py b/modules/utils/fetch.py
+index f18fc43..7a959ca 100644
+--- a/modules/utils/fetch.py
++++ b/modules/utils/fetch.py
+@@ -27,7 +27,7 @@ def fetch_data_module(config: DictConfig) -> pl.LightningDataModule:
+     num_workers_train = config.hardware.num_workers.get('train', num_workers_generic)
+     num_workers_eval = config.hardware.num_workers.get('eval', num_workers_generic)
+     dataset_str = config.dataset.name
+-    if dataset_str in {'pku_fusion','dsec'}:
++    if dataset_str in {'pku_fusion','dsec','rgb_tsd_png'}:
+         return ev_img_data_moudle(config.dataset,
+                                 num_workers_train=num_workers_train,
+                                 num_workers_eval=num_workers_eval,
+diff --git a/train.py b/train.py
+index b8998c9..5b67b73 100644
+--- a/train.py
++++ b/train.py
+@@ -31,14 +31,13 @@ from modules.utils.fetch import fetch_data_module, fetch_model_module
+ 
+ @hydra.main(config_path='config', config_name='train', version_base='1.2')
+ def main(config: DictConfig):
+-    dynamically_modify_train_config(config)
+-    # Just to check whether config can be resolved
+-    OmegaConf.to_container(config, resolve=True, throw_on_missing=True)
+-
+     print('------ Configuration ------')
+     print(OmegaConf.to_yaml(config))
+     print('---------------------------')
+-
++    
++    dynamically_modify_train_config(config)
++    # Just to check whether config can be resolved
++    OmegaConf.to_container(config, resolve=True, throw_on_missing=True)
+     # ---------------------
+     # Reproducibility
+     # ---------------------
+diff --git a/utils/__pycache__/helpers.cpython-311.pyc b/utils/__pycache__/helpers.cpython-311.pyc
+index 4ef0e19..c6ec5a7 100644
+Binary files a/utils/__pycache__/helpers.cpython-311.pyc and b/utils/__pycache__/helpers.cpython-311.pyc differ
+diff --git a/utils/__pycache__/padding.cpython-311.pyc b/utils/__pycache__/padding.cpython-311.pyc
+index c68d6e9..11b99fc 100644
+Binary files a/utils/__pycache__/padding.cpython-311.pyc and b/utils/__pycache__/padding.cpython-311.pyc differ
+diff --git a/utils/__pycache__/timers.cpython-311.pyc b/utils/__pycache__/timers.cpython-311.pyc
+index 12f1def..1b16e9c 100644
+Binary files a/utils/__pycache__/timers.cpython-311.pyc and b/utils/__pycache__/timers.cpython-311.pyc differ
+diff --git a/utils/evaluation/prophesee/__pycache__/__init__.cpython-311.pyc b/utils/evaluation/prophesee/__pycache__/__init__.cpython-311.pyc
+index 38723ab..4c32ecf 100644
+Binary files a/utils/evaluation/prophesee/__pycache__/__init__.cpython-311.pyc and b/utils/evaluation/prophesee/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/utils/evaluation/prophesee/__pycache__/evaluation.cpython-311.pyc b/utils/evaluation/prophesee/__pycache__/evaluation.cpython-311.pyc
+index 111be0c..b8acde8 100644
+Binary files a/utils/evaluation/prophesee/__pycache__/evaluation.cpython-311.pyc and b/utils/evaluation/prophesee/__pycache__/evaluation.cpython-311.pyc differ
+diff --git a/utils/evaluation/prophesee/__pycache__/evaluator.cpython-311.pyc b/utils/evaluation/prophesee/__pycache__/evaluator.cpython-311.pyc
+index fd036d2..42b5a1f 100644
+Binary files a/utils/evaluation/prophesee/__pycache__/evaluator.cpython-311.pyc and b/utils/evaluation/prophesee/__pycache__/evaluator.cpython-311.pyc differ
+diff --git a/utils/evaluation/prophesee/evaluator.py b/utils/evaluation/prophesee/evaluator.py
+index 2c691bd..cc77471 100644
+--- a/utils/evaluation/prophesee/evaluator.py
++++ b/utils/evaluation/prophesee/evaluator.py
+@@ -12,7 +12,7 @@ class PropheseeEvaluator:
+ 
+     def __init__(self, dataset: str, downsample_by_2: bool):
+         super().__init__()
+-        assert dataset in {'pku_fusion','dsec'}
++        assert dataset in {'pku_fusion','dsec','rgb_tsd_png'}
+         self.dataset = dataset
+         self.downsample_by_2 = downsample_by_2
+ 
+diff --git a/utils/evaluation/prophesee/io/__pycache__/__init__.cpython-311.pyc b/utils/evaluation/prophesee/io/__pycache__/__init__.cpython-311.pyc
+index e1560a7..60b4d4b 100644
+Binary files a/utils/evaluation/prophesee/io/__pycache__/__init__.cpython-311.pyc and b/utils/evaluation/prophesee/io/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/utils/evaluation/prophesee/io/__pycache__/box_filtering.cpython-311.pyc b/utils/evaluation/prophesee/io/__pycache__/box_filtering.cpython-311.pyc
+index 66adb77..3893d93 100644
+Binary files a/utils/evaluation/prophesee/io/__pycache__/box_filtering.cpython-311.pyc and b/utils/evaluation/prophesee/io/__pycache__/box_filtering.cpython-311.pyc differ
+diff --git a/utils/evaluation/prophesee/io/__pycache__/box_loading.cpython-311.pyc b/utils/evaluation/prophesee/io/__pycache__/box_loading.cpython-311.pyc
+index 51c3b4c..83359cd 100644
+Binary files a/utils/evaluation/prophesee/io/__pycache__/box_loading.cpython-311.pyc and b/utils/evaluation/prophesee/io/__pycache__/box_loading.cpython-311.pyc differ
+diff --git a/utils/evaluation/prophesee/metrics/__pycache__/__init__.cpython-311.pyc b/utils/evaluation/prophesee/metrics/__pycache__/__init__.cpython-311.pyc
+index d2ed226..f7c0713 100644
+Binary files a/utils/evaluation/prophesee/metrics/__pycache__/__init__.cpython-311.pyc and b/utils/evaluation/prophesee/metrics/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/utils/evaluation/prophesee/metrics/__pycache__/coco_eval.cpython-311.pyc b/utils/evaluation/prophesee/metrics/__pycache__/coco_eval.cpython-311.pyc
+index 13fd6c2..79829f3 100644
+Binary files a/utils/evaluation/prophesee/metrics/__pycache__/coco_eval.cpython-311.pyc and b/utils/evaluation/prophesee/metrics/__pycache__/coco_eval.cpython-311.pyc differ
+diff --git a/utils/evaluation/prophesee/visualize/__pycache__/__init__.cpython-311.pyc b/utils/evaluation/prophesee/visualize/__pycache__/__init__.cpython-311.pyc
+index 9ccbf16..2c37733 100644
+Binary files a/utils/evaluation/prophesee/visualize/__pycache__/__init__.cpython-311.pyc and b/utils/evaluation/prophesee/visualize/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/utils/evaluation/prophesee/visualize/__pycache__/vis_utils.cpython-311.pyc b/utils/evaluation/prophesee/visualize/__pycache__/vis_utils.cpython-311.pyc
+index bd197f8..002df2a 100644
+Binary files a/utils/evaluation/prophesee/visualize/__pycache__/vis_utils.cpython-311.pyc and b/utils/evaluation/prophesee/visualize/__pycache__/vis_utils.cpython-311.pyc differ

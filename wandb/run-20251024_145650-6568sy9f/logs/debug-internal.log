@@ -1,0 +1,244 @@
+2025-10-24 14:56:50,628 INFO    StreamThr :2294493 [internal.py:wandb_internal():87] W&B internal server running at pid: 2294493, started at: 2025-10-24 14:56:50.627258
+2025-10-24 14:56:50,630 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: status
+2025-10-24 14:56:50,632 INFO    WriterThread:2294493 [datastore.py:open_for_write():85] open: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/run-6568sy9f.wandb
+2025-10-24 14:56:50,634 DEBUG   SenderThread:2294493 [sender.py:send():336] send: header
+2025-10-24 14:56:50,642 DEBUG   SenderThread:2294493 [sender.py:send():336] send: run
+2025-10-24 14:56:50,645 INFO    SenderThread:2294493 [sender.py:_maybe_setup_resume():722] checking resume status for None/FAOD/6568sy9f
+2025-10-24 14:56:51,956 INFO    SenderThread:2294493 [dir_watcher.py:__init__():219] watching files in: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files
+2025-10-24 14:56:51,956 INFO    SenderThread:2294493 [sender.py:_start_run_threads():1078] run started: 6568sy9f with start time 1761289010.626885
+2025-10-24 14:56:51,957 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: summary_record
+2025-10-24 14:56:51,958 INFO    SenderThread:2294493 [sender.py:_save_file():1332] saving file wandb-summary.json with policy end
+2025-10-24 14:56:51,959 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: check_version
+2025-10-24 14:56:51,960 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: check_version
+2025-10-24 14:56:52,253 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: run_start
+2025-10-24 14:56:52,924 DEBUG   HandlerThread:2294493 [system_info.py:__init__():31] System info init
+2025-10-24 14:56:52,924 DEBUG   HandlerThread:2294493 [system_info.py:__init__():46] System info init done
+2025-10-24 14:56:52,924 INFO    HandlerThread:2294493 [system_monitor.py:start():183] Starting system monitor
+2025-10-24 14:56:52,924 INFO    SystemMonitor:2294493 [system_monitor.py:_start():147] Starting system asset monitoring threads
+2025-10-24 14:56:52,925 INFO    HandlerThread:2294493 [system_monitor.py:probe():204] Collecting system info
+2025-10-24 14:56:52,925 INFO    SystemMonitor:2294493 [interfaces.py:start():187] Started cpu monitoring
+2025-10-24 14:56:52,926 INFO    SystemMonitor:2294493 [interfaces.py:start():187] Started disk monitoring
+2025-10-24 14:56:52,927 INFO    SystemMonitor:2294493 [interfaces.py:start():187] Started gpu monitoring
+2025-10-24 14:56:52,928 INFO    SystemMonitor:2294493 [interfaces.py:start():187] Started memory monitoring
+2025-10-24 14:56:52,929 INFO    SystemMonitor:2294493 [interfaces.py:start():187] Started network monitoring
+2025-10-24 14:56:52,949 DEBUG   HandlerThread:2294493 [system_info.py:probe():195] Probing system
+2025-10-24 14:56:52,950 DEBUG   HandlerThread:2294493 [system_info.py:_probe_git():180] Probing git
+2025-10-24 14:56:52,959 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_created():278] file/dir created: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/wandb-summary.json
+2025-10-24 14:56:52,965 DEBUG   HandlerThread:2294493 [system_info.py:_probe_git():188] Probing git done
+2025-10-24 14:56:52,965 DEBUG   HandlerThread:2294493 [system_info.py:probe():240] Probing system done
+2025-10-24 14:56:52,965 DEBUG   HandlerThread:2294493 [system_monitor.py:probe():213] {'os': 'Linux-6.8.0-31-generic-x86_64-with-glibc2.39', 'python': '3.11.0', 'heartbeatAt': '2025-10-24T06:56:52.949442', 'startedAt': '2025-10-24T06:56:50.609759', 'docker': None, 'cuda': None, 'args': ('dataset=rgb_tsd_png', '+experiment=rgb_tsd_png'), 'state': 'running', 'program': '/data32/yanpei.zhao/FAOD_recurrence/train.py', 'codePath': 'train.py', 'git': {'remote': 'git@github.com:Hatins/FAOD-master.git', 'commit': '91f8fe7dc43fc0b7504d2e5cb61a628e099fde1a'}, 'email': '2746323298@qq.com', 'root': '/data32/yanpei.zhao/FAOD_recurrence', 'host': 'a10', 'username': 'tianmouc', 'executable': '/home/tianmouc/anaconda3/envs/faod/bin/python', 'cpu_count': 20, 'cpu_count_logical': 40, 'cpu_freq': {'current': 1682.4425499999998, 'min': 1200.0, 'max': 3400.0}, 'cpu_freq_per_core': [{'current': 1800.034, 'min': 1200.0, 'max': 3400.0}, {'current': 2402.509, 'min': 1200.0, 'max': 3400.0}, {'current': 2200.815, 'min': 1200.0, 'max': 3400.0}, {'current': 1958.973, 'min': 1200.0, 'max': 3400.0}, {'current': 2905.37, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.0, 'min': 1200.0, 'max': 3400.0}, {'current': 1410.657, 'min': 1200.0, 'max': 3400.0}, {'current': 2202.044, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.006, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.0, 'min': 1200.0, 'max': 3400.0}, {'current': 3400.0, 'min': 1200.0, 'max': 3400.0}, {'current': 1500.921, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.0, 'min': 1200.0, 'max': 3400.0}, {'current': 2399.822, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.676, 'min': 1200.0, 'max': 3400.0}, {'current': 3025.285, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.0, 'min': 1200.0, 'max': 3400.0}, {'current': 1201.431, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.363, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.719, 'min': 1200.0, 'max': 3400.0}, {'current': 1800.0, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.0, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.0, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.0, 'min': 1200.0, 'max': 3400.0}, {'current': 2967.922, 'min': 1200.0, 'max': 3400.0}, {'current': 3023.999, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.0, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.0, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.0, 'min': 1200.0, 'max': 3400.0}, {'current': 2401.233, 'min': 1200.0, 'max': 3400.0}, {'current': 2912.594, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.0, 'min': 1200.0, 'max': 3400.0}, {'current': 1399.935, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.0, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.0, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.0, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.0, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.0, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.554, 'min': 1200.0, 'max': 3400.0}, {'current': 1200.0, 'min': 1200.0, 'max': 3400.0}], 'disk': {'total': 879.1403541564941, 'used': 543.5457954406738}, 'gpu': 'NVIDIA GeForce RTX 2080 Ti', 'gpu_count': 3, 'gpu_devices': [{'name': 'NVIDIA GeForce RTX 2080 Ti', 'memory_total': 11811160064}, {'name': 'NVIDIA GeForce RTX 2080 Ti', 'memory_total': 11811160064}, {'name': 'NVIDIA GeForce RTX 2080 Ti', 'memory_total': 11811160064}], 'memory': {'total': 125.75307083129883}}
+2025-10-24 14:56:52,965 INFO    HandlerThread:2294493 [system_monitor.py:probe():214] Finished collecting system info
+2025-10-24 14:56:52,965 INFO    HandlerThread:2294493 [system_monitor.py:probe():217] Publishing system info
+2025-10-24 14:56:52,965 DEBUG   HandlerThread:2294493 [system_info.py:_save_pip():51] Saving list of pip packages installed into the current environment
+2025-10-24 14:56:52,966 DEBUG   HandlerThread:2294493 [system_info.py:_save_pip():67] Saving pip packages done
+2025-10-24 14:56:52,966 DEBUG   HandlerThread:2294493 [system_info.py:_save_conda():74] Saving list of conda packages installed into the current environment
+2025-10-24 14:56:53,960 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_created():278] file/dir created: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/conda-environment.yaml
+2025-10-24 14:56:53,960 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_created():278] file/dir created: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/requirements.txt
+2025-10-24 14:56:57,416 DEBUG   HandlerThread:2294493 [system_info.py:_save_conda():86] Saving conda packages done
+2025-10-24 14:56:57,416 DEBUG   HandlerThread:2294493 [system_info.py:_save_code():89] Saving code
+2025-10-24 14:56:57,423 DEBUG   HandlerThread:2294493 [system_info.py:_save_code():110] Saving code done
+2025-10-24 14:56:57,423 DEBUG   HandlerThread:2294493 [system_info.py:_save_patches():127] Saving git patches
+2025-10-24 14:56:57,760 DEBUG   HandlerThread:2294493 [system_info.py:_save_patches():169] Saving git patches done
+2025-10-24 14:56:57,762 INFO    HandlerThread:2294493 [system_monitor.py:probe():219] Finished publishing system info
+2025-10-24 14:56:57,782 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: status_report
+2025-10-24 14:56:57,782 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: keepalive
+2025-10-24 14:56:57,782 DEBUG   SenderThread:2294493 [sender.py:send():336] send: files
+2025-10-24 14:56:57,783 INFO    SenderThread:2294493 [sender.py:_save_file():1332] saving file wandb-metadata.json with policy now
+2025-10-24 14:56:57,783 INFO    SenderThread:2294493 [sender.py:_save_file():1332] saving file code/train.py with policy now
+2025-10-24 14:56:57,784 INFO    SenderThread:2294493 [sender.py:_save_file():1332] saving file diff.patch with policy now
+2025-10-24 14:56:57,795 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: stop_status
+2025-10-24 14:56:57,796 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: stop_status
+2025-10-24 14:56:57,963 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/conda-environment.yaml
+2025-10-24 14:56:57,964 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_created():278] file/dir created: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/code/train.py
+2025-10-24 14:56:57,964 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_created():278] file/dir created: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/wandb-metadata.json
+2025-10-24 14:56:57,964 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_created():278] file/dir created: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/diff.patch
+2025-10-24 14:56:57,964 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_created():278] file/dir created: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/code
+2025-10-24 14:56:58,297 DEBUG   SenderThread:2294493 [sender.py:send():336] send: telemetry
+2025-10-24 14:56:58,297 DEBUG   SenderThread:2294493 [sender.py:send():336] send: config
+2025-10-24 14:56:58,298 DEBUG   SenderThread:2294493 [sender.py:send():336] send: metric
+2025-10-24 14:56:58,298 DEBUG   SenderThread:2294493 [sender.py:send():336] send: telemetry
+2025-10-24 14:56:58,298 DEBUG   SenderThread:2294493 [sender.py:send():336] send: metric
+2025-10-24 14:56:58,298 WARNING SenderThread:2294493 [sender.py:send_metric():1283] Seen metric with glob (shouldn't happen)
+2025-10-24 14:56:58,299 DEBUG   SenderThread:2294493 [sender.py:send():336] send: telemetry
+2025-10-24 14:56:58,362 INFO    wandb-upload_1:2294493 [upload_job.py:push():118] Skipped uploading /tmp/tmp3xs_8ymnwandb/k8te7ic3-code/train.py
+2025-10-24 14:56:58,563 DEBUG   SenderThread:2294493 [sender.py:send():336] send: telemetry
+2025-10-24 14:56:58,907 INFO    wandb-upload_0:2294493 [upload_job.py:push():138] Uploaded file /tmp/tmp3xs_8ymnwandb/2tl36mes-wandb-metadata.json
+2025-10-24 14:56:58,965 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_created():278] file/dir created: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:56:59,110 DEBUG   SenderThread:2294493 [sender.py:send():336] send: telemetry
+2025-10-24 14:56:59,423 INFO    wandb-upload_2:2294493 [upload_job.py:push():138] Uploaded file /tmp/tmp3xs_8ymnwandb/v6d21r92-diff.patch
+2025-10-24 14:56:59,920 DEBUG   SenderThread:2294493 [sender.py:send():336] send: telemetry
+2025-10-24 14:57:00,967 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:01,260 DEBUG   SenderThread:2294493 [sender.py:send():336] send: telemetry
+2025-10-24 14:57:01,260 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: status_report
+2025-10-24 14:57:02,970 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:04,973 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:06,311 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: status_report
+2025-10-24 14:57:06,975 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:08,978 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:10,980 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:11,368 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: status_report
+2025-10-24 14:57:12,794 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: stop_status
+2025-10-24 14:57:12,795 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: stop_status
+2025-10-24 14:57:12,982 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:14,984 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:16,460 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: status_report
+2025-10-24 14:57:16,987 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:18,989 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:20,991 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:21,561 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: status_report
+2025-10-24 14:57:22,993 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/config.yaml
+2025-10-24 14:57:22,994 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:24,996 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:26,998 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:27,085 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: status_report
+2025-10-24 14:57:27,793 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: stop_status
+2025-10-24 14:57:27,794 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: stop_status
+2025-10-24 14:57:29,000 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:31,003 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:32,163 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: status_report
+2025-10-24 14:57:33,005 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:35,008 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:37,011 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:37,156 DEBUG   SenderThread:2294493 [sender.py:send():336] send: config
+2025-10-24 14:57:37,892 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: status_report
+2025-10-24 14:57:39,013 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:39,234 DEBUG   SenderThread:2294493 [sender.py:send():336] send: exit
+2025-10-24 14:57:39,234 INFO    SenderThread:2294493 [sender.py:send_exit():559] handling exit code: 1
+2025-10-24 14:57:39,234 INFO    SenderThread:2294493 [sender.py:send_exit():561] handling runtime: 46
+2025-10-24 14:57:39,236 INFO    SenderThread:2294493 [sender.py:_save_file():1332] saving file wandb-summary.json with policy end
+2025-10-24 14:57:39,236 INFO    SenderThread:2294493 [sender.py:send_exit():567] send defer
+2025-10-24 14:57:39,236 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: defer
+2025-10-24 14:57:39,236 INFO    HandlerThread:2294493 [handler.py:handle_request_defer():170] handle defer: 0
+2025-10-24 14:57:39,237 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: defer
+2025-10-24 14:57:39,237 INFO    SenderThread:2294493 [sender.py:send_request_defer():583] handle sender defer: 0
+2025-10-24 14:57:39,237 INFO    SenderThread:2294493 [sender.py:transition_state():587] send defer: 1
+2025-10-24 14:57:39,237 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: defer
+2025-10-24 14:57:39,237 INFO    HandlerThread:2294493 [handler.py:handle_request_defer():170] handle defer: 1
+2025-10-24 14:57:39,237 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: defer
+2025-10-24 14:57:39,237 INFO    SenderThread:2294493 [sender.py:send_request_defer():583] handle sender defer: 1
+2025-10-24 14:57:39,238 INFO    SenderThread:2294493 [sender.py:transition_state():587] send defer: 2
+2025-10-24 14:57:39,238 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: defer
+2025-10-24 14:57:39,238 INFO    HandlerThread:2294493 [handler.py:handle_request_defer():170] handle defer: 2
+2025-10-24 14:57:39,238 INFO    HandlerThread:2294493 [system_monitor.py:finish():193] Stopping system monitor
+2025-10-24 14:57:39,239 DEBUG   SystemMonitor:2294493 [system_monitor.py:_start():161] Starting system metrics aggregation loop
+2025-10-24 14:57:39,239 DEBUG   SystemMonitor:2294493 [system_monitor.py:_start():168] Finished system metrics aggregation loop
+2025-10-24 14:57:39,239 INFO    HandlerThread:2294493 [interfaces.py:finish():199] Joined cpu monitor
+2025-10-24 14:57:39,239 DEBUG   SystemMonitor:2294493 [system_monitor.py:_start():172] Publishing last batch of metrics
+2025-10-24 14:57:39,240 INFO    HandlerThread:2294493 [interfaces.py:finish():199] Joined disk monitor
+2025-10-24 14:57:39,680 INFO    HandlerThread:2294493 [interfaces.py:finish():199] Joined gpu monitor
+2025-10-24 14:57:39,681 INFO    HandlerThread:2294493 [interfaces.py:finish():199] Joined memory monitor
+2025-10-24 14:57:39,681 INFO    HandlerThread:2294493 [interfaces.py:finish():199] Joined network monitor
+2025-10-24 14:57:39,683 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: defer
+2025-10-24 14:57:39,683 INFO    SenderThread:2294493 [sender.py:send_request_defer():583] handle sender defer: 2
+2025-10-24 14:57:39,683 INFO    SenderThread:2294493 [sender.py:transition_state():587] send defer: 3
+2025-10-24 14:57:39,683 DEBUG   SenderThread:2294493 [sender.py:send():336] send: stats
+2025-10-24 14:57:39,685 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: defer
+2025-10-24 14:57:39,685 INFO    HandlerThread:2294493 [handler.py:handle_request_defer():170] handle defer: 3
+2025-10-24 14:57:39,685 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: defer
+2025-10-24 14:57:39,685 INFO    SenderThread:2294493 [sender.py:send_request_defer():583] handle sender defer: 3
+2025-10-24 14:57:39,685 INFO    SenderThread:2294493 [sender.py:transition_state():587] send defer: 4
+2025-10-24 14:57:39,686 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: defer
+2025-10-24 14:57:39,686 INFO    HandlerThread:2294493 [handler.py:handle_request_defer():170] handle defer: 4
+2025-10-24 14:57:39,686 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: defer
+2025-10-24 14:57:39,686 INFO    SenderThread:2294493 [sender.py:send_request_defer():583] handle sender defer: 4
+2025-10-24 14:57:39,686 INFO    SenderThread:2294493 [sender.py:transition_state():587] send defer: 5
+2025-10-24 14:57:39,687 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: defer
+2025-10-24 14:57:39,687 INFO    HandlerThread:2294493 [handler.py:handle_request_defer():170] handle defer: 5
+2025-10-24 14:57:39,687 DEBUG   SenderThread:2294493 [sender.py:send():336] send: summary
+2025-10-24 14:57:39,688 INFO    SenderThread:2294493 [sender.py:_save_file():1332] saving file wandb-summary.json with policy end
+2025-10-24 14:57:39,689 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: defer
+2025-10-24 14:57:39,689 INFO    SenderThread:2294493 [sender.py:send_request_defer():583] handle sender defer: 5
+2025-10-24 14:57:39,689 INFO    SenderThread:2294493 [sender.py:transition_state():587] send defer: 6
+2025-10-24 14:57:39,689 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: defer
+2025-10-24 14:57:39,689 INFO    HandlerThread:2294493 [handler.py:handle_request_defer():170] handle defer: 6
+2025-10-24 14:57:39,690 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: defer
+2025-10-24 14:57:39,690 INFO    SenderThread:2294493 [sender.py:send_request_defer():583] handle sender defer: 6
+2025-10-24 14:57:39,695 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: status_report
+2025-10-24 14:57:40,014 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/wandb-summary.json
+2025-10-24 14:57:40,205 INFO    SenderThread:2294493 [sender.py:transition_state():587] send defer: 7
+2025-10-24 14:57:40,205 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: defer
+2025-10-24 14:57:40,205 INFO    HandlerThread:2294493 [handler.py:handle_request_defer():170] handle defer: 7
+2025-10-24 14:57:40,205 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: defer
+2025-10-24 14:57:40,205 INFO    SenderThread:2294493 [sender.py:send_request_defer():583] handle sender defer: 7
+2025-10-24 14:57:40,235 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: poll_exit
+2025-10-24 14:57:40,656 INFO    SenderThread:2294493 [sender.py:transition_state():587] send defer: 8
+2025-10-24 14:57:40,656 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: poll_exit
+2025-10-24 14:57:40,657 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: defer
+2025-10-24 14:57:40,657 INFO    HandlerThread:2294493 [handler.py:handle_request_defer():170] handle defer: 8
+2025-10-24 14:57:40,658 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: defer
+2025-10-24 14:57:40,658 INFO    SenderThread:2294493 [sender.py:send_request_defer():583] handle sender defer: 8
+2025-10-24 14:57:40,680 INFO    SenderThread:2294493 [sender.py:transition_state():587] send defer: 9
+2025-10-24 14:57:40,680 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: defer
+2025-10-24 14:57:40,680 INFO    HandlerThread:2294493 [handler.py:handle_request_defer():170] handle defer: 9
+2025-10-24 14:57:40,680 DEBUG   SenderThread:2294493 [sender.py:send():336] send: artifact
+2025-10-24 14:57:41,015 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/config.yaml
+2025-10-24 14:57:41,016 INFO    Thread-12 :2294493 [dir_watcher.py:_on_file_modified():295] file/dir modified: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:41,237 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: poll_exit
+2025-10-24 14:57:42,835 INFO    wandb-upload_0:2294493 [upload_job.py:push():93] Skipped uploading /data32/tianmouc/.local/share/wandb/artifacts/staging/tmp7tvcic0l
+2025-10-24 14:57:42,835 INFO    wandb-upload_2:2294493 [upload_job.py:push():93] Skipped uploading /data32/tianmouc/.local/share/wandb/artifacts/staging/tmp7uyq2ha_
+2025-10-24 14:57:43,922 INFO    wandb-upload_1:2294493 [upload_job.py:push():96] Uploaded file /data32/tianmouc/.local/share/wandb/artifacts/staging/tmp0z4f0bw4
+2025-10-24 14:57:46,096 INFO    SenderThread:2294493 [sender.py:send_artifact():1428] sent artifact job-git_github.com_Hatins_FAOD-master.git_train.py - {'id': 'QXJ0aWZhY3Q6MjE2NDIxNTcxMw==', 'digest': '60659df9cfbfd8d8ed02ca23cbb666ef', 'state': 'PENDING', 'aliases': [], 'artifactSequence': {'id': 'QXJ0aWZhY3RDb2xsZWN0aW9uOjc3NTQwNTYyOA==', 'latestArtifact': {'id': 'QXJ0aWZhY3Q6MjE2MjI3NjUzMw==', 'versionIndex': 37}}, 'version': 'latest'}
+2025-10-24 14:57:46,096 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: defer
+2025-10-24 14:57:46,096 INFO    SenderThread:2294493 [sender.py:send_request_defer():583] handle sender defer: 9
+2025-10-24 14:57:46,096 INFO    SenderThread:2294493 [dir_watcher.py:finish():365] shutting down directory watcher
+2025-10-24 14:57:46,096 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: status_report
+2025-10-24 14:57:46,240 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: keepalive
+2025-10-24 14:57:47,018 INFO    SenderThread:2294493 [dir_watcher.py:finish():395] scan: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files
+2025-10-24 14:57:47,019 INFO    SenderThread:2294493 [dir_watcher.py:finish():409] scan save: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/wandb-summary.json wandb-summary.json
+2025-10-24 14:57:47,019 INFO    SenderThread:2294493 [dir_watcher.py:finish():409] scan save: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/config.yaml config.yaml
+2025-10-24 14:57:47,020 INFO    SenderThread:2294493 [dir_watcher.py:finish():409] scan save: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/diff.patch diff.patch
+2025-10-24 14:57:47,023 INFO    SenderThread:2294493 [dir_watcher.py:finish():409] scan save: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log output.log
+2025-10-24 14:57:47,028 INFO    SenderThread:2294493 [dir_watcher.py:finish():409] scan save: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/wandb-metadata.json wandb-metadata.json
+2025-10-24 14:57:47,028 INFO    SenderThread:2294493 [dir_watcher.py:finish():409] scan save: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/conda-environment.yaml conda-environment.yaml
+2025-10-24 14:57:47,033 INFO    SenderThread:2294493 [dir_watcher.py:finish():409] scan save: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/requirements.txt requirements.txt
+2025-10-24 14:57:47,041 INFO    SenderThread:2294493 [dir_watcher.py:finish():409] scan save: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/code/train.py code/train.py
+2025-10-24 14:57:47,041 INFO    SenderThread:2294493 [sender.py:transition_state():587] send defer: 10
+2025-10-24 14:57:47,041 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: poll_exit
+2025-10-24 14:57:47,042 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: defer
+2025-10-24 14:57:47,042 INFO    HandlerThread:2294493 [handler.py:handle_request_defer():170] handle defer: 10
+2025-10-24 14:57:47,043 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: defer
+2025-10-24 14:57:47,043 INFO    SenderThread:2294493 [sender.py:send_request_defer():583] handle sender defer: 10
+2025-10-24 14:57:47,043 INFO    SenderThread:2294493 [file_pusher.py:finish():164] shutting down file pusher
+2025-10-24 14:57:47,941 INFO    wandb-upload_4:2294493 [upload_job.py:push():138] Uploaded file /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/requirements.txt
+2025-10-24 14:57:47,958 INFO    wandb-upload_1:2294493 [upload_job.py:push():138] Uploaded file /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/config.yaml
+2025-10-24 14:57:48,163 INFO    wandb-upload_0:2294493 [upload_job.py:push():138] Uploaded file /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/wandb-summary.json
+2025-10-24 14:57:48,215 INFO    wandb-upload_3:2294493 [upload_job.py:push():138] Uploaded file /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/conda-environment.yaml
+2025-10-24 14:57:48,297 INFO    wandb-upload_2:2294493 [upload_job.py:push():138] Uploaded file /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/files/output.log
+2025-10-24 14:57:48,497 INFO    Thread-11 (_thread_body):2294493 [sender.py:transition_state():587] send defer: 11
+2025-10-24 14:57:48,498 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: defer
+2025-10-24 14:57:48,499 INFO    HandlerThread:2294493 [handler.py:handle_request_defer():170] handle defer: 11
+2025-10-24 14:57:48,499 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: defer
+2025-10-24 14:57:48,499 INFO    SenderThread:2294493 [sender.py:send_request_defer():583] handle sender defer: 11
+2025-10-24 14:57:48,499 INFO    SenderThread:2294493 [file_pusher.py:join():169] waiting for file pusher
+2025-10-24 14:57:48,500 INFO    SenderThread:2294493 [sender.py:transition_state():587] send defer: 12
+2025-10-24 14:57:48,500 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: defer
+2025-10-24 14:57:48,500 INFO    HandlerThread:2294493 [handler.py:handle_request_defer():170] handle defer: 12
+2025-10-24 14:57:48,500 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: defer
+2025-10-24 14:57:48,501 INFO    SenderThread:2294493 [sender.py:send_request_defer():583] handle sender defer: 12
+2025-10-24 14:57:48,740 INFO    SenderThread:2294493 [sender.py:transition_state():587] send defer: 13
+2025-10-24 14:57:48,741 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: defer
+2025-10-24 14:57:48,741 INFO    HandlerThread:2294493 [handler.py:handle_request_defer():170] handle defer: 13
+2025-10-24 14:57:48,742 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: defer
+2025-10-24 14:57:48,742 INFO    SenderThread:2294493 [sender.py:send_request_defer():583] handle sender defer: 13
+2025-10-24 14:57:48,742 INFO    SenderThread:2294493 [sender.py:transition_state():587] send defer: 14
+2025-10-24 14:57:48,742 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: defer
+2025-10-24 14:57:48,743 INFO    HandlerThread:2294493 [handler.py:handle_request_defer():170] handle defer: 14
+2025-10-24 14:57:48,743 DEBUG   SenderThread:2294493 [sender.py:send():336] send: final
+2025-10-24 14:57:48,744 DEBUG   SenderThread:2294493 [sender.py:send():336] send: footer
+2025-10-24 14:57:48,744 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: defer
+2025-10-24 14:57:48,744 INFO    SenderThread:2294493 [sender.py:send_request_defer():583] handle sender defer: 14
+2025-10-24 14:57:48,745 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: poll_exit
+2025-10-24 14:57:48,746 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: poll_exit
+2025-10-24 14:57:48,746 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: server_info
+2025-10-24 14:57:48,747 DEBUG   SenderThread:2294493 [sender.py:send_request():363] send_request: server_info
+2025-10-24 14:57:48,751 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: get_summary
+2025-10-24 14:57:48,752 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: sampled_history
+2025-10-24 14:57:49,131 INFO    MainThread:2294493 [wandb_run.py:_footer_history_summary_info():3422] rendering history
+2025-10-24 14:57:49,131 INFO    MainThread:2294493 [wandb_run.py:_footer_history_summary_info():3454] rendering summary
+2025-10-24 14:57:49,132 INFO    MainThread:2294493 [wandb_run.py:_footer_sync_info():3380] logging synced files
+2025-10-24 14:57:49,132 DEBUG   HandlerThread:2294493 [handler.py:handle_request():144] handle_request: shutdown
+2025-10-24 14:57:49,132 INFO    HandlerThread:2294493 [handler.py:finish():842] shutting down handler
+2025-10-24 14:57:49,747 INFO    WriterThread:2294493 [datastore.py:close():298] close: /data32/yanpei.zhao/FAOD_recurrence/wandb/run-20251024_145650-6568sy9f/run-6568sy9f.wandb
+2025-10-24 14:57:50,131 INFO    SenderThread:2294493 [sender.py:finish():1504] shutting down sender
+2025-10-24 14:57:50,132 INFO    SenderThread:2294493 [file_pusher.py:finish():164] shutting down file pusher
+2025-10-24 14:57:50,132 INFO    SenderThread:2294493 [file_pusher.py:join():169] waiting for file pusher

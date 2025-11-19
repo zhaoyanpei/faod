@@ -1,0 +1,364 @@
+
+Using python-based detection evaluation
+/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Cannot import fused_act and upfirdn2d. Ignore this warning if they are not used. Otherwise install BasicSR with compiling them.
+Initializing RgbTsdLazyDataset...
+Scanning labels: /data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/train
+Matching images in: /data32/yanpei.zhao/rgb_tsd_holder/rgb_tsd_png
+[34m[1mwandb[39m[22m: logging graph, to disable use `wandb.watch(log_graph=False)`
+/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/lightning_lite/plugins/environments/slurm.py:167: PossibleUserWarning: The `srun` command is available on your system but is not used. HINT: If your intention is to run Lightning on SLURM, prepend your python command with `srun` like so: srun python train.py dataset=rgb_tsd_png +experiment=rgb_tsd_png ...
+  rank_zero_warn(
+Trainer already configured with model summary callbacks: [<class 'pytorch_lightning.callbacks.model_summary.ModelSummary'>]. Skipping setting a default `ModelSummary` callback.
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+`Trainer(limit_train_batches=1.0)` was configured so 100% of the batches per epoch will be used..
+`Trainer(limit_val_batches=1.0)` was configured so 100% of the batches will be used..
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Processing labels/clips:  99%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▏| 7857/7912 [00:54<00:00, 144.73it/s]
+Initialization complete. Found 184548 valid frames across 7912 clips.
+Skipped 21164 frames due to missing TSD pairs.
+Initializing RgbTsdLazyDataset...
+Scanning labels: /data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/val
+Processing labels/clips: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 7912/7912 [00:54<00:00, 144.68it/s]
+
+
+
+
+
+
+Processing labels/clips:  95%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████      | 1871/1970 [00:13<00:00, 134.33it/s]
+Initialization complete. Found 45084 valid frames across 1970 clips.
+Skipped 6136 frames due to missing TSD pairs.
+已成功加载 RgbTsdLazyDataset 用于训练和验证。
+Sanity Checking DataLoader 0:   0%|                                                                                                                               | 0/2 [00:00<?, ?it/s]DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): torch.Size([4, 3, 256, 352])
+Processing labels/clips: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1970/1970 [00:13<00:00, 142.58it/s]
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2]
+  | Name           | Type          | Params
+-------------------------------------------------
+0 | mdl            | YoloXDetector | 80.6 M
+1 | mdl.backbone   | RNNDetector   | 53.5 M
+2 | mdl.fpn        | YOLOPAFPN     | 19.5 M
+3 | mdl.yolox_head | YOLOXHead     | 7.6 M
+-------------------------------------------------
+80.6 M    Trainable params
+0         Non-trainable params
+80.6 M    Total params
+322.343   Total estimated model params size (MB)
+Sanity Checking DataLoader 0:  50%|███████████████████████████████████████████████████████████▌                                                           | 1/2 [00:00<00:00,  1.83it/s]DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): torch.Size([4, 3, 256, 352])
+DEBUG: Shape entering ev_initial_layers: torch.Size([4, 3, 256, 352])
+Epoch 0:   0%|                                                                                                                                                | 0/57408 [00:00<?, ?it/s]DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): torch.Size([4, 3, 256, 352])
+DEBUG: Shape entering ev_initial_layers: torch.Size([4, 3, 256, 352])
+--- Entering YOLOXHead.get_losses ---
+DEBUG get_losses: labels shape = torch.Size([4, 36, 5])
+DEBUG get_losses: labels dtype = torch.float32
+DEBUG get_losses: labels device = cuda:1
+DEBUG get_losses: labels[0, :5, :] =
+tensor([[  7.0000,  91.1634,  47.8175,   5.7689,  20.5123],
+        [  7.0000, 214.2367, 107.8815,   5.7689,  18.4853],
+        [  7.0000, 222.6499, 108.1999,   6.2498,  19.4468],
+        [  7.0000, 230.1017, 126.8918,   7.6923,   9.2349],
+        [  7.0000, 219.2847, 127.5576,   7.2114,  10.5669]], device='cuda:1')
+DEBUG get_losses: outputs[0] shape = torch.Size([1848, 15])
+DEBUG get_losses: outputs device = cuda:1
+/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Epoch 0:   0%|                                                                                                              | 1/57408 [00:01<28:33:39,  1.79s/it, loss=11.6, v_num=aj52]DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): torch.Size([4, 3, 256, 352])
+DEBUG: Shape entering ev_initial_layers: torch.Size([4, 3, 256, 352])
+--- Entering YOLOXHead.get_losses ---
+DEBUG get_losses: labels shape = torch.Size([4, 27, 5])
+DEBUG get_losses: labels dtype = torch.float32
+DEBUG get_losses: labels device = cuda:1
+DEBUG get_losses: labels[0, :5, :] =
+tensor([[  8.0000, 204.6253,  72.5304,  24.6196,   9.5496],
+        [  0.0000, 220.4523, 151.8820,   9.8479,  29.1031],
+        [  7.0000,  56.7308, 120.9600,   5.9791,   5.4569],
+        [  7.0000,  61.6549, 141.1958,   4.5721,   4.0927],
+        [  7.0000,  66.2270, 122.7789,   4.5721,  10.9138]], device='cuda:1')
+DEBUG get_losses: outputs[0] shape = torch.Size([1848, 15])
+DEBUG get_losses: outputs device = cuda:1
+Epoch 0:   0%|                                                                                                              | 2/57408 [00:02<15:56:48,  1.00s/it, loss=11.7, v_num=aj52]DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): torch.Size([4, 3, 256, 352])
+DEBUG: Shape entering ev_initial_layers: torch.Size([4, 3, 256, 352])
+--- Entering YOLOXHead.get_losses ---
+DEBUG get_losses: labels shape = torch.Size([4, 52, 5])
+DEBUG get_losses: labels dtype = torch.float32
+DEBUG get_losses: labels device = cuda:1
+DEBUG get_losses: labels[0, :5, :] =
+tensor([[  7.0000,  81.5918,  51.9158,  12.7744,  18.6148],
+        [  7.0000, 191.3585,  62.7251,  10.4871,  14.7418],
+        [  8.0000, 208.9331,  94.6601,   8.5782,  10.9747],
+        [  8.0000, 222.1775, 105.9743,   9.0133,   9.4684],
+        [  8.0000, 204.9956, 121.4518,   5.6334,  13.4743]], device='cuda:1')
+DEBUG get_losses: outputs[0] shape = torch.Size([1848, 15])
+DEBUG get_losses: outputs device = cuda:1
+Epoch 0:   0%|                                                                                                              | 3/57408 [00:02<11:41:52,  1.36it/s, loss=11.6, v_num=aj52]DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): torch.Size([4, 3, 256, 352])
+DEBUG: Shape entering ev_initial_layers: torch.Size([4, 3, 256, 352])
+--- Entering YOLOXHead.get_losses ---
+DEBUG get_losses: labels shape = torch.Size([4, 20, 5])
+DEBUG get_losses: labels dtype = torch.float32
+DEBUG get_losses: labels device = cuda:1
+DEBUG get_losses: labels[0, :5, :] =
+tensor([[  2.0000,  61.9407, 120.5581,  10.2126,   9.1853],
+        [  2.0000, 148.9685, 140.0771,   5.7721,   5.7408],
+        [  2.0000, 133.8719, 135.7714,   8.4364,   8.6113],
+        [  2.0000, 191.6390, 139.2159,   3.5520,   4.0187],
+        [  2.0000, 190.5288, 143.5215,   3.9963,   4.5926]], device='cuda:1')
+DEBUG get_losses: outputs[0] shape = torch.Size([1848, 15])
+DEBUG get_losses: outputs device = cuda:1
+Epoch 0:   0%|                                                                                                               | 4/57408 [00:02<9:29:47,  1.68it/s, loss=11.9, v_num=aj52]DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): torch.Size([4, 3, 256, 352])
+DEBUG: Shape entering ev_initial_layers: torch.Size([4, 3, 256, 352])
+--- Entering YOLOXHead.get_losses ---
+DEBUG get_losses: labels shape = torch.Size([4, 29, 5])
+DEBUG get_losses: labels dtype = torch.float32
+DEBUG get_losses: labels device = cuda:1
+DEBUG get_losses: labels[0, :5, :] =
+tensor([[  4.0000, 103.7488, 110.6138, 109.7047,  99.5612],
+        [  4.0000,  44.4660, 102.7034,  88.1859, 159.0251],
+        [  1.0000,  60.7108, 139.9365,  39.6627,  81.8312],
+        [  6.0000,  57.9684, 162.8493,  61.6035,  62.1916],
+        [  2.0000, 268.3588, 124.7977,  18.9872,  25.9131]], device='cuda:1')
+DEBUG get_losses: outputs[0] shape = torch.Size([1848, 15])
+DEBUG get_losses: outputs device = cuda:1
+Epoch 0:   0%|                                                                                                               | 5/57408 [00:02<8:09:07,  1.96it/s, loss=11.9, v_num=aj52]DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): torch.Size([4, 3, 256, 352])
+DEBUG: Shape entering ev_initial_layers: torch.Size([4, 3, 256, 352])
+--- Entering YOLOXHead.get_losses ---
+DEBUG get_losses: labels shape = torch.Size([4, 33, 5])
+DEBUG get_losses: labels dtype = torch.float32
+DEBUG get_losses: labels device = cuda:1
+DEBUG get_losses: labels[0, :5, :] =
+tensor([[  7.0000, 149.5750,  80.1398,   3.3651,  11.8101],
+        [  7.0000, 152.4597,  80.7613,   4.3268,  10.5669],
+        [  7.0000,  70.2504,  66.4650,   6.2498,  18.0260],
+        [  7.0000,  59.4334, 100.9628,   5.7689,   8.7022],
+        [  7.0000, 280.3405,  89.7743,   7.2114,  11.1885]], device='cuda:1')
+DEBUG get_losses: outputs[0] shape = torch.Size([1848, 15])
+DEBUG get_losses: outputs device = cuda:1
+Epoch 0:   0%|                                                                                                               | 6/57408 [00:02<7:16:48,  2.19it/s, loss=11.8, v_num=aj52]DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): torch.Size([4, 3, 256, 352])
+DEBUG: Shape entering ev_initial_layers: torch.Size([4, 3, 256, 352])
+--- Entering YOLOXHead.get_losses ---
+DEBUG get_losses: labels shape = torch.Size([4, 33, 5])
+DEBUG get_losses: labels dtype = torch.float32
+DEBUG get_losses: labels device = cuda:1
+DEBUG get_losses: labels[0, :5, :] =
+tensor([[  7.0000, 235.2511,  24.6031,   7.2403,  17.7661],
+        [  7.0000, 275.7167,  76.9201,   6.4969,   7.2000],
+        [  7.0000, 102.8537,  39.4199,   4.1765,  15.0001],
+        [  7.0000,  27.4433,  70.0198,   4.6408,   6.5999],
+        [  7.0000,  35.1004,  70.6199,   5.1047,   6.5999]], device='cuda:1')
+DEBUG get_losses: outputs[0] shape = torch.Size([1848, 15])
+DEBUG get_losses: outputs device = cuda:1
+Epoch 0:   0%|                                                                                                               | 7/57408 [00:02<6:39:15,  2.40it/s, loss=11.9, v_num=aj52]DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): torch.Size([4, 3, 256, 352])
+DEBUG: Shape entering ev_initial_layers: torch.Size([4, 3, 256, 352])
+--- Entering YOLOXHead.get_losses ---
+DEBUG get_losses: labels shape = torch.Size([4, 31, 5])
+DEBUG get_losses: labels dtype = torch.float32
+DEBUG get_losses: labels device = cuda:1
+DEBUG get_losses: labels[0, :5, :] =
+tensor([[  0.0000, 230.7937, 146.0393,  11.8800,  41.6814],
+        [  8.0000, 156.1106, 127.0400,   6.3114,  11.5200],
+        [  7.0000, 111.5604, 129.4400,   3.3412,   4.8000],
+        [  2.0000, 288.2757, 121.7600,  27.1012,  14.4000],
+        [  2.0000, 313.8918, 122.7200,  44.1788,  25.9200]], device='cuda:1')
+DEBUG get_losses: outputs[0] shape = torch.Size([1848, 15])
+DEBUG get_losses: outputs device = cuda:1
+Epoch 0:   0%|                                                                                                               | 8/57408 [00:03<6:11:02,  2.58it/s, loss=11.9, v_num=aj52]DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): torch.Size([4, 3, 256, 352])
+DEBUG: Shape entering ev_initial_layers: torch.Size([4, 3, 256, 352])
+--- Entering YOLOXHead.get_losses ---
+DEBUG get_losses: labels shape = torch.Size([4, 33, 5])
+DEBUG get_losses: labels dtype = torch.float32
+DEBUG get_losses: labels device = cuda:1
+DEBUG get_losses: labels[0, :5, :] =
+tensor([[  7.0000, 108.6543,  29.8199,   3.7125,  11.3999],
+        [  7.0000, 182.6721,  43.9199,   3.2486,   8.3999],
+        [  7.0000,  47.1662,  60.1201,   6.9608,   7.2000],
+        [  7.0000, 112.5988,  29.5199,   3.2486,  12.0000],
+        [  7.0000, 186.3847,  43.3201,   3.2486,   9.6000]], device='cuda:1')
+DEBUG get_losses: outputs[0] shape = torch.Size([1848, 15])
+DEBUG get_losses: outputs device = cuda:1
+Epoch 0:   0%|                                                                                                               | 9/57408 [00:03<5:49:28,  2.74it/s, loss=11.9, v_num=aj52]DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): torch.Size([4, 3, 256, 352])
+DEBUG: Shape entering ev_initial_layers: torch.Size([4, 3, 256, 352])
+--- Entering YOLOXHead.get_losses ---
+DEBUG get_losses: labels shape = torch.Size([4, 27, 5])
+DEBUG get_losses: labels dtype = torch.float32
+DEBUG get_losses: labels device = cuda:1
+DEBUG get_losses: labels[0, :5, :] =
+tensor([[  8.0000,  72.4008,  33.9389,   6.1765,  11.9785],
+        [  8.0000, 166.4193,  56.1211,   2.7449,   4.8801],
+        [  8.0000,  88.8712,  45.0301,   3.4313,   7.5420],
+        [  8.0000, 181.8601,  55.2338,   2.7449,   2.2182],
+        [  7.0000, 102.7682,  49.6883,   1.7156,   4.4365]], device='cuda:1')
+DEBUG get_losses: outputs[0] shape = torch.Size([1848, 15])
+DEBUG get_losses: outputs device = cuda:1
+Epoch 0:   0%|                                                                                                              | 10/57408 [00:03<5:31:57,  2.88it/s, loss=11.8, v_num=aj52]DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): torch.Size([4, 3, 256, 352])
+DEBUG: Shape entering ev_initial_layers: torch.Size([4, 3, 256, 352])
+--- Entering YOLOXHead.get_losses ---
+DEBUG get_losses: labels shape = torch.Size([4, 26, 5])
+DEBUG get_losses: labels dtype = torch.float32
+DEBUG get_losses: labels device = cuda:1
+DEBUG get_losses: labels[0, :5, :] =
+tensor([[  2.0000, 291.9389,  96.0346,   6.7306,   5.5944],
+        [  2.0000, 283.2854,  96.6561,   6.7306,   8.7022],
+        [  2.0000, 277.9969,  98.5208,   9.6152,  12.4316],
+        [  2.0000, 269.5838, 101.0074,  15.8650,  21.1338],
+        [  2.0000, 248.1903, 109.3985,  35.5759,  32.9439]], device='cuda:1')
+DEBUG get_losses: outputs[0] shape = torch.Size([1848, 15])
+DEBUG get_losses: outputs device = cuda:1
+Epoch 0:   0%|                                                                                                              | 11/57408 [00:03<5:18:02,  3.01it/s, loss=11.9, v_num=aj52]DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): torch.Size([4, 3, 256, 352])
+DEBUG: Shape entering ev_initial_layers: torch.Size([4, 3, 256, 352])
+--- Entering YOLOXHead.get_losses ---
+DEBUG get_losses: labels shape = torch.Size([4, 34, 5])
+DEBUG get_losses: labels dtype = torch.float32
+DEBUG get_losses: labels device = cuda:1
+DEBUG get_losses: labels[0, :5, :] =
+tensor([[  2.0000, 136.1758, 152.3907,  99.7638,  68.0315],
+        [  2.0000, 182.6901, 145.0432,  11.7864,  15.2392],
+        [  2.0000, 187.5312, 152.9349,  14.7330,  25.5798],
+        [  2.0000, 216.3656, 167.6296,  66.5093,  66.9430],
+        [  4.0000, 293.3385, 160.1851, 106.7996, 104.3021]], device='cuda:1')
+DEBUG get_losses: outputs[0] shape = torch.Size([1848, 15])
+DEBUG get_losses: outputs device = cuda:1
+Error executing job with overrides: ['dataset=rgb_tsd_png', '+experiment=rgb_tsd_png']
+Traceback (most recent call last):
+  File "/data32/yanpei.zhao/FAOD_recurrence/train.py", line 139, in main
+    trainer.fit(model=module, ckpt_path=ckpt_path, datamodule=data_module)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 603, in fit
+    call._call_and_handle_interrupt(
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/call.py", line 38, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 645, in _fit_impl
+    self._run(model, ckpt_path=self.ckpt_path)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 1098, in _run
+    results = self._run_stage()
+              ^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 1177, in _run_stage
+    self._run_train()
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 1200, in _run_train
+    self.fit_loop.run()
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/loop.py", line 199, in run
+    self.advance(*args, **kwargs)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/fit_loop.py", line 267, in advance
+    self._outputs = self.epoch_loop.run(self._data_fetcher)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/loop.py", line 199, in run
+    self.advance(*args, **kwargs)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/epoch/training_epoch_loop.py", line 214, in advance
+    batch_output = self.batch_loop.run(kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/loop.py", line 199, in run
+    self.advance(*args, **kwargs)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/batch/training_batch_loop.py", line 88, in advance
+    outputs = self.optimizer_loop.run(optimizers, kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/loop.py", line 199, in run
+    self.advance(*args, **kwargs)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 200, in advance
+    result = self._run_optimization(kwargs, self._optimizers[self.optim_progress.optimizer_position])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 247, in _run_optimization
+    self._optimizer_step(optimizer, opt_idx, kwargs.get("batch_idx", 0), closure)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 357, in _optimizer_step
+    self.trainer._call_lightning_module_hook(
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 1342, in _call_lightning_module_hook
+    output = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/core/module.py", line 1661, in optimizer_step
+    optimizer.step(closure=optimizer_closure)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/core/optimizer.py", line 169, in step
+    step_output = self._strategy.optimizer_step(self._optimizer, self._optimizer_idx, closure, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/strategies/strategy.py", line 234, in optimizer_step
+    return self.precision_plugin.optimizer_step(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 121, in optimizer_step
+    return optimizer.step(closure=closure, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/torch/optim/lr_scheduler.py", line 68, in wrapper
+    return wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/torch/optim/optimizer.py", line 373, in wrapper
+    out = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/torch/optim/optimizer.py", line 76, in _use_grad
+    ret = func(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/torch/optim/adamw.py", line 161, in step
+    loss = closure()
+           ^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 107, in _wrap_closure
+    closure_result = closure()
+                     ^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 147, in __call__
+    self._result = self.closure(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 133, in closure
+    step_output = self._step_fn()
+                  ^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 406, in _training_step
+    training_step_output = self.trainer._call_strategy_hook("training_step", *kwargs.values())
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 1480, in _call_strategy_hook
+    output = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/strategies/strategy.py", line 378, in training_step
+    return self.model.training_step(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data32/yanpei.zhao/FAOD_recurrence/modules/detection_fusion.py", line 388, in training_step
+    return self.training_step_with_rnn(batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data32/yanpei.zhao/FAOD_recurrence/modules/detection_fusion.py", line 369, in training_step_with_rnn
+    predictions, losses = self.mdl.forward_detect(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data32/yanpei.zhao/FAOD_recurrence/models/detection/yolox_extension/models/detector_fusion.py", line 73, in forward_detect
+    outputs, losses = self.yolox_head(fpn_features, targets)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data32/yanpei.zhao/FAOD_recurrence/models/detection/yolox/models/yolo_head.py", line 220, in forward
+    losses =  self.get_losses(
+              ^^^^^^^^^^^^^^^^
+  File "/data32/yanpei.zhao/FAOD_recurrence/models/detection/yolox/models/yolo_head.py", line 361, in get_losses
+    ) = self.get_assignments(  # noqa
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data32/yanpei.zhao/FAOD_recurrence/models/detection/yolox/models/yolo_head.py", line 542, in get_assignments
+    ) = self.simota_matching(cost, pair_wise_ious, gt_classes, num_gt, fg_mask)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data32/yanpei.zhao/FAOD_recurrence/models/detection/yolox/models/yolo_head.py", line 597, in simota_matching
+    _, pos_idx = torch.topk(
+                 ^^^^^^^^^^^
+RuntimeError: selected index k out of range
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.

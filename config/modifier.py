@@ -16,13 +16,15 @@ def dynamically_modify_train_config(config: DictConfig):
         dataset_cfg = config.dataset
 
         dataset_name = dataset_cfg.name
-        assert dataset_name in {'pku_fusion', 'dsec'}
+        assert dataset_name in {'pku_fusion', 'dsec','rgb_tsd_png'}
         dataset_hw = get_dataloading_hw(dataset_config=dataset_cfg)
 
-        mdl_cfg = config.model
+        # "mdl_cfg" 指向 "好" 的配置
+        mdl_cfg = config.experiment.model
 
         dataset_cfg.model_type = mdl_cfg.backbone.type
         mdl_name = mdl_cfg.name
+        
         if mdl_name == 'rnndet':
             backbone_cfg = mdl_cfg.backbone
             backbone_name = backbone_cfg.name
@@ -44,21 +46,36 @@ def dynamically_modify_train_config(config: DictConfig):
             else:
                 print(f'{backbone_name=} not available')
                 raise NotImplementedError
+                
+            # --- 这是修复的第1个点 ---
+            # 从 "mdl_cfg" (好配置) 中读取 num_classes
             if dataset_name == 'pku_fusion':
                 num_classes = 3
             elif dataset_name == 'dsec':
                 num_classes = 8
-
+            elif dataset_name == 'rgb_tsd_png':
+                num_classes = mdl_cfg.head.get('num_classes', 10) # <--- 从 mdl_cfg 读取
+            
+            # 把 num_classes 应用到 "好" 的配置上
             mdl_cfg.head.num_classes = num_classes
             print(f'Set {num_classes=} for detection head')
 
             if backbone_cfg.type == 'event' or backbone_cfg.type == 'frame':
                 dataset_cfg.data_augmentation.random.unpair.prob = 0
                 dataset_cfg.data_augmentation.stream.unpair.prob = 0
+        
+        # 这是 'if mdl_name == 'rnndet':' 对应的 else
         else:
             print(f'{mdl_name=} not available')
             raise NotImplementedError
-
+        
+        # --- 这是修复的第2个点 ---
+        # 在函数返回前，用 "好" 的配置覆盖 "坏" 的配置
+        # 确保这个赋值在 if/else 逻辑块 *外面*
+        config.model = config.experiment.model
+        config.hardware = config.experiment.hardware
+        config.logging.train.high_dim.enable = config.experiment.logging.train.high_dim.enable
+        config.logging.validation.high_dim.enable = config.experiment.logging.validation.high_dim.enable
 
 def _get_modified_hw_multiple_of(hw: Tuple[int, int], multiple_of: int) -> Tuple[int, ...]:
     assert isinstance(hw, tuple), f'{type(hw)=}, {hw=}'

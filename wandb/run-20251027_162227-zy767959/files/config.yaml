@@ -1,0 +1,753 @@
+wandb_version: 1
+
+_wandb:
+  desc: null
+  value:
+    cli_version: 0.14.0
+    code_path: code/train.py
+    framework: lightning
+    is_jupyter_run: false
+    is_kaggle_kernel: false
+    m:
+    - 1: trainer/global_step
+      6:
+      - 3
+    - 1: train/gradients._type
+      5: 1
+      6:
+      - 1
+    - 1: train/gradients.sha256
+      5: 1
+      6:
+      - 1
+    - 1: train/gradients.size
+      5: 1
+      6:
+      - 1
+    - 1: train/gradients.path
+      5: 1
+      6:
+      - 1
+    python_version: 3.11.0
+    start_time: 1761553347.938671
+    t:
+      1:
+      - 1
+      - 9
+      - 41
+      - 50
+      - 55
+      2:
+      - 1
+      - 9
+      - 37
+      - 41
+      - 49
+      - 50
+      - 55
+      - 63
+      - 82
+      3:
+      - 1
+      - 7
+      - 14
+      - 23
+      4: 3.11.0
+      5: 0.14.0
+      8:
+      - 5
+batch_size:
+  desc: null
+  value:
+    eval: 4
+    train: 4
+batch_size/eval:
+  desc: null
+  value: 4
+batch_size/train:
+  desc: null
+  value: 4
+dataset:
+  desc: null
+  value:
+    downsample_by_factor_2: false
+    eval:
+      sampling: stream
+    model_type: fusion
+    name: rgb_tsd_png
+    only_load_end_labels: false
+    sequence_length: 11
+    train:
+      mixed:
+        w_random: 1
+        w_stream: 1
+      random:
+        weighted_sampling: false
+      sampling: stream
+    train_img_path: /data32/yanpei.zhao/rgb_tsd_holder/rgb_tsd_png
+    train_label_path: /data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/train
+    val_img_path: /data32/yanpei.zhao/rgb_tsd_holder/rgb_tsd_png
+    val_label_path: /data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/val
+dataset/downsample_by_factor_2:
+  desc: null
+  value: false
+dataset/eval/sampling:
+  desc: null
+  value: stream
+dataset/model_type:
+  desc: null
+  value: fusion
+dataset/name:
+  desc: null
+  value: rgb_tsd_png
+dataset/only_load_end_labels:
+  desc: null
+  value: false
+dataset/sequence_length:
+  desc: null
+  value: 11
+dataset/train/mixed/w_random:
+  desc: null
+  value: 1
+dataset/train/mixed/w_stream:
+  desc: null
+  value: 1
+dataset/train/random/weighted_sampling:
+  desc: null
+  value: false
+dataset/train/sampling:
+  desc: null
+  value: stream
+dataset/train_img_path:
+  desc: null
+  value: /data32/yanpei.zhao/rgb_tsd_holder/rgb_tsd_png
+dataset/train_label_path:
+  desc: null
+  value: /data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/train
+dataset/val_img_path:
+  desc: null
+  value: /data32/yanpei.zhao/rgb_tsd_holder/rgb_tsd_png
+dataset/val_label_path:
+  desc: null
+  value: /data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/val
+experiment:
+  desc: null
+  value:
+    checkpoint: null
+    hardware:
+      dist_backend: nccl
+      gpus: 1
+      num_workers:
+        eval: 4
+        train: 4
+    logging:
+      train:
+        high_dim:
+          enable: false
+      validation:
+        high_dim:
+          enable: false
+    model:
+      backbone:
+        T_max_chrono_init:
+        - 0
+        - 0
+        - 0
+        - 0
+        backbone_type: darknet
+        dim_multiplier:
+        - 1
+        - 2
+        - 4
+        - 8
+        embed_dim: 128
+        enable_align: false
+        enable_blur_aug: false
+        enable_masking: false
+        ev_input_channels: 3
+        fusion_type: cross_cbam
+        img_input_channels: 3
+        in_res_hw:
+        - 256
+        - 352
+        memory_type: lstm
+        name: forward_fusion
+        num_blocks:
+        - 3
+        - 3
+        - 3
+        - 3
+        partition_split_32: 1
+        resnet_layers: 34
+        stage:
+          attention:
+            partition_size:
+            - 8
+            - 11
+            partition_type: grid
+            type: partition
+          downsample:
+            type: patch_merge
+          lstm:
+            dws_conv: true
+            dws_conv_kernel_size: 3
+            dws_conv_only_hidden: true
+        stem:
+          patch_size: 2
+        time_scale: 1.0
+        type: fusion
+        using_align_loss: false
+      fpn:
+        in_channels:
+        - 128
+        - 256
+        - 512
+        in_stages:
+        - 2
+        - 3
+        - 4
+        name: pafpn
+      head:
+        in_channels: 128
+        name: yolox_head
+        num_classes: 10
+      name: rnndet
+      postprocess:
+        confidence_threshold: 0.1
+        nms_threshold: 0.45
+experiment/checkpoint:
+  desc: null
+  value: null
+experiment/hardware/dist_backend:
+  desc: null
+  value: nccl
+experiment/hardware/gpus:
+  desc: null
+  value: 1
+experiment/hardware/num_workers/eval:
+  desc: null
+  value: 4
+experiment/hardware/num_workers/train:
+  desc: null
+  value: 4
+experiment/logging/train/high_dim/enable:
+  desc: null
+  value: false
+experiment/logging/validation/high_dim/enable:
+  desc: null
+  value: false
+experiment/model/backbone/T_max_chrono_init:
+  desc: null
+  value:
+  - 0
+  - 0
+  - 0
+  - 0
+experiment/model/backbone/backbone_type:
+  desc: null
+  value: darknet
+experiment/model/backbone/dim_multiplier:
+  desc: null
+  value:
+  - 1
+  - 2
+  - 4
+  - 8
+experiment/model/backbone/embed_dim:
+  desc: null
+  value: 128
+experiment/model/backbone/enable_align:
+  desc: null
+  value: false
+experiment/model/backbone/enable_blur_aug:
+  desc: null
+  value: false
+experiment/model/backbone/enable_masking:
+  desc: null
+  value: false
+experiment/model/backbone/ev_input_channels:
+  desc: null
+  value: 3
+experiment/model/backbone/fusion_type:
+  desc: null
+  value: cross_cbam
+experiment/model/backbone/img_input_channels:
+  desc: null
+  value: 3
+experiment/model/backbone/in_res_hw:
+  desc: null
+  value:
+  - 256
+  - 352
+experiment/model/backbone/memory_type:
+  desc: null
+  value: lstm
+experiment/model/backbone/name:
+  desc: null
+  value: forward_fusion
+experiment/model/backbone/num_blocks:
+  desc: null
+  value:
+  - 3
+  - 3
+  - 3
+  - 3
+experiment/model/backbone/partition_split_32:
+  desc: null
+  value: 1
+experiment/model/backbone/resnet_layers:
+  desc: null
+  value: 34
+experiment/model/backbone/stage/attention/partition_size:
+  desc: null
+  value:
+  - 8
+  - 11
+experiment/model/backbone/stage/attention/partition_type:
+  desc: null
+  value: grid
+experiment/model/backbone/stage/attention/type:
+  desc: null
+  value: partition
+experiment/model/backbone/stage/downsample/type:
+  desc: null
+  value: patch_merge
+experiment/model/backbone/stage/lstm/dws_conv:
+  desc: null
+  value: true
+experiment/model/backbone/stage/lstm/dws_conv_kernel_size:
+  desc: null
+  value: 3
+experiment/model/backbone/stage/lstm/dws_conv_only_hidden:
+  desc: null
+  value: true
+experiment/model/backbone/stem/patch_size:
+  desc: null
+  value: 2
+experiment/model/backbone/time_scale:
+  desc: null
+  value: 1.0
+experiment/model/backbone/type:
+  desc: null
+  value: fusion
+experiment/model/backbone/using_align_loss:
+  desc: null
+  value: false
+experiment/model/fpn/in_channels:
+  desc: null
+  value:
+  - 128
+  - 256
+  - 512
+experiment/model/fpn/in_stages:
+  desc: null
+  value:
+  - 2
+  - 3
+  - 4
+experiment/model/fpn/name:
+  desc: null
+  value: pafpn
+experiment/model/head/in_channels:
+  desc: null
+  value: 128
+experiment/model/head/name:
+  desc: null
+  value: yolox_head
+experiment/model/head/num_classes:
+  desc: null
+  value: 10
+experiment/model/name:
+  desc: null
+  value: rnndet
+experiment/model/postprocess/confidence_threshold:
+  desc: null
+  value: 0.1
+experiment/model/postprocess/nms_threshold:
+  desc: null
+  value: 0.45
+hardware:
+  desc: null
+  value:
+    dist_backend: nccl
+    gpus: 1
+    num_workers:
+      eval: 4
+      train: 4
+hardware/dist_backend:
+  desc: null
+  value: nccl
+hardware/gpus:
+  desc: null
+  value: 1
+hardware/num_workers/eval:
+  desc: null
+  value: 4
+hardware/num_workers/train:
+  desc: null
+  value: 4
+logging:
+  desc: null
+  value:
+    ckpt_every_n_epochs: 1
+    train:
+      high_dim:
+        enable: false
+        every_n_steps: 5000
+        n_samples: 4
+      log_every_n_steps: 500
+      log_model_every_n_steps: 5000
+      metrics:
+        compute: false
+        detection_metrics_every_n_steps: null
+    validation:
+      high_dim:
+        enable: false
+        every_n_epochs: 1
+        n_samples: 8
+logging/ckpt_every_n_epochs:
+  desc: null
+  value: 1
+logging/train/high_dim/enable:
+  desc: null
+  value: false
+logging/train/high_dim/every_n_steps:
+  desc: null
+  value: 5000
+logging/train/high_dim/n_samples:
+  desc: null
+  value: 4
+logging/train/log_every_n_steps:
+  desc: null
+  value: 500
+logging/train/log_model_every_n_steps:
+  desc: null
+  value: 5000
+logging/train/metrics/compute:
+  desc: null
+  value: false
+logging/train/metrics/detection_metrics_every_n_steps:
+  desc: null
+  value: null
+logging/validation/high_dim/enable:
+  desc: null
+  value: false
+logging/validation/high_dim/every_n_epochs:
+  desc: null
+  value: 1
+logging/validation/high_dim/n_samples:
+  desc: null
+  value: 8
+model:
+  desc: null
+  value:
+    backbone:
+      T_max_chrono_init:
+      - 0
+      - 0
+      - 0
+      - 0
+      backbone_type: darknet
+      dim_multiplier:
+      - 1
+      - 2
+      - 4
+      - 8
+      embed_dim: 128
+      enable_align: false
+      enable_blur_aug: false
+      enable_masking: false
+      ev_input_channels: 3
+      fusion_type: cross_cbam
+      img_input_channels: 3
+      in_res_hw:
+      - 256
+      - 352
+      memory_type: lstm
+      name: forward_fusion
+      num_blocks:
+      - 3
+      - 3
+      - 3
+      - 3
+      partition_split_32: 1
+      resnet_layers: 34
+      stage:
+        attention:
+          partition_size:
+          - 8
+          - 11
+          partition_type: grid
+          type: partition
+        downsample:
+          type: patch_merge
+        lstm:
+          dws_conv: true
+          dws_conv_kernel_size: 3
+          dws_conv_only_hidden: true
+      stem:
+        patch_size: 2
+      time_scale: 1.0
+      type: fusion
+      using_align_loss: false
+    fpn:
+      in_channels:
+      - 128
+      - 256
+      - 512
+      in_stages:
+      - 2
+      - 3
+      - 4
+      name: pafpn
+    head:
+      in_channels: 128
+      name: yolox_head
+      num_classes: 10
+    name: rnndet
+    postprocess:
+      confidence_threshold: 0.1
+      nms_threshold: 0.45
+model/backbone/T_max_chrono_init:
+  desc: null
+  value:
+  - 0
+  - 0
+  - 0
+  - 0
+model/backbone/backbone_type:
+  desc: null
+  value: darknet
+model/backbone/dim_multiplier:
+  desc: null
+  value:
+  - 1
+  - 2
+  - 4
+  - 8
+model/backbone/embed_dim:
+  desc: null
+  value: 128
+model/backbone/enable_align:
+  desc: null
+  value: false
+model/backbone/enable_blur_aug:
+  desc: null
+  value: false
+model/backbone/enable_masking:
+  desc: null
+  value: false
+model/backbone/ev_input_channels:
+  desc: null
+  value: 3
+model/backbone/fusion_type:
+  desc: null
+  value: cross_cbam
+model/backbone/img_input_channels:
+  desc: null
+  value: 3
+model/backbone/in_res_hw:
+  desc: null
+  value:
+  - 256
+  - 352
+model/backbone/memory_type:
+  desc: null
+  value: lstm
+model/backbone/name:
+  desc: null
+  value: forward_fusion
+model/backbone/num_blocks:
+  desc: null
+  value:
+  - 3
+  - 3
+  - 3
+  - 3
+model/backbone/partition_split_32:
+  desc: null
+  value: 1
+model/backbone/resnet_layers:
+  desc: null
+  value: 34
+model/backbone/stage/attention/partition_size:
+  desc: null
+  value:
+  - 8
+  - 11
+model/backbone/stage/attention/partition_type:
+  desc: null
+  value: grid
+model/backbone/stage/attention/type:
+  desc: null
+  value: partition
+model/backbone/stage/downsample/type:
+  desc: null
+  value: patch_merge
+model/backbone/stage/lstm/dws_conv:
+  desc: null
+  value: true
+model/backbone/stage/lstm/dws_conv_kernel_size:
+  desc: null
+  value: 3
+model/backbone/stage/lstm/dws_conv_only_hidden:
+  desc: null
+  value: true
+model/backbone/stem/patch_size:
+  desc: null
+  value: 2
+model/backbone/time_scale:
+  desc: null
+  value: 1.0
+model/backbone/type:
+  desc: null
+  value: fusion
+model/backbone/using_align_loss:
+  desc: null
+  value: false
+model/fpn/in_channels:
+  desc: null
+  value:
+  - 128
+  - 256
+  - 512
+model/fpn/in_stages:
+  desc: null
+  value:
+  - 2
+  - 3
+  - 4
+model/fpn/name:
+  desc: null
+  value: pafpn
+model/head/in_channels:
+  desc: null
+  value: 128
+model/head/name:
+  desc: null
+  value: yolox_head
+model/head/num_classes:
+  desc: null
+  value: 10
+model/name:
+  desc: null
+  value: rnndet
+model/postprocess/confidence_threshold:
+  desc: null
+  value: 0.1
+model/postprocess/nms_threshold:
+  desc: null
+  value: 0.45
+reproduce:
+  desc: null
+  value:
+    benchmark: false
+    deterministic_flag: false
+    seed_everything: null
+reproduce/benchmark:
+  desc: null
+  value: false
+reproduce/deterministic_flag:
+  desc: null
+  value: false
+reproduce/seed_everything:
+  desc: null
+  value: null
+training:
+  desc: null
+  value:
+    gradient_clip_val: 1.0
+    learning_rate: 0.0002
+    limit_train_batches: 1.0
+    lr_scheduler:
+      div_factor: 25
+      final_div_factor: 10000
+      pct_start: 0.005
+      total_steps: 400000
+      use: true
+    max_epochs: 10000
+    max_steps: 400000
+    precision: 32
+    weight_decay: 0
+training/gradient_clip_val:
+  desc: null
+  value: 1.0
+training/learning_rate:
+  desc: null
+  value: 0.0002
+training/limit_train_batches:
+  desc: null
+  value: 1.0
+training/lr_scheduler/div_factor:
+  desc: null
+  value: 25
+training/lr_scheduler/final_div_factor:
+  desc: null
+  value: 10000
+training/lr_scheduler/pct_start:
+  desc: null
+  value: 0.005
+training/lr_scheduler/total_steps:
+  desc: null
+  value: 400000
+training/lr_scheduler/use:
+  desc: null
+  value: true
+training/max_epochs:
+  desc: null
+  value: 10000
+training/max_steps:
+  desc: null
+  value: 400000
+training/precision:
+  desc: null
+  value: 32
+training/weight_decay:
+  desc: null
+  value: 0
+validation:
+  desc: null
+  value:
+    check_val_every_n_epoch: 1
+    limit_val_batches: 1.0
+    val_check_interval: null
+validation/check_val_every_n_epoch:
+  desc: null
+  value: 1
+validation/limit_val_batches:
+  desc: null
+  value: 1.0
+validation/val_check_interval:
+  desc: null
+  value: null
+wandb:
+  desc: null
+  value:
+    artifact_local_file: null
+    artifact_name: null
+    group_name: null
+    name: null
+    project_name: FAOD
+    resume_only_weights: false
+    wandb_runpath: null
+wandb/artifact_local_file:
+  desc: null
+  value: null
+wandb/artifact_name:
+  desc: null
+  value: null
+wandb/group_name:
+  desc: null
+  value: null
+wandb/name:
+  desc: null
+  value: null
+wandb/project_name:
+  desc: null
+  value: FAOD
+wandb/resume_only_weights:
+  desc: null
+  value: false
+wandb/wandb_runpath:
+  desc: null
+  value: null

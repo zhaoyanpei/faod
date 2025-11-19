@@ -27,7 +27,7 @@ def fetch_data_module(config: DictConfig) -> pl.LightningDataModule:
     num_workers_train = config.hardware.num_workers.get('train', num_workers_generic)
     num_workers_eval = config.hardware.num_workers.get('eval', num_workers_generic)
     dataset_str = config.dataset.name
-    if dataset_str in {'pku_fusion','dsec'}:
+    if dataset_str in {'pku_fusion','dsec','rgb_tsd_png'}:
         return ev_img_data_moudle(config.dataset,
                                 num_workers_train=num_workers_train,
                                 num_workers_eval=num_workers_eval,

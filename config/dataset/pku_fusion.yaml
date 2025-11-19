@@ -8,3 +8,8 @@ sequence_length: 11
 resolution_hw: [260, 346]
 downsample_by_factor_2: False
 only_load_end_labels: False
+
+train_img_path: "/data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/images/train"
+train_label_path: "/data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/train"
+val_img_path: "/data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/images/val"
+val_label_path: "/data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/val"

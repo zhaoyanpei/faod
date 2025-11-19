@@ -1,234 +1,137 @@
-import os
+# demo.py (最终健壮版)
 
+import os
+# --- 环境设置 (保持不变) ---
 os.environ['CUDA_DEVICE_ORDER'] = 'PCI_BUS_ID'
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
 os.environ["NUMEXPR_NUM_THREADS"] = "1"
+
 from pathlib import Path
 import shutil
 import torch
 from torch.backends import cuda, cudnn
-from callbacks.custom import get_ckpt_callback, get_viz_callback
+import hydra
+from omegaconf import DictConfig, OmegaConf
+from modules.utils.fetch import fetch_model_module
+import cv2
+import numpy as np
+from tqdm import tqdm
+import tifffile as tiff
+
 cuda.matmul.allow_tf32 = True
 cudnn.allow_tf32 = True
 torch.multiprocessing.set_sharing_strategy('file_system')
-from loggers.utils import get_wandb_logger, get_ckpt_path
-
-import hydra
-from omegaconf import DictConfig, OmegaConf
-import pytorch_lightning as pl
-from pytorch_lightning.loggers import CSVLogger
-from pytorch_lightning.callbacks import ModelSummary
-
-from config.modifier import dynamically_modify_train_config
-from modules.utils.fetch import fetch_data_module, fetch_model_module
-
-import h5py
-import hdf5plugin
-import ipdb
-import numpy as np
-import cv2
-from tqdm import tqdm
-
-def sort_key(filename):
-    return int(filename.split('.')[0])
 
 
-@hydra.main(config_path='config', config_name='val', version_base='1.2')
+@hydra.main(config_path='config', config_name='demo_config', version_base='1.2')
 def main(config: DictConfig):
-    dynamically_modify_train_config(config)
-    # Just to check whether config can be resolved
     OmegaConf.to_container(config, resolve=True, throw_on_missing=True)
-
     print('------ Configuration ------')
     print(OmegaConf.to_yaml(config))
     print('---------------------------')
 
-    gpus = config.hardware.gpus
-    assert isinstance(gpus, int), 'no more than 1 GPU supported'
-    gpus = 'cuda:0'
-
-    ckpt_path = Path(config.checkpoint)
-
+    device = 'cuda:0' if config.hardware.gpus > 0 else 'cpu'
+    
     module = fetch_model_module(config=config)
-    module = module.load_from_checkpoint(str(ckpt_path), **{'full_config': config})
-    module.set_model_to_gpus(gpus)
+    module.set_model_to_gpus(device)
     module = module.eval()
 
-    mode = 'pre'            # ['gt', 'pre']
-    show_mode = 'mixed'       # ['event', 'rgb', 'mixed']
-    h5_file = '/data2/zht/fusion_detection/PKU-H5-Process/freq_1_1/test/001_test_low_light'
+    tiff_data_dir = "/data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/images/train"
+    output_parent_dir = "./demo_output_final"
 
-    ev_file = h5_file + '/event_representations_v2/stacked_histogram_dt=50_nbins=10/event_representations.h5'
-    rgb_file = h5_file + '/labels_v2/images.h5'
+    images_out_put_dir = os.path.join(output_parent_dir, 'images')
+    video_out_put_dir = os.path.join(output_parent_dir, 'video')
 
-    labels_gt = h5_file + '/labels_v2/labels.npz'
-    labels = np.load(labels_gt)['labels']
-    frame_to_labels = np.load(labels_gt)['objframe_idx_2_label_idx']
-    frame_to_ev = np.load(h5_file + '/event_representations_v2/stacked_histogram_dt=50_nbins=10/objframe_idx_2_repr_idx.npy')
-
-    if mode == 'pre':
-        images_out_put_dir = 'predictions/images'
-        video_out_put_dir = 'predictions/video'
-    elif mode == 'gt':
-        images_out_put_dir = 'pre_gt/images'
-        video_out_put_dir = 'pre_gt/video'
-
-    if not os.path.exists(images_out_put_dir):
-        os.makedirs(images_out_put_dir)
-    else:
-        shutil.rmtree(images_out_put_dir)
-        os.makedirs(images_out_put_dir) 
-
-
-    if not os.path.exists(video_out_put_dir):
-        os.makedirs(video_out_put_dir)
-    else:
-        shutil.rmtree(video_out_put_dir)
-        os.makedirs(video_out_put_dir)
-
-
-    ev_file = h5py.File(ev_file)
-    rgb_file = h5py.File(rgb_file)
-  
-    event_frames = ev_file['data']
-    rgb_frames = rgb_file['data'][1:]
+    if os.path.exists(output_parent_dir):
+        shutil.rmtree(output_parent_dir)
+    os.makedirs(images_out_put_dir)
+    os.makedirs(video_out_put_dir)
+    
+    tiff_files = sorted([f for f in os.listdir(tiff_data_dir) if f.endswith(('.tiff', '.tif'))])
+    if not tiff_files:
+        print(f"错误：在文件夹 {tiff_data_dir} 中没有找到任何 .tiff 文件。请检查路径。")
+        return
 
     bbox_color = (0, 255, 0)
-    # bbox_color = (255, 255, 255)
-    unknown_color = (0, 255, 255)
-
     pre_state = None
 
-    for frame_index in tqdm(range(event_frames.shape[0])):
-        # single_frame_shown = (event_frames[frame_index].sum(axis=0) * 60).astype(np.uint8)
-        # single_frame_shown = cv2.cvtColor(single_frame_shown, cv2.COLOR_GRAY2BGR)
+    print(f"开始处理文件夹中的 {len(tiff_files)} 个TIFF文件...")
+    for tiff_filename in tqdm(tiff_files):
+        tiff_path = os.path.join(tiff_data_dir, tiff_filename)
+        image_6ch_chw = tiff.imread(tiff_path)
+        
+        target_h, target_w = config.model.backbone.in_res_hw
+        dsize = (target_w, target_h)
 
-        ev_pr = event_frames[frame_index]
-        rgb_pr = rgb_frames[frame_index]
+        image_6ch_hwc = np.transpose(image_6ch_chw, (1, 2, 0))
+        resized_image_6ch_hwc = cv2.resize(image_6ch_hwc, dsize, interpolation=cv2.INTER_LINEAR)
+        resized_image_6ch_chw = np.transpose(resized_image_6ch_hwc, (2, 0, 1))
+        tensor_6ch_chw = torch.from_numpy(resized_image_6ch_chw).float()
 
-        num_bins = int(ev_pr.shape[0] / 2)
-        height = int(ev_pr.shape[1])
-        width = int(ev_pr.shape[2])
-        ev_pr = np.transpose(ev_pr, (1, 2, 0))
-     
-        frame = np.zeros((height, width, 3), dtype=np.uint8) 
+        rgb_tensor_chw = tensor_6ch_chw[0:3, :, :]
+        event_tensor_chw = tensor_6ch_chw[3:6, :, :]
+        
+        rgb_frame_for_model = rgb_tensor_chw.unsqueeze(0).to(device)
+        event_frame_for_model = event_tensor_chw.unsqueeze(0).to(device)
+        
+        with torch.inference_mode():
+            # module.forward 返回的是一个元组 (pred_processed, states)
+            # pred_processed 是一个列表，长度为batch_size，每个元素可能是 Tensor 或 None
+            pred_processed, pre_state = module.forward(event_frame_for_model, rgb_frame_for_model, pre_state)
 
-        for i in range(num_bins):
-            pos_image = (ev_pr[:, :, i + num_bins]).astype(np.uint8)
-            neg_image = (ev_pr[:, :, i]).astype(np.uint8)
-            pos_image = cv2.equalizeHist(pos_image)
-            neg_image = cv2.equalizeHist(neg_image)
-            image = np.concatenate((neg_image[..., None], np.zeros((height, width, 1), dtype=np.uint8), pos_image[..., None]), axis=-1)
-            frame = np.add(frame, image)  
-
-        if show_mode == 'event':
-            single_frame_shown = frame * 255.0
-        elif show_mode == 'rgb':
-            single_frame_shown = rgb_pr
-
-        elif show_mode == 'mixed':
-            rgb_pr_show = rgb_pr.copy() # .astype(float) * 2.0
-            for i in range(num_bins):
-                pos_image = (ev_pr[:, :, i + num_bins]).astype(np.uint8)
-                neg_image = (ev_pr[:, :, i]).astype(np.uint8)
-                pos_image = cv2.equalizeHist(pos_image)
-                neg_image = cv2.equalizeHist(neg_image)
-                ev_image = np.concatenate((neg_image[..., None], np.zeros((height, width, 1), dtype=np.uint8), pos_image[..., None]), axis=-1)
-                rgb_pr_show = np.add(rgb_pr_show, ev_image*30)
-            single_frame_shown = rgb_pr_show
-
-        event_frame = torch.tensor(event_frames[frame_index]).unsqueeze(0)
-
-        rgb_frame = torch.tensor(rgb_pr).permute(2,0,1).unsqueeze(0)
-
-  
-        event_frame = event_frame.to(gpus)
-        rgb_frame = rgb_frame.to(gpus)
-
-        width = event_frame.shape[3]
-        height = event_frame.shape[2]
-
-        if mode == 'gt':
-            if frame_index in frame_to_ev:
-                rgb_frame_index = int(np.where(frame_to_ev == frame_index)[0])
-                # print('rgb_frame_index{}, len(frame_to_ev){}'.format(rgb_frame_index, len(frame_to_ev)))
-                if rgb_frame_index+1 < len(frame_to_ev):
-                    results = labels[frame_to_labels[rgb_frame_index]:frame_to_labels[rgb_frame_index+1]]
-                else:
-                    results = labels[frame_to_labels[rgb_frame_index]:]
-            else:
-                results = []
-
-
-        elif mode == 'pre':
-            with torch.inference_mode():
-                results, pre_state = module.forward(event_frame, rgb_frame, pre_state)
-                results = results[0]
-        if results is None:
+        # vvvvvvvvvv 【【【【 唯一的、最终的修正 】】】】 vvvvvvvvvv
+        # 健壮地处理模型输出
+        # 1. 检查 pred_processed 是否为 None (虽然不太可能，但保险起见)
+        if pred_processed is None:
             results = []
-
-        if len(results) > 0: 
-            for each_bbox in results: 
-
-                if mode == 'gt':
-          
-                    x1, y1 = list(each_bbox)[1:3]
-                    w, h = list(each_bbox)[3:5]
+        else:
+            # 2. 从列表中取出第一个（也是唯一一个）结果
+            #    因为我们的 batch_size 是 1
+            results_for_image = pred_processed[0]
             
-                    x2, y2 = x1+w, y1+h
-                    confidence = 1.0
-                    label_id = int(list(each_bbox)[5])
-
-                    if label_id == 0 or label_id == 1 or label_id == 2 or label_id == 3 or label_id == 4:
-                        color = bbox_color
-                    else:
-                        color = unknown_color
-
-                elif mode == 'pre':
-
-                    x1, y1, x2, y2 = list(each_bbox)[0:4]
-                    confidence = round(float(list(each_bbox)[4]), 2)
-
-                x1, y1, x2, y2 = int(x1), int(y1), int(x2), int(y2)
-                abs_ =int(abs(y1-y2) * abs(x1-x2))
-                if abs(y1-y2) * abs(x1-x2) < 200:
-                    continue
-
+            # 3. 检查这个结果是否为 None，如果是，则视为空列表
+            if results_for_image is None:
+                results = []
+            else:
+                results = results_for_image
+        # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        
+        single_frame_shown = rgb_tensor_chw.permute(1, 2, 0).cpu().numpy().astype(np.uint8).copy()
+        single_frame_shown = cv2.cvtColor(single_frame_shown, cv2.COLOR_BGR2RGB)
+        height, width, _ = single_frame_shown.shape
+        
+        if len(results) > 0:
+            for each_bbox in results:
+                x1, y1, x2, y2 = map(int, each_bbox[0:4])
+                confidence = round(float(each_bbox[4]), 2)
+                if abs(y1 - y2) * abs(x1 - x2) < 200: continue
                 thickness = 2
-                if mode == 'pre':
-                    cv2.rectangle(single_frame_shown, (x1, y1), (x2, y2), bbox_color, thickness)
-                    cv2.putText(single_frame_shown, str(confidence), (x1, y1 - 5), cv2.FONT_HERSHEY_SIMPLEX, 0.5, bbox_color, thickness)
-                elif mode == 'gt':
-                    cv2.rectangle(single_frame_shown, (x1, y1), (x2, y2), color, thickness)
-                    #cv2.putText(single_frame_shown, str(confidence), (x1, y1 - 5), cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, thickness)
-
-        output_file_path = images_out_put_dir + '/{}.png'.format(frame_index)
-
+                cv2.rectangle(single_frame_shown, (x1, y1), (x2, y2), bbox_color, thickness)
+                cv2.putText(single_frame_shown, str(confidence), (x1, y1 - 5), cv2.FONT_HERSHEY_SIMPLEX, 0.5, bbox_color, thickness)
+        
+        output_file_path = os.path.join(images_out_put_dir, f'{os.path.splitext(tiff_filename)[0]}.png')
         cv2.imwrite(output_file_path, single_frame_shown)
-    
-    images = [img for img in os.listdir(images_out_put_dir) if img.endswith(".png")]
-    images.sort(key=sort_key)
-    video_name = video_out_put_dir + '/output_video.avi'
-    fps = 60
-    frame_size = (width, height) 
-    fourcc = cv2.VideoWriter_fourcc(*'XVID') 
-    video_writer = cv2.VideoWriter(video_name, fourcc, fps, frame_size)  
 
-    for image in images:
+    print("所有帧处理完毕，开始合成为视频...")
+    # 对输出的png也进行字母排序
+    images_for_video = sorted([img for img in os.listdir(images_out_put_dir) if img.endswith(".png")])
+    
+    video_name = os.path.join(video_out_put_dir, 'output_video.avi')
+    fps = 25
+    frame_size = (width, height)
+    fourcc = cv2.VideoWriter_fourcc(*'XVID')
+    video_writer = cv2.VideoWriter(video_name, fourcc, fps, frame_size)
+
+    for image in images_for_video:
         image_path = os.path.join(images_out_put_dir, image)
         frame = cv2.imread(image_path)
         video_writer.write(frame)
 
     video_writer.release()
-    print('Save the video in {}'.format(video_name))
-    
+    print(f'成功保存视频: {video_name}')
 
-    
 if __name__ == '__main__':
     main()
-
-
-

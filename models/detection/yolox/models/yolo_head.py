@@ -298,6 +298,22 @@ class YOLOXHead(nn.Module):
         origin_preds,
         dtype,
     ):
+        
+
+
+
+            # vvvv 添加打印 vvvv
+        print("\n--- Entering YOLOXHead.get_losses ---")
+        print(f"DEBUG get_losses: labels shape = {labels.shape}")
+        print(f"DEBUG get_losses: labels dtype = {labels.dtype}")
+        print(f"DEBUG get_losses: labels device = {labels.device}")
+        # 打印第一个 batch item 的前 5 个标签 (如果存在)
+        if labels.shape[0] > 0 and labels.shape[1] > 0:
+            print(f"DEBUG get_losses: labels[0, :5, :] =\n{labels[0, :min(5, labels.shape[1]), :]}")
+        print(f"DEBUG get_losses: outputs[0] shape = {outputs[0].shape}") # 检查第一个 FPN level 输出
+        print(f"DEBUG get_losses: outputs device = {outputs[0].device}")
+        # ^^^^ 添加打印结束 ^^^^
+
         bbox_preds = outputs[:, :, :4]  # [batch, n_anchors_all, 4]
         obj_preds = outputs[:, :, 4:5]  # [batch, n_anchors_all, 1]
         cls_preds = outputs[:, :, 5:]  # [batch, n_anchors_all, n_cls]

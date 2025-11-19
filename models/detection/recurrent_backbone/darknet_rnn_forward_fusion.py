@@ -164,6 +164,10 @@ class RNNDetector(BaseDetector):
         output: Dict[int, FeatureMap] = {}
         for stage_idx, stage in enumerate(self.stages):
             if stage_idx == 0:
+
+
+                print(f"DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): {ev_input.shape}")# changedpart
+                
                 x, state, loss_align, feature_alighed, feature_unalighed = stage(ev_input, img_input, prev_states[stage_idx], token_mask if stage_idx == 0 else None, drift=drift)
             else:
                 x, state = stage(x, prev_states[stage_idx], token_mask if stage_idx == 0 else None)
@@ -341,18 +345,25 @@ class RNNFusionDetectorStage(nn.Module):
                 token_mask: Optional[th.Tensor] = None) \
             -> Tuple[FeatureMap, LstmState]:
 
+
+        print(f"DEBUG: Shape entering ev_initial_layers: {ev_input.shape}") # changedpart
+
+
         ev_input = self.ev_initial_layers(ev_input)
         img_input = self.img_initial_layers(img_input)
 
+        # vvvvvvvvvv 【【【【 REPLACE THE OLD IF/ELSE BLOCK WITH THIS 】】】】 vvvvvvvvvv
         if self.enable_align:
             img_input_aligned = self.align_block(img_input, ev_input)
-            
-            if self.using_aligned_loss:
-                img_unaligned = self.align_block(img_input, ev_input, offset=0)
-            else:
-                img_unaligned = None
         else:
-            img_input_aligned == None
+            img_input_aligned = img_input  # If not aligning, use the original image features
+
+            # We need a placeholder for img_unaligned for the return statement
+        if self.using_aligned_loss and self.enable_align:
+            img_unaligned = self.align_block(img_input, ev_input, offset=0)
+        else:
+            img_unaligned = None  # Ensure it's always defined
+        # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  
             
         if self.enable_blur_aug:
             img_input = self.blur_aug(img_input, ratio=2)
@@ -408,11 +419,12 @@ class RNNDetectorStage(nn.Module):
 
         self.base_depth = 3
 
-        if dim_in < 256:
-            self.darknet_layer = self.make_group_layer(dim_in, stage_dim)
-
-        elif dim_in == 256:
+        # 改动的地方
+        if dim_in == 256:
             self.darknet_layer = self.make_spp_block(dim_in, stage_dim)
+        else:
+            self.darknet_layer = self.make_group_layer(dim_in, stage_dim)
+        
 
 
         if memory_type == 'lstm':

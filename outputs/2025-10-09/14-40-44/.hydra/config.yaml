@@ -1,0 +1,40 @@
+hardware:
+  gpus: 1
+  num_workers:
+    train: 4
+    eval: 4
+dataset:
+  name: tsinghua_custom
+  train_img_path: /data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/images/train
+  train_label_path: /data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/train
+  val_img_path: /data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/images/val
+  val_label_path: /data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/val
+model:
+  name: rnndet
+  backbone:
+    name: forward_fusion
+    type: fusion
+    backbone_type: darknet
+    memory_type: lstm
+    ev_input_channels: 3
+    img_input_channels: 3
+    in_res_hw:
+    - 260
+    - 348
+    enable_align: false
+    using_align_loss: false
+  fpn:
+    name: PANet
+    in_channels:
+    - 128
+    - 256
+    - 512
+    out_channels: 256
+  head:
+    name: yolox_head
+    in_channels: 256
+    num_classes: 10
+  postprocess:
+    confidence_threshold: 0.1
+    nms_threshold: 0.45
+checkpoint: /path/to/your/model.ckpt

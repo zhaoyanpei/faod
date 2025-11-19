@@ -1,1 +1,23 @@
-name: ???
+# config/model/base.yaml  （把它放在合适位置，或覆盖原来的 base）
+model:
+  name: rnndet                # 必需，避免 Missing mandatory value
+  backbone:
+    name: darknet_rnn_forward_fusion
+    type: fusion
+    ev_input_channels: 3     # ← 用你自己的事件通道（TD+SD 合并后这里是 3）
+    img_input_channels: 3    # RGB 3 通道
+    enable_align: false      # demo 先关闭 align（跑通优先）
+    using_align_loss: false
+    memory_type: lstm
+    in_res_hw: [260, 346]    # 与 dataset.resolution_hw 保持一致
+  fpn:
+    name: PANet
+    in_channels: [128, 256, 512]
+    out_channels: 256
+  head:
+    name: yolox_head
+    in_channels: 256
+    num_classes: 10
+  postprocess:
+    confidence_threshold: 0.1
+    nms_threshold: 0.45

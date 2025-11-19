@@ -12,7 +12,7 @@ class PropheseeEvaluator:
 
     def __init__(self, dataset: str, downsample_by_2: bool):
         super().__init__()
-        assert dataset in {'pku_fusion','dsec'}
+        assert dataset in {'pku_fusion','dsec','rgb_tsd_png'}
         self.dataset = dataset
         self.downsample_by_2 = downsample_by_2
 

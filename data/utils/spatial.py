@@ -4,12 +4,14 @@ from data.utils.types import DatasetType
 
 _type_2_hw = {
     DatasetType.PKU_FUSION: (260, 346),
-    DatasetType.DSEC: (480, 640)
+    DatasetType.DSEC: (480, 640),
+    DatasetType.RGB_TSD_PNG: (256, 352)
 }
 
 _str_2_type = {
     'pku_fusion': DatasetType.PKU_FUSION,
-    'dsec': DatasetType.DSEC
+    'dsec': DatasetType.DSEC,
+    'rgb_tsd_png': DatasetType.RGB_TSD_PNG
 }
 
 

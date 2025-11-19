@@ -1,0 +1,11 @@
+Error executing job with overrides: ['dataset=rgb_tsd_png', '+experiment=rgb_tsd_png']
+Traceback (most recent call last):
+  File "/data32/yanpei.zhao/FAOD_recurrence/train.py", line 86, in main
+    module = fetch_model_module(config=config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data32/yanpei.zhao/FAOD_recurrence/modules/utils/fetch.py", line 13, in fetch_model_module
+    from modules.detection_fusion import Module as rnn_det_module
+  File "/data32/yanpei.zhao/FAOD_recurrence/modules/detection_fusion.py", line 22, in <module>
+    from data.utils.types import DataType, LstmStates, ObjDetOutput, DatasetSamplingMode, Mode, mode_2_string
+ImportError: cannot import name 'Mode' from 'data.utils.types' (/data32/yanpei.zhao/FAOD_recurrence/data/utils/types.py)
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.

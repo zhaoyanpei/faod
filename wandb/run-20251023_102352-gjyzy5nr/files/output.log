@@ -1,0 +1,17 @@
+
+Using python-based detection evaluation
+/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Cannot import fused_act and upfirdn2d. Ignore this warning if they are not used. Otherwise install BasicSR with compiling them.
+Error executing job with overrides: ['dataset=rgb_tsd_png', '+experiment=rgb_tsd_png']
+Traceback (most recent call last):
+  File "/data32/yanpei.zhao/FAOD_recurrence/train.py", line 101, in main
+    viz_callback = get_viz_callback(config=config)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data32/yanpei.zhao/FAOD_recurrence/callbacks/custom.py", line 38, in get_viz_callback
+    return DetectionVizCallback(config=config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data32/yanpei.zhao/FAOD_recurrence/callbacks/detection.py", line 31, in __init__
+    raise NotImplementedError
+NotImplementedError
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.

@@ -1,0 +1,1 @@
+{"train/gradients": {"_type": "plotly-file", "sha256": "da13c3d16ed1e78630d9cb796f8c3b6f3fc2701cdbc6b9bf70338802a56f39d7", "size": 7784, "path": "media/plotly/train/gradients_0_da13c3d16ed1e78630d9.plotly.json"}, "trainer/global_step": 0, "_timestamp": 1761553992.7925086, "_runtime": 86.03049564361572, "_step": 0, "_wandb": {"runtime": 84}}

@@ -1,0 +1,145 @@
+# # 文件路径: config/demo_config.yaml
+
+
+# hardware:
+#   gpus: 1
+#   num_workers:
+#     train: 4
+#     eval: 4
+
+# dataset:
+#   name: tsinghua_custom
+#   train_img_path: "/data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/images/train"
+#   train_label_path: "/data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/train"
+#   val_img_path: "/data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/images/val"
+#   val_label_path: "/data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/val"
+
+# model:
+#   name: rnndet
+#   backbone:
+#     name: forward_fusion
+#     backbone_type: darknet
+#     type: fusion
+#     memory_type: lstm
+#     time_scale: 1.0
+#     ev_input_channels: 3
+#     img_input_channels: 3
+    
+#     
+#     in_res_hw: [256, 352] # 256 = 32 * 8; 352 = 32 * 11
+#     
+
+#     enable_align: false
+#     using_align_loss: false
+#     embed_dim: 128
+#     dim_multiplier: [1, 2, 4, 8]
+#     num_blocks: [3, 3, 3, 3]
+#     T_max_chrono_init: [0, 0, 0, 0]
+#     enable_masking: false
+#     enable_blur_aug: false
+#     fusion_type: cross_cbam
+#     resnet_layers: 34
+#     stem:
+#       patch_size: 2
+#     stage:
+#       downsample:
+#         type: patch_merge
+#       lstm:
+#         dws_conv: true
+#         dws_conv_only_hidden: true
+#         dws_conv_kernel_size: 3
+#       attention:
+#         type: partition
+#         partition_type: grid
+
+#   fpn:
+#     name: pafpn
+#     in_stages: [2, 3, 4]
+#     in_channels: [128, 256, 512]
+  
+#   head:
+#     name: yolox_head
+#     in_channels: 128 # 假设FPN输出通道数为128
+#     num_classes: 10
+
+#   postprocess:
+#     confidence_threshold: 0.1
+#     nms_threshold: 0.45
+
+# checkpoint: /path/to/your/model.ckpt
+
+
+
+
+
+
+# 1. 硬件配置
+hardware:
+  gpus: 1
+  num_workers:
+    train: 4
+    eval: 4
+  dist_backend: nccl
+
+# 2. 模型配置
+model:
+  name: rnndet
+  backbone:
+    name: forward_fusion
+    backbone_type: darknet
+    type: fusion
+    memory_type: lstm
+    partition_split_32: 1
+    time_scale: 1.0
+    ev_input_channels: 3
+    img_input_channels: 3
+    in_res_hw: [256, 352]
+    enable_align: false
+    using_align_loss: false
+    embed_dim: 128
+    dim_multiplier: [1, 2, 4, 8]
+    num_blocks: [3, 3, 3, 3]
+    T_max_chrono_init: [0, 0, 0, 0]
+    enable_masking: false
+    enable_blur_aug: false
+    fusion_type: cross_cbam
+    resnet_layers: 34
+    stem:
+      patch_size: 2
+    stage:
+      downsample:
+        type: patch_merge
+      lstm:
+        dws_conv: true
+        dws_conv_only_hidden: true
+        dws_conv_kernel_size: 3
+      attention:
+        type: partition
+        partition_type: grid
+
+  fpn:
+    name: pafpn
+    in_stages: [2, 3, 4]
+    in_channels: [128, 256, 512]
+  
+  head:
+    name: yolox_head
+    in_channels: 128
+    num_classes: 10 # 
+    
+
+  postprocess:
+    confidence_threshold: 0.1
+    nms_threshold: 0.45
+
+# 3. Checkpoint
+checkpoint: null
+
+
+logging:
+  train:
+    high_dim:
+      enable: false
+  validation:
+    high_dim:
+      enable: false

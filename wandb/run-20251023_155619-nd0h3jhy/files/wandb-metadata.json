@@ -1,0 +1,256 @@
+{
+    "os": "Linux-6.8.0-31-generic-x86_64-with-glibc2.39",
+    "python": "3.11.0",
+    "heartbeatAt": "2025-10-23T07:56:22.099389",
+    "startedAt": "2025-10-23T07:56:19.585110",
+    "docker": null,
+    "cuda": null,
+    "args": [
+        "dataset=rgb_tsd_png",
+        "+experiment=rgb_tsd_png"
+    ],
+    "state": "running",
+    "program": "/data32/yanpei.zhao/FAOD_recurrence/train.py",
+    "codePath": "train.py",
+    "git": {
+        "remote": "git@github.com:Hatins/FAOD-master.git",
+        "commit": "91f8fe7dc43fc0b7504d2e5cb61a628e099fde1a"
+    },
+    "email": "2746323298@qq.com",
+    "root": "/data32/yanpei.zhao/FAOD_recurrence",
+    "host": "a10",
+    "username": "tianmouc",
+    "executable": "/home/tianmouc/anaconda3/envs/faod/bin/python",
+    "cpu_count": 20,
+    "cpu_count_logical": 40,
+    "cpu_freq": {
+        "current": 1812.8564250000004,
+        "min": 1200.0,
+        "max": 3400.0
+    },
+    "cpu_freq_per_core": [
+        {
+            "current": 2399.797,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1999.54,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1199.895,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 2843.102,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1200.0,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1200.0,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1200.0,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 2399.867,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 2400.081,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1200.0,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1199.932,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1200.0,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1200.0,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1199.929,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1200.0,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 3399.805,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1200.0,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1199.931,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1200.0,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1199.934,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 2399.875,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1999.89,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1244.828,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 2830.554,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 2599.745,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 2401.426,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 2400.4,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 2398.487,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 2403.64,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 2700.762,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1200.0,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 3399.809,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1199.93,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1199.921,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1199.925,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1200.0,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1200.0,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1200.0,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 3400.0,
+            "min": 1200.0,
+            "max": 3400.0
+        },
+        {
+            "current": 1200.0,
+            "min": 1200.0,
+            "max": 3400.0
+        }
+    ],
+    "disk": {
+        "total": 879.1403541564941,
+        "used": 543.148754119873
+    },
+    "gpu": "NVIDIA GeForce RTX 2080 Ti",
+    "gpu_count": 3,
+    "gpu_devices": [
+        {
+            "name": "NVIDIA GeForce RTX 2080 Ti",
+            "memory_total": 11811160064
+        },
+        {
+            "name": "NVIDIA GeForce RTX 2080 Ti",
+            "memory_total": 11811160064
+        },
+        {
+            "name": "NVIDIA GeForce RTX 2080 Ti",
+            "memory_total": 11811160064
+        }
+    ],
+    "memory": {
+        "total": 125.75307083129883
+    }
+}

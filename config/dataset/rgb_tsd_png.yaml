@@ -1,0 +1,26 @@
+# 这个文件现在是 config.dataset 的唯一来源
+name: rgb_tsd_png
+
+# 1. 数据集路径
+train_img_path: "/data32/yanpei.zhao/rgb_tsd_holder/rgb_tsd_png"
+train_label_path: "/data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/train"
+val_img_path: "/data32/yanpei.zhao/rgb_tsd_holder/rgb_tsd_png"
+val_label_path: "/data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/val"
+
+# 2. 数据集参数 (从 pku_fusion/default.yaml 借鉴 [cite: 33-46])
+train:
+  sampling: 'stream'
+  random:
+    weighted_sampling: False
+  mixed:
+    w_stream: 1
+    w_random: 1
+eval:
+  sampling: 'stream'
+
+sequence_length: 11
+only_load_end_labels: False
+
+# --- 修复错误的关键 ---
+# 我们把这个键加在这里
+downsample_by_factor_2: false

@@ -1,0 +1,176 @@
+
+Using python-based detection evaluation
+/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Cannot import fused_act and upfirdn2d. Ignore this warning if they are not used. Otherwise install BasicSR with compiling them.
+Initializing RgbTsdLazyDataset...
+Scanning labels: /data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/train
+Matching images in: /data32/yanpei.zhao/rgb_tsd_holder/rgb_tsd_png
+[34m[1mwandb[39m[22m: logging graph, to disable use `wandb.watch(log_graph=False)`
+/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/lightning_lite/plugins/environments/slurm.py:167: PossibleUserWarning: The `srun` command is available on your system but is not used. HINT: If your intention is to run Lightning on SLURM, prepend your python command with `srun` like so: srun python train.py dataset=rgb_tsd_png +experiment=rgb_tsd_png ...
+  rank_zero_warn(
+Trainer already configured with model summary callbacks: [<class 'pytorch_lightning.callbacks.model_summary.ModelSummary'>]. Skipping setting a default `ModelSummary` callback.
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+`Trainer(limit_train_batches=1.0)` was configured so 100% of the batches per epoch will be used..
+`Trainer(limit_val_batches=1.0)` was configured so 100% of the batches will be used..
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Processing labels/clips:  99%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████▌ | 7813/7912 [00:56<00:00, 134.06it/s]
+Initialization complete. Found 184548 valid frames across 7912 clips.
+Skipped 21164 frames due to missing TSD pairs.
+Initializing RgbTsdLazyDataset...
+Scanning labels: /data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/val
+Processing labels/clips: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 7912/7912 [00:57<00:00, 138.57it/s]
+
+
+
+
+
+
+
+Processing labels/clips:  97%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████   | 1920/1970 [00:14<00:00, 127.67it/s]
+Initialization complete. Found 45084 valid frames across 1970 clips.
+Skipped 6136 frames due to missing TSD pairs.
+已成功加载 RgbTsdLazyDataset 用于训练和验证。
+Sanity Checking DataLoader 0:   0%|                                                                                                                               | 0/2 [00:00<?, ?it/s]DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): torch.Size([4, 3, 256, 352])
+Processing labels/clips: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1970/1970 [00:15<00:00, 128.41it/s]
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2]
+  | Name           | Type          | Params
+-------------------------------------------------
+0 | mdl            | YoloXDetector | 80.6 M
+1 | mdl.backbone   | RNNDetector   | 53.5 M
+2 | mdl.fpn        | YOLOPAFPN     | 19.5 M
+3 | mdl.yolox_head | YOLOXHead     | 7.6 M
+-------------------------------------------------
+80.6 M    Trainable params
+0         Non-trainable params
+80.6 M    Total params
+322.343   Total estimated model params size (MB)
+/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Sanity Checking DataLoader 0:  50%|███████████████████████████████████████████████████████████▌                                                           | 1/2 [00:00<00:00,  1.84it/s]DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): torch.Size([4, 3, 256, 352])
+DEBUG: Shape entering ev_initial_layers: torch.Size([4, 3, 256, 352])
+Epoch 0:   0%|                                                                                                                                                | 0/57408 [00:00<?, ?it/s]DEBUG: Shape passed to stage 0 (RNNFusionDetectorStage): torch.Size([4, 3, 256, 352])
+DEBUG: Shape entering ev_initial_layers: torch.Size([4, 3, 256, 352])
+Error executing job with overrides: ['dataset=rgb_tsd_png', '+experiment=rgb_tsd_png']
+Traceback (most recent call last):
+  File "/data32/yanpei.zhao/FAOD_recurrence/train.py", line 139, in main
+    trainer.fit(model=module, ckpt_path=ckpt_path, datamodule=data_module)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 603, in fit
+    call._call_and_handle_interrupt(
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/call.py", line 38, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 645, in _fit_impl
+    self._run(model, ckpt_path=self.ckpt_path)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 1098, in _run
+    results = self._run_stage()
+              ^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 1177, in _run_stage
+    self._run_train()
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 1200, in _run_train
+    self.fit_loop.run()
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/loop.py", line 199, in run
+    self.advance(*args, **kwargs)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/fit_loop.py", line 267, in advance
+    self._outputs = self.epoch_loop.run(self._data_fetcher)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/loop.py", line 199, in run
+    self.advance(*args, **kwargs)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/epoch/training_epoch_loop.py", line 214, in advance
+    batch_output = self.batch_loop.run(kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/loop.py", line 199, in run
+    self.advance(*args, **kwargs)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/batch/training_batch_loop.py", line 88, in advance
+    outputs = self.optimizer_loop.run(optimizers, kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/loop.py", line 199, in run
+    self.advance(*args, **kwargs)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 200, in advance
+    result = self._run_optimization(kwargs, self._optimizers[self.optim_progress.optimizer_position])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 247, in _run_optimization
+    self._optimizer_step(optimizer, opt_idx, kwargs.get("batch_idx", 0), closure)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 357, in _optimizer_step
+    self.trainer._call_lightning_module_hook(
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 1342, in _call_lightning_module_hook
+    output = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/core/module.py", line 1661, in optimizer_step
+    optimizer.step(closure=optimizer_closure)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/core/optimizer.py", line 169, in step
+    step_output = self._strategy.optimizer_step(self._optimizer, self._optimizer_idx, closure, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/strategies/strategy.py", line 234, in optimizer_step
+    return self.precision_plugin.optimizer_step(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 121, in optimizer_step
+    return optimizer.step(closure=closure, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/torch/optim/lr_scheduler.py", line 68, in wrapper
+    return wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/torch/optim/optimizer.py", line 373, in wrapper
+    out = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/torch/optim/optimizer.py", line 76, in _use_grad
+    ret = func(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/torch/optim/adamw.py", line 161, in step
+    loss = closure()
+           ^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 107, in _wrap_closure
+    closure_result = closure()
+                     ^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 147, in __call__
+    self._result = self.closure(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 133, in closure
+    step_output = self._step_fn()
+                  ^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 406, in _training_step
+    training_step_output = self.trainer._call_strategy_hook("training_step", *kwargs.values())
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 1480, in _call_strategy_hook
+    output = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/strategies/strategy.py", line 378, in training_step
+    return self.model.training_step(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data32/yanpei.zhao/FAOD_recurrence/modules/detection_fusion.py", line 471, in training_step
+    return self.training_step_with_rnn(batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data32/yanpei.zhao/FAOD_recurrence/modules/detection_fusion.py", line 418, in training_step_with_rnn
+    labels_yolox_padded_norm = ObjectLabels.get_labels_as_batched_tensor(
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ObjectLabels.get_labels_as_batched_tensor() got an unexpected keyword argument 'batch_size'
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.

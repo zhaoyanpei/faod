@@ -1,0 +1,119 @@
+
+Using python-based detection evaluation
+/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Cannot import fused_act and upfirdn2d. Ignore this warning if they are not used. Otherwise install BasicSR with compiling them.
+[34m[1mwandb[39m[22m: logging graph, to disable use `wandb.watch(log_graph=False)`
+/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/lightning_lite/plugins/environments/slurm.py:167: PossibleUserWarning: The `srun` command is available on your system but is not used. HINT: If your intention is to run Lightning on SLURM, prepend your python command with `srun` like so: srun python train.py dataset=rgb_tsd_png +experiment=rgb_tsd_png ...
+  rank_zero_warn(
+Trainer already configured with model summary callbacks: [<class 'pytorch_lightning.callbacks.model_summary.ModelSummary'>]. Skipping setting a default `ModelSummary` callback.
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+`Trainer(limit_train_batches=1.0)` was configured so 100% of the batches per epoch will be used..
+`Trainer(limit_val_batches=1.0)` was configured so 100% of the batches will be used..
+Initializing RgbTsdLazyDataset...
+Scanning labels: /data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/train
+Matching images in: /data32/yanpei.zhao/rgb_tsd_holder/rgb_tsd_png
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Processing labels/clips: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 7912/7912 [00:45<00:00, 172.90it/s]
+Processing labels/clips:   3%|███▏                                                                                                                  | 54/1970 [00:00<00:10, 175.22it/s]
+Initialization complete. Found 184548 valid frames across 7912 clips.
+Skipped 21164 frames due to missing TSD pairs.
+Initializing RgbTsdLazyDataset...
+Scanning labels: /data32/yanpei.zhao/project_yolov8/rgb_tsd_6ch/labels/val
+
+
+
+
+
+Processing labels/clips:  91%|████████████████████████████████████████████████████████████████████████████████████████████████████████▉           | 1783/1970 [00:10<00:01, 174.49it/s]
+Initialization complete. Found 45084 valid frames across 1970 clips.
+Skipped 6136 frames due to missing TSD pairs.
+Processing labels/clips: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1970/1970 [00:11<00:00, 171.14it/s]
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2]
+  | Name           | Type          | Params
+-------------------------------------------------
+0 | mdl            | YoloXDetector | 80.6 M
+1 | mdl.backbone   | RNNDetector   | 53.5 M
+2 | mdl.fpn        | YOLOPAFPN     | 19.5 M
+3 | mdl.yolox_head | YOLOXHead     | 7.6 M
+-------------------------------------------------
+80.6 M    Trainable params
+0         Non-trainable params
+80.6 M    Total params
+322.343   Total estimated model params size (MB)
+/data32/yanpei.zhao/FAOD_recurrence/data/data_module/ev_img_data_moudle.py:123: UserWarning: Config 'dataset.in_res_hw' not found. Using default (256, 352).
+  warn(f"Config 'dataset.in_res_hw' not found. Using default (256, 352).")
+Sanity Checking DataLoader 0:   0%|                                                                                                                              | 0/2 [00:00<?, ?it/s]
+Error executing job with overrides: ['dataset=rgb_tsd_png', '+experiment=rgb_tsd_png']
+Traceback (most recent call last):
+  File "/data32/yanpei.zhao/FAOD_recurrence/train.py", line 139, in main
+    trainer.fit(model=module, ckpt_path=ckpt_path, datamodule=data_module)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 603, in fit
+    call._call_and_handle_interrupt(
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/call.py", line 38, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 645, in _fit_impl
+    self._run(model, ckpt_path=self.ckpt_path)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 1098, in _run
+    results = self._run_stage()
+              ^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 1177, in _run_stage
+    self._run_train()
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 1190, in _run_train
+    self._run_sanity_check()
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 1262, in _run_sanity_check
+    val_loop.run()
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/loop.py", line 199, in run
+    self.advance(*args, **kwargs)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/dataloader/evaluation_loop.py", line 152, in advance
+    dl_outputs = self.epoch_loop.run(self._data_fetcher, dl_max_batches, kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/loop.py", line 199, in run
+    self.advance(*args, **kwargs)
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/epoch/evaluation_epoch_loop.py", line 137, in advance
+    output = self._evaluation_step(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/loops/epoch/evaluation_epoch_loop.py", line 234, in _evaluation_step
+    output = self.trainer._call_strategy_hook(hook_name, *kwargs.values())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 1480, in _call_strategy_hook
+    output = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/tianmouc/anaconda3/envs/faod/lib/python3.11/site-packages/pytorch_lightning/strategies/strategy.py", line 390, in validation_step
+    return self.model.validation_step(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data32/yanpei.zhao/FAOD_recurrence/modules/detection_fusion.py", line 658, in validation_step
+    return self._val_test_step_impl_with_rnn(batch, mode=Mode.VAL)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data32/yanpei.zhao/FAOD_recurrence/modules/detection_fusion.py", line 568, in _val_test_step_impl_with_rnn
+    data = self.get_data_from_batch(batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data32/yanpei.zhao/FAOD_recurrence/modules/detection_fusion.py", line 131, in get_data_from_batch
+    return batch['data']
+           ~~~~~^^^^^^^^
+KeyError: 'data'
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
